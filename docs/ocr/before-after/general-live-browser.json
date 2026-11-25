@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "pipeline": "Browser upload -> Next.js proxy -> real local PaddleOCR -> review fields and compact JSON",
+  "inputs": "Three authored synthetic fixtures, no real identity documents",
+  "cases": [
+    {
+      "id": "new-york-numbered-given-names-rotated",
+      "passed": true,
+      "expected_printed_fields": 5,
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "critical_values": 5,
+      "reading_inference_count": 4,
+      "duration_ms": 9854.3,
+      "original_coordinate_boxes_checked": 17
+    },
+    {
+      "id": "virginia-preserved-full-name-clean",
+      "passed": true,
+      "expected_printed_fields": 4,
+      "name_fields": [
+        "full_name"
+      ],
+      "critical_values": 4,
+      "reading_inference_count": 3,
+      "duration_ms": 6250.4,
+      "original_coordinate_boxes_checked": 24
+    },
+    {
+      "id": "florida-stacked-family-suffix-clean",
+      "passed": true,
+      "expected_printed_fields": 6,
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "critical_values": 5,
+      "reading_inference_count": 3,
+      "duration_ms": 6976.1,
+      "original_coordinate_boxes_checked": 35
+    }
+  ],
+  "browser_errors": [],
+  "limitations": [
+    "Browser upload, not physical camera optics",
+    "No claim of nationwide or all-photo accuracy"
+  ]
+}

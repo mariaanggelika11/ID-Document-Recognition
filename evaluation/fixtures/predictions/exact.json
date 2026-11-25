@@ -1,0 +1,11 @@
+{
+  "status": "completed", "requires_review": false,
+  "issuing_jurisdiction": {"code": "CA"},
+  "fields": {
+    "license_number": {"value": "00001234", "status": "extracted", "source": "ocr", "confidence": 0.9},
+    "date_of_birth": {"value": "1990-01-02", "status": "extracted", "source": "ocr", "confidence": 0.9},
+    "middle_name": {"value": null, "status": "missing", "source": "ocr", "confidence": null}
+  },
+  "evidence": [{"text": "SYNTHETIC SAMPLE"}, {"text": "NOT VALID"}],
+  "processing": {"duration_ms": 100}
+}

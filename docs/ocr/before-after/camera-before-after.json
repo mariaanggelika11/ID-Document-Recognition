@@ -1,0 +1,66 @@
+{
+  "test_kind": "controlled_camera_scene_real_cpu_ocr",
+  "exact_reported_camera_capture_tested": false,
+  "source_and_derived_portrait_images_in_repository": false,
+  "important_fields": {
+    "license_number": {
+      "expected": "MD-12345678901",
+      "before": "MD-12345678901",
+      "after": "MD-12345678901"
+    },
+    "given_names": {
+      "expected": "JOHN DOE",
+      "before": "JOHN DOE",
+      "after": "JOHN DOE"
+    },
+    "last_name": {
+      "expected": "SAMPLE",
+      "before": "SAMPLE",
+      "after": "SAMPLE"
+    },
+    "date_of_birth": {
+      "expected": "1990-05-25",
+      "before": null,
+      "after": "1990-05-25"
+    },
+    "issue_date": {
+      "expected": "2025-10-01",
+      "before": "2025-10-01",
+      "after": "2025-10-01"
+    },
+    "expiration_date": {
+      "expected": "2033-10-01",
+      "before": null,
+      "after": "2033-10-01"
+    },
+    "street_address": {
+      "expected": "123 LONG EXAMPLE NAME ST 1000",
+      "before": "123 LONG EXAMPLENAME ST 1000",
+      "after": "123 LONG EXAMPLE NAME ST 1000"
+    },
+    "city": {
+      "expected": "ANYTOWN",
+      "before": "ANYTOWN",
+      "after": "ANYTOWN"
+    },
+    "state": {
+      "expected": "MD",
+      "before": "MD",
+      "after": "MD"
+    },
+    "zip_code": {
+      "expected": "20650",
+      "before": "20650",
+      "after": "20650"
+    }
+  },
+  "matching_important_fields_before": 7,
+  "matching_important_fields_after": 10,
+  "important_field_count": 10,
+  "before_duration_ms": 3624.9,
+  "after_duration_ms": 5951.6,
+  "limitations": [
+    "Controlled phone/news scene, not the exact user camera JPEG.",
+    "A separate authored TX camera case remains 15/16 exact due to a merged city-name space."
+  ]
+}

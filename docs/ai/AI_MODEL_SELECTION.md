@@ -1,0 +1,25 @@
+# Keputusan model AI
+
+Baseline memakai PaddleOCR **3.7.0**, PaddleX **3.7.2** dengan extra `ocr-core`, serta runtime CPU PaddlePaddle **3.0.0**. Versi eksplisit terdapat di [requirements-ocr.txt](../../backend/requirements-ocr.txt); keberhasilan inferensi nyata harus dibuktikan pada runtime tersebut dan dicatat di [hasil QA](../qa/TEST_RESULTS.md). Memasang paket saja tidak membuktikan model dapat dijalankan.
+
+Adapter menggunakan `PaddleOCR(...).predict(numpy_bgr_image)` dan membaca `rec_texts`, `rec_scores`, `rec_polys`. Model utama dipilih eksplisit: `PP-OCRv5_mobile_det` untuk deteksi dan `en_PP-OCRv4_mobile_rec` untuk recognition bahasa Inggris. Revisi 25 November menambahkan `en_PP-OCRv5_mobile_rec` sebagai pembaca lokal kedua, bukan pengganti tanpa pembandingan. Ketiga bobot dicatat dalam [manifest hash](MODEL_ARTIFACTS.json). Document orientation classifier dan unwarping model terpisah tetap dinonaktifkan; EXIF/perspective correction serta percobaan rotasi 90/180/270 dengan pembandingan ekstraksi terstruktur kini tersedia tanpa model orientasi tambahan.
+
+Dokumentasi resmi menyebut perbaikan pengenalan bahasa Inggris dan spasi pada [model v5 Inggris](https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/module_usage/text_recognition.en.md). Pengujian lokal enam input menemukan hasil campuran: v5 sendiri memperbaiki spasi kota Texas, tetapi juga membaca `ANYT0WN` pada contoh Maryland dan kehilangan beberapa pemetaan. Karena itu v4 dipertahankan sebagai pembaca utama. Pembaca kedua mengisi hanya field hilang yang didukung label dan geometri; ketidaksepakatan karakter mempertahankan pembacaan utama dengan status review. Tambahan batas kata hanya boleh berasal dari teks yang benar-benar dibaca model, mempertahankan semua batas kata yang sudah ada, dan tetap berstatus review. Agreement dua model tidak diperlakukan sebagai probabilitas kebenaran.
+
+Jumlah pembacaan umum dibatasi `OCR_MAX_READING_ATTEMPTS` (default 7), termasuk pembacaan awal, crop kartu, rotasi, deteksi resolusi lebih tinggi dan pembaca kedua. Crop atribut pendek memiliki batas tambahan dua percobaan. Foto yang sudah lengkap melewati percobaan orientasi/appearance; pembandingan model kedua masih berjalan bila dikonfigurasi. Model kedua dapat dinonaktifkan dengan `OCR_ALTERNATIVE_RECOGNITION_MODEL=`. Semua inferensi dilakukan lokal; pengunduhan bobot resmi tidak mengirim dokumen. Hasil pengujian lintas nama dan kondisi tersedia di [laporan robustness](../ocr/GENERAL_ROBUSTNESS_REPORT.md).
+
+PaddleOCR 3.7 membatasi PaddleX pada seri 3.7 dan menggunakan dependency `ocr-core`, sehingga modul IE/multimodal serta LangChain yang tidak dipakai aplikasi tidak diperlukan. Kombinasi historis OCR 3.0.3 dengan PaddleX 3.7.2 gagal saat konstruktor `PaddlePredictorOption`; pin wrapper dan pipeline yang selaras diperlukan sebelum mengukur OCR. Hanya satu distribusi `cv2`, yaitu upstream-required `opencv-contrib-python==4.10.0.84`, dipakai agar instalasi headless dan contrib tidak saling menimpa. Container menyediakan `libgl1`; tidak ada penggunaan GUI OpenCV dalam alur server.
+
+Lisensi kode PaddleOCR 3.7.0 adalah Apache 2.0; pemeriksaan lisensi setiap bobot dan dependency tetap diperlukan untuk distribusi komersial. Sumber resmi ditinjau 24 November 2026: [metadata PaddleOCR 3.7.0](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.7.0/pyproject.toml), [konfigurasi dependency PaddleX 3.7.2](https://github.com/PaddlePaddle/PaddleX/blob/v3.7.2/setup.py), [pipeline OCR](https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/OCR.html), [lisensi](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.7.0/LICENSE).
+
+| Pendekatan | Manfaat yang diharapkan | Batas/biaya | Keputusan |
+|---|---|---|---|
+| OCR + regex | Sederhana, CPU dan debug mudah | Label/nilai yang berdekatan dapat salah; urutan teks saja tidak cukup | Regex hanya untuk tipe/normalisasi, bukan satu-satunya extractor |
+| OCR + spatial labels | Bukti dapat ditelusuri; modular; tidak membutuhkan training | Unlabeled/multiline/kolom kompleks sulit; threshold perlu data | Baseline implementasi |
+| Profil state/layout | Mengurangi ambiguitas pada desain yang dikenal | Kurasi setiap generasi/varian dan regression data | Extension point; tanpa koordinat desain rekaan |
+| Layout model | Berpotensi mempelajari hubungan field | Data anotasi/training dan lisensi; CPU latency belum diukur | Eksperimen setelah baseline berizin |
+| VLM lokal | Potensi parsing konteks fleksibel | Halusinasi, prompt injection, hardware, lisensi dan grounding | Belum implementasi; wajib structured output + bukti |
+
+Perbandingan lokal menggunakan contoh yang disediakan dan fixture sintetis; belum ada benchmark desain resmi dengan dataset nyata yang representatif. Penilaian biaya/kompleksitas di tabel adalah analisis desain. OCR tetap lokal; tidak ada jalur third-party AI yang menerima PII.
+
+Eksperimen berikutnya harus memakai holdout sama, pin model/weights/hash/runtime, laporkan CPU/RAM/concurrency, p50/p95, exact match kritis, false acceptance dan review rate per desain. Kompleksitas baru diterima hanya bila keuntungan terukur mengimbangi biaya, privasi dan maintenance.

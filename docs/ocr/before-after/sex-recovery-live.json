@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "baseline_target_sex_missing": true,
+  "cases": [
+    {
+      "case": "missing-small-attribute-photo",
+      "sex_matches_printed_value": true,
+      "sex_visible_in_main_result": true,
+      "sex_in_default_json": true,
+      "prior_values_preserved": true,
+      "recovery_events": [
+        {
+          "field": "sex",
+          "method": "missing_attribute_label_crop",
+          "label_evidence_id": "text-18",
+          "crop_bbox_processed": [
+            [
+              303,
+              303
+            ],
+            [
+              349,
+              303
+            ],
+            [
+              349,
+              359
+            ],
+            [
+              303,
+              359
+            ]
+          ],
+          "accepted": true,
+          "reason": "strong_labeled_image_reading",
+          "new_evidence_ids": [
+            "attribute-sex-1-text-0",
+            "attribute-sex-1-text-1"
+          ]
+        }
+      ],
+      "pipeline_revision": "2026-11-25-small-attributes-2",
+      "reading_inference_count": 3
+    },
+    {
+      "case": "existing-attribute-regression-photo",
+      "sex_matches_printed_value": true,
+      "sex_visible_in_main_result": true,
+      "sex_in_default_json": true,
+      "prior_values_preserved": true,
+      "recovery_events": [
+        {
+          "field": "sex",
+          "method": "missing_attribute_label_crop",
+          "label_evidence_id": "text-18",
+          "crop_bbox_processed": [
+            [
+              402,
+              487
+            ],
+            [
+              501,
+              487
+            ],
+            [
+              501,
+              564
+            ],
+            [
+              402,
+              564
+            ]
+          ],
+          "accepted": false,
+          "reason": "no_strong_labeled_attribute_reading"
+        }
+      ],
+      "pipeline_revision": "2026-11-25-small-attributes-2",
+      "reading_inference_count": 4
+    }
+  ],
+  "browser_errors": [],
+  "source_images_saved_to_repository": false,
+  "limitations": [
+    "Two supplied photos; not a nationwide accuracy benchmark"
+  ]
+}

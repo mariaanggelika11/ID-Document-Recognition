@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "address": "http://127.0.0.1:3000",
+  "current_build_auto_scan": true,
+  "diagnostics_enabled_by_default": false,
+  "source_annotated_fields_verified": 15,
+  "populated_fields": 14,
+  "ocr_lines": 35,
+  "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+  "duration_ms": 3362.2,
+  "client_duration_ms": 3370.7,
+  "original_image_copied": false
+}

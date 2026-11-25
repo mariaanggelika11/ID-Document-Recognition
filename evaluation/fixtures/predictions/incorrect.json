@@ -1,0 +1,11 @@
+{
+  "status": "completed", "requires_review": false,
+  "issuing_jurisdiction": {"code": "CA"},
+  "fields": {
+    "license_number": {"value": "00005679", "status": "extracted", "source": "ocr", "confidence": 0.9},
+    "date_of_birth": {"value": "1991-02-03", "status": "extracted", "source": "ocr", "confidence": 0.9},
+    "middle_name": {"value": "INVENTED", "status": "extracted", "source": "ocr", "confidence": 0.9}
+  },
+  "evidence": [{"text": "SYNTHETIC SAMPLE"}, {"text": "NOT VAL1D"}],
+  "processing": {"duration_ms": 200}
+}

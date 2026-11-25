@@ -1,0 +1,27 @@
+{
+  "test_date": "2026-11-24",
+  "dataset_type": "synthetic",
+  "real_identity_documents_used": false,
+  "route_mocks": false,
+  "frontend_url": "http://127.0.0.1:3000",
+  "backend_pipeline": "Next.js same-origin proxy -> FastAPI -> real PaddleOCR CPU",
+  "status": "passed",
+  "engine": "paddleocr",
+  "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+  "duration_ms": 1580.3,
+  "evidence_lines": 11,
+  "fields_read": 10,
+  "requires_review": true,
+  "checks": [
+    "Real browser upload reached Next.js -> FastAPI -> PaddleOCR; actual license_number 00012345 returned with OCR evidence and review signature.",
+    "Manual first-name correction was revalidated by real backend; raw_value, original_value and evidence preserved; source=user and status=corrected.",
+    "Browser downloaded valid JSON containing actual extraction and explicitly marked user correction.",
+    "Scan-another-document reset cleared image/result and disabled scan until new input."
+  ],
+  "browser_errors": [],
+  "screenshot": "docs/ui-ux/live-ocr-result.png",
+  "limitations": [
+    "One clearly labeled synthetic specimen only; no real state/layout accuracy claim.",
+    "Physical camera hardware was not exercised by this upload flow."
+  ]
+}

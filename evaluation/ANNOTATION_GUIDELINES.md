@@ -1,0 +1,11 @@
+# Panduan anotasi
+
+1. Catat dasar izin penggunaan, yurisdiksi, desain/generasi yang telah diidentifikasi, orientasi, kondisi capture, dan split. Gunakan `layout_id: unknown` bila desain belum terkonfirmasi; jangan menebak tahun desain dari foto yang tidak jelas.
+2. Semua gambar orang yang sama dan turunan gambar/template masuk `subject_group` yang sama. Pisahkan train/validation/test sebelum penyetelan parser atau threshold. Loader menolak group yang melintasi split dalam satu manifest, tetapi pemeriksaan lintas manifest tetap tanggung jawab kurator.
+3. Gunakan dua anotator independen untuk license number, nama, DOB, dan expiry; adjudikasi perbedaan dengan melihat bukti yang diizinkan. Catat ketidakjelasan. Jangan mengambil nilai dari barcode sisi belakang untuk menutupi keterbacaan front.
+4. Anotasi hanya nilai yang terlihat. `null` berarti tidak ada nilai yang dapat dibaca untuk field tersebut. Field yang sengaja tidak dinilai tidak dimasukkan. `fields` harus berisi set field yang sama untuk kelompok benchmark yang dibandingkan; full-document accuracy dipengaruhi kelengkapan anotasi.
+5. License number adalah string dengan leading zero. Tanggal menggunakan ISO hanya bila makna jelas. Tanggal ambigu tidak diberi interpretasi paksa. Pertahankan di catatan anotasi privat dan gunakan `null` untuk nilai tak terbaca.
+6. `raw_text`, bila digunakan untuk CER/WER, mengikuti urutan baca yang disepakati, newline antarbaris, tanpa post-normalisasi tersembunyi. CER sensitif terhadap spasi/case/newline; WER memakai pemisahan whitespace. Skor dapat melebihi 1 bila banyak insertion.
+7. Simpan prediksi **sebelum koreksi manusia**. Evaluator menolak field `source: user`. Penilaian hasil koreksi adalah studi UX terpisah.
+8. Jangan commit gambar asli, anotasi nyata, atau output OCR nyata. Agregat kecil masih dapat mengungkap keberadaan sampel; batasi akses dan tinjau sebelum dibagikan. Terapkan penghapusan seluruh turunan ketika izin ditarik.
+9. Untuk negative samples tanpa issuing jurisdiction gunakan `jurisdiction: UNKNOWN`, expected `issuing_jurisdiction: null` dan `document_type: UNKNOWN`; anotasi critical fields null bila memang tak terlihat. Tidak semua dokumen bertuliskan DRIVER LICENSE merupakan front US license.

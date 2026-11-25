@@ -1,0 +1,15 @@
+{
+  "test_kind": "actual_local_next_fastapi_paddleocr_synthetic_only",
+  "passed": true,
+  "recognized_lines": 11,
+  "engine": {
+    "engine": "paddleocr",
+    "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+    "duration_ms": 1620.0,
+    "scores_calibrated": false
+  },
+  "license_number_exact_match": true,
+  "manual_correction_provenance_preserved": true,
+  "total_client_duration_ms": 1643.0,
+  "coverage_claim": "No authorized real-state/card-design benchmark; this is an artificial label sheet."
+}

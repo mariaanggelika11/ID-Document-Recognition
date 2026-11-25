@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "input": "california-separated-name-labels-resolution_probe",
+  "user_confirmed_crop": true,
+  "annotation_coordinates_used_only_as_test_user_selection": true,
+  "automatic_roi_benchmark": false,
+  "checked_fields_before": 9,
+  "checked_fields_after": 9,
+  "original_image": {
+    "width": 2400,
+    "height": 1600
+  },
+  "cropped_image": {
+    "width": 505,
+    "height": 341
+  },
+  "automatic_scan_requests": 2,
+  "browser_errors": []
+}

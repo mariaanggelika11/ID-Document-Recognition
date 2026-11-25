@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "real_ocr_route_mocks": false,
+  "pipeline_revision": "2026-11-25-stacked-names-1",
+  "capability_revision_matches": true,
+  "important_details_read": 11,
+  "given_names_matches_source": true,
+  "family_name_matches_source": true,
+  "ui_contains_both_names": true,
+  "missing_critical_fields": [],
+  "updated_recognition_notice_checked_with_mocked_capabilities_only": true,
+  "browser_errors": [],
+  "source_images_saved_to_repository": false,
+  "limitations": [
+    "One supplied photo; does not establish accuracy for all license designs"
+  ]
+}

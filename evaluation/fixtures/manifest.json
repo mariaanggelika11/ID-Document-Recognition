@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "evaluation_kind": "metric_fixture_only",
+  "samples": [
+    {
+      "id": "metric-exact", "data_category": "synthetic", "jurisdiction": "CA", "layout_id": "invented-metric-card-v1", "split": "test", "subject_group": "synthetic-a",
+      "prediction_path": "predictions/exact.json",
+      "expected": {"fields": {"license_number": "00001234", "date_of_birth": "1990-01-02", "middle_name": null}, "issuing_jurisdiction": "CA", "raw_text": "SYNTHETIC SAMPLE\nNOT VALID"}
+    },
+    {
+      "id": "metric-incorrect-accepted", "data_category": "synthetic", "jurisdiction": "CA", "layout_id": "invented-metric-card-v1", "split": "test", "subject_group": "synthetic-b",
+      "prediction_path": "predictions/incorrect.json",
+      "expected": {"fields": {"license_number": "00005678", "date_of_birth": "1991-02-03", "middle_name": null}, "issuing_jurisdiction": "CA", "raw_text": "SYNTHETIC SAMPLE\nNOT VALID"}
+    },
+    {
+      "id": "metric-missing-review", "data_category": "synthetic", "jurisdiction": "TX", "layout_id": "invented-metric-card-v2", "split": "test", "subject_group": "synthetic-c",
+      "prediction_path": "predictions/missing.json",
+      "expected": {"fields": {"license_number": "00009012", "date_of_birth": null, "middle_name": null}, "issuing_jurisdiction": "TX"}
+    }
+  ]
+}

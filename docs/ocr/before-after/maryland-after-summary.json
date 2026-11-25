@@ -1,0 +1,73 @@
+{
+  "source_kind": "user_uploaded_fictional_example_local_original",
+  "dimensions": {
+    "width": 1174,
+    "height": 660
+  },
+  "line_count": 35,
+  "populated_field_count": 14,
+  "fields": {
+    "license_number": "MD-12345678901",
+    "first_name": null,
+    "given_names": "JOHN DOE",
+    "middle_name": null,
+    "last_name": "SAMPLE",
+    "name_suffix": null,
+    "full_name": null,
+    "date_of_birth": "1990-05-25",
+    "issue_date": "2025-10-01",
+    "expiration_date": "2033-10-01",
+    "street_address": "123 LONG EXAMPLE NAME ST 1000",
+    "address_line_2": null,
+    "city": "ANYTOWN",
+    "state": "MD",
+    "zip_code": "20650",
+    "license_class": "B",
+    "sex": "M",
+    "height": "5'10\"",
+    "weight": "180",
+    "eye_color": null,
+    "hair_color": null,
+    "restrictions": null,
+    "endorsements": null,
+    "document_discriminator": null,
+    "real_id_indicator": null,
+    "under_21_indicator": null
+  },
+  "raw_fields": {
+    "license_number": "MD-12345678901",
+    "given_names": "JOHN DOE",
+    "last_name": "SAMPLE",
+    "date_of_birth": "05/25/1990",
+    "issue_date": "10/01/2025",
+    "expiration_date": "10/01/2033",
+    "street_address": "123 LONG EXAMPLE NAME ST 1000",
+    "city": "ANYTOWN",
+    "state": "MD",
+    "zip_code": "20650",
+    "license_class": "B",
+    "sex": "M",
+    "height": "5-10\"",
+    "weight": "180"
+  },
+  "warnings": [
+    "DOCUMENT_REGION_UNCONFIRMED",
+    "UNCERTAIN_FIELD",
+    "UNCERTAIN_FIELD",
+    "UNVALIDATED_LAYOUT"
+  ],
+  "processing": {
+    "engine": "paddleocr",
+    "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+    "duration_ms": 2518.8,
+    "scores_calibrated": false,
+    "ocr_line_count": 35,
+    "original_ocr_line_count": 35,
+    "attribute_retry_count": 0,
+    "extracted_field_count": 14
+  },
+  "date_context": {
+    "date_order": "MDY",
+    "source": "document_type:US_DRIVER_LICENSE"
+  }
+}

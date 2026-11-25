@@ -1,0 +1,4900 @@
+{
+  "test_kind": "actual_cpu_ocr_small_card_quality",
+  "route_mocks": false,
+  "notice": "18 fixed controlled scenes (16 printed-data targets plus two negative quality checks), including six schematic layouts and the authorized example. The exact newly reported camera JPEG was unavailable. This does not establish all-photo or official state-design coverage.",
+  "summary": {
+    "positive_cases": 16,
+    "exact_positive_cases": 8,
+    "printed_fields": 159,
+    "exact_printed_fields": 126,
+    "printed_name_fields": 32,
+    "exact_printed_name_fields": 29,
+    "exact_name_cases": 14,
+    "negative_cases": 2,
+    "negative_checks_passed": 1,
+    "basic_negative_checks_passed": 2,
+    "edge_review_cases": 1,
+    "edge_review_checks_passed": 0
+  },
+  "cases": [
+    {
+      "id": "california-separated-name-labels-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "c30a17455a4ff9395e0dac20b75ca5d397a528a175fdb9d6d128e11aee38bf81",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "C00912233",
+          "actual": "C00912233",
+          "raw_value": "C00912233",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "first_name": {
+          "expected": "ANNE-MARIE",
+          "actual": "ANNE-MARIE",
+          "raw_value": "ANNE-MARIE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "O'NEILL",
+          "actual": "O'NEILL",
+          "raw_value": "O'NEILL",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1989-01-17",
+          "actual": "1989-01-17",
+          "raw_value": "01/17/1989",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2034-04-30",
+          "actual": "2034-04-30",
+          "raw_value": "04/30/2034",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "CA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8881.8,
+        "scores_calibrated": false,
+        "ocr_line_count": 28,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 23,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.074,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "first_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "california-separated-name-labels-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "21788362ed0771de4d15efa45cfada0e4bf025b31029c521cdbc4340e442f398",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "C00912233",
+          "actual": "C00912233",
+          "raw_value": "C00912233",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "first_name": {
+          "expected": "ANNE-MARIE",
+          "actual": "ANNE-MARIE",
+          "raw_value": "ANNE-MARIE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "O'NEILL",
+          "actual": "O'NEILL",
+          "raw_value": "O'NEILL",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1989-01-17",
+          "actual": "1989-01-17",
+          "raw_value": "01/17/1989",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2034-04-30",
+          "actual": "2034-04-30",
+          "raw_value": "04/30/2034",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "CA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8039.3,
+        "scores_calibrated": false,
+        "ocr_line_count": 28,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 16,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.1042,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "first_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "new-york-numbered-given-names-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "a2e22b22a0478f296e0bc8df1097b8c74e61d0dc20623116d039bd85d4a5785e",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "N00124567",
+          "actual": "N00124567",
+          "raw_value": "N00124567",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "LUCIA MARIA",
+          "actual": "LUCIA MARIA",
+          "raw_value": "LUCIA MARIA",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "DE LA CRUZ",
+          "actual": "DE LA CRUZ",
+          "raw_value": "DE LA CRUZ",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1992-09-23",
+          "actual": "1992-09-23",
+          "raw_value": "09/23/1992",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2035-02-28",
+          "actual": "2035-02-28",
+          "raw_value": "02/28/2035",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "NY",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8384.0,
+        "scores_calibrated": false,
+        "ocr_line_count": 18,
+        "original_ocr_line_count": 11,
+        "initial_ocr_line_count": 18,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0727,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "new-york-numbered-given-names-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "3ef861d9790abe39d66e3c7fb628bf36daf0cc736f815e6e346a38044cadd97d",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "N00124567",
+          "actual": "N00124567",
+          "raw_value": "N00124567",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "LUCIA MARIA",
+          "actual": "LUCIA MARIA",
+          "raw_value": "LUCIA MARIA",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "DE LA CRUZ",
+          "actual": "DE LA CRUZ",
+          "raw_value": "DE LA CRUZ",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1992-09-23",
+          "actual": "1992-09-23",
+          "raw_value": "09/23/1992",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2035-02-28",
+          "actual": "2035-02-28",
+          "raw_value": "02/28/2035",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "NY",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8359.5,
+        "scores_calibrated": false,
+        "ocr_line_count": 18,
+        "original_ocr_line_count": 11,
+        "initial_ocr_line_count": 11,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0976,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "florida-stacked-family-suffix-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "12396da1904f80834f0eb4940b30d41bfc17cd665dc9f9710ada5a9a15f3a5c2",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "F00455781",
+          "actual": "F00455781",
+          "raw_value": "F00455781",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "ELENA ROSE",
+          "actual": "ELENA ROSE",
+          "raw_value": "ELENA ROSE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "VAN DER MEER",
+          "actual": "VAN DER MEER",
+          "raw_value": "VAN DER MEER",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "name_suffix": {
+          "expected": "JR",
+          "actual": "JR",
+          "raw_value": "JR",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1986-03-11",
+          "actual": "1986-03-11",
+          "raw_value": "03/11/1986",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2033-07-20",
+          "actual": "2033-07-20",
+          "raw_value": "07/20/2033",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "OR",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "FL",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7857.2,
+        "scores_calibrated": false,
+        "ocr_line_count": 39,
+        "original_ocr_line_count": 25,
+        "initial_ocr_line_count": 25,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": false,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 3,
+        "ocr_inference_count": 3,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-7",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-12"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-10",
+              "alt-text-9",
+              "alt-text-14"
+            ]
+          },
+          {
+            "field": "name_suffix",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13",
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-16",
+              "alt-text-15",
+              "alt-text-18"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-18",
+              "alt-text-17"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-19"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 7
+      },
+      "error": null
+    },
+    {
+      "id": "florida-stacked-family-suffix-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "7428c308de871868f0b0b9956bcd1ccd157b5d23d6366425e34e605c0bade981",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "F00455781",
+          "actual": "F00455781",
+          "raw_value": "F00455781",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "ELENA ROSE",
+          "actual": "ELENA ROSE",
+          "raw_value": "ELENA ROSE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "VAN DER MEER",
+          "actual": "ELENA ROSE",
+          "raw_value": "ELENA ROSE",
+          "status": "extracted",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "name_suffix": {
+          "expected": "JR",
+          "actual": "JR",
+          "raw_value": "JR",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1986-03-11",
+          "actual": "1986-03-11",
+          "raw_value": "03/11/1986",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2033-07-20",
+          "actual": "2033-07-20",
+          "raw_value": "07/20/2033",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "names_exact": false,
+      "negative_checks": null,
+      "issuing_jurisdiction": "FL",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7164.2,
+        "scores_calibrated": false,
+        "ocr_line_count": 32,
+        "original_ocr_line_count": 18,
+        "initial_ocr_line_count": 18,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": false,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 3,
+        "ocr_inference_count": 3,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3",
+              "alt-text-2"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "name_suffix",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-9",
+              "alt-text-14"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-15"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-16",
+              "alt-text-15"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-16",
+              "alt-text-15"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-16",
+              "alt-text-15"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 10
+      },
+      "error": null
+    },
+    {
+      "id": "texas-inline-hyphenated-family-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "958877fec04b14a9d0a08dd9b4e67a24e27c803336503e91c6e8131478acc6fb",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "T00887561",
+          "actual": "T00887561",
+          "raw_value": "T00887561",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "first_name": {
+          "expected": "AVERY",
+          "actual": "AVERY",
+          "raw_value": "AVERY",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "SMITH-JONES",
+          "actual": "SMITH-JONES",
+          "raw_value": "SMITH-JONES",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1995-12-05",
+          "actual": "1995-12-05",
+          "raw_value": "12/05/1995",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2034-08-19",
+          "actual": "2034-08-19",
+          "raw_value": "08/19/2034",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "OR",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "TX",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7144.8,
+        "scores_calibrated": false,
+        "ocr_line_count": 17,
+        "original_ocr_line_count": 11,
+        "initial_ocr_line_count": 18,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6,
+              "reason": "superseded_by_higher_ranked_reading"
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.074,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "first_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 6
+      },
+      "error": null
+    },
+    {
+      "id": "texas-inline-hyphenated-family-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "b5ff4d0fe64a36cf5ef281a1adb06599111d23e73f33dc5c88dc67426865957f",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "T00887561",
+          "actual": "T00887561",
+          "raw_value": "T00887561",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "first_name": {
+          "expected": "AVERY",
+          "actual": "AVERY",
+          "raw_value": "AVERY",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "SMITH-JONES",
+          "actual": "SMITH-JONES",
+          "raw_value": "SMITH-JONES",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1995-12-05",
+          "actual": "1995-12-05",
+          "raw_value": "12/05/1995",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2034-08-19",
+          "actual": "2034-08-19",
+          "raw_value": "08/19/2034",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "TX",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7162.5,
+        "scores_calibrated": false,
+        "ocr_line_count": 18,
+        "original_ocr_line_count": 11,
+        "initial_ocr_line_count": 12,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0996,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "first_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "washington-two-columns-givens-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "78cc63ab2553ad5247a21e9138ed741bb7d715b1dab23334c6662f224fd7ddcf",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "W00781244",
+          "actual": "W00781244",
+          "raw_value": "W00781244",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "KAI LI",
+          "actual": "KAI LI",
+          "raw_value": "KAI LI",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "ST JOHN",
+          "actual": "ST JOHN",
+          "raw_value": "ST JOHN",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1991-06-14",
+          "actual": "1991-06-14",
+          "raw_value": "06/14/1991",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2032-11-16",
+          "actual": "2032-11-16",
+          "raw_value": "11/16/2032",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "WA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8263.3,
+        "scores_calibrated": false,
+        "ocr_line_count": 28,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 23,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0719,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "washington-two-columns-givens-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "882c900e268aed89cd27b361eefb4d867f110c88fe4fcabac1616e24ad1a55fd",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "W00781244",
+          "actual": "W00781244",
+          "raw_value": "W00781244",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "KAI LI",
+          "actual": "KAI LI",
+          "raw_value": "KAI LI",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "ST JOHN",
+          "actual": "ST JOHN",
+          "raw_value": "ST JOHN",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1991-06-14",
+          "actual": "1991-06-14",
+          "raw_value": "06/14/1991",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2032-11-16",
+          "actual": "2032-11-16",
+          "raw_value": "11/16/2032",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "WA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8131.7,
+        "scores_calibrated": false,
+        "ocr_line_count": 29,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 16,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 6,
+              "reason": "superseded_by_higher_ranked_reading"
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.1016,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 6
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3",
+              "alt-text-2"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "whitespace_disagreement",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 9
+      },
+      "error": null
+    },
+    {
+      "id": "virginia-preserved-full-name-small_phone",
+      "condition": "small_phone",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "1892241cd3f25f280c9d6559b795c92aaeeb4f1b5d75454ebc7927b01a4f75be",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "V00345678",
+          "actual": "V00345678",
+          "raw_value": "V00345678",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "full_name": {
+          "expected": "MORGAN ELLIS PARKER",
+          "actual": "MORGAN ELLIS PARKER",
+          "raw_value": "MORGAN ELLIS PARKER",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1988-10-26",
+          "actual": "1988-10-26",
+          "raw_value": "10/26/1988",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2036-09-17",
+          "actual": "2036-09-17",
+          "raw_value": "09/17/2036",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "OR",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "VA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 8541.9,
+        "scores_calibrated": false,
+        "ocr_line_count": 31,
+        "original_ocr_line_count": 21,
+        "initial_ocr_line_count": 21,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": false,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0602,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 5
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.074,
+              "accepted": false,
+              "critical_fields": 5,
+              "important_fields": 5
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-7",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "full_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-10",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-15"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 5
+      },
+      "error": null
+    },
+    {
+      "id": "virginia-preserved-full-name-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "c718723ba23287d6e01f32470959869a960f373fc917cd4b7800b0a4357e9328",
+      "passed": true,
+      "comparisons": {
+        "license_number": {
+          "expected": "V00345678",
+          "actual": "V00345678",
+          "raw_value": "V00345678",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "full_name": {
+          "expected": "MORGAN ELLIS PARKER",
+          "actual": "MORGAN ELLIS PARKER",
+          "raw_value": "MORGAN ELLIS PARKER",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1988-10-26",
+          "actual": "1988-10-26",
+          "raw_value": "10/26/1988",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2036-09-17",
+          "actual": "2036-09-17",
+          "raw_value": "09/17/2036",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": "TEST CITY",
+          "raw_value": "TEST CITY",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "state": {
+          "expected": "OR",
+          "actual": "OR",
+          "raw_value": "OR",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": "97035",
+          "raw_value": "97035",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "VA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7625.8,
+        "scores_calibrated": false,
+        "ocr_line_count": 24,
+        "original_ocr_line_count": 14,
+        "initial_ocr_line_count": 14,
+        "document_region_reread": {
+          "attempted": 2,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "contour",
+              "area_fraction": 0.0886,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 5
+            },
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0996,
+              "accepted": false,
+              "critical_fields": 3,
+              "important_fields": 4
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 4,
+        "ocr_inference_count": 4,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "full_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-6",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-7"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-10",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 8
+      },
+      "error": null
+    },
+    {
+      "id": "supplied-maryland-small_phone",
+      "condition": "small_phone",
+      "data_category": "authorized_supplied_example",
+      "positive_readable_target": true,
+      "image_sha256": "88542d716c468caafd69805a8eb94e72af322c3819af9ad5cde09612fde593f0",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "MD-12345678901",
+          "actual": "MD-12345678901",
+          "raw_value": "MD-12345678901",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "JOHN DOE",
+          "actual": "JOHN DOE",
+          "raw_value": "JOHN DOE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "SAMPLE",
+          "actual": "SAMPLE",
+          "raw_value": "SAMPLE",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1990-05-25",
+          "actual": "1990-05-25",
+          "raw_value": "05/25/1990",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "issue_date": {
+          "expected": "2025-10-01",
+          "actual": "2025-10-01",
+          "raw_value": "10/01/2025",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2033-10-01",
+          "actual": "2033-10-01",
+          "raw_value": "10/01/2033",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "123 LONG EXAMPLE NAME ST 1000",
+          "raw_value": "123 LONG EXAMPLE NAME ST 1000",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "ANYTOWN",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "MD",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "20650",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "sex": {
+          "expected": "M",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "height": {
+          "expected": "5'10\"",
+          "actual": "5'10\"",
+          "raw_value": "5-10\"",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "weight": {
+          "expected": "180",
+          "actual": "180",
+          "raw_value": "180",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "license_class": {
+          "expected": "B",
+          "actual": "B",
+          "raw_value": "B",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "MD",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 11864.9,
+        "scores_calibrated": false,
+        "ocr_line_count": 48,
+        "original_ocr_line_count": 32,
+        "initial_ocr_line_count": 29,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0764,
+              "accepted": true,
+              "critical_fields": 3,
+              "important_fields": 5
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 1,
+          "selected": true,
+          "attempts": [
+            {
+              "operation": "higher_resolution_text_detection",
+              "rotation_degrees_clockwise": 0,
+              "accepted": true,
+              "region_reread": {
+                "attempted": 1,
+                "selected": true,
+                "candidates": [
+                  {
+                    "source": "ocr_cluster",
+                    "area_fraction": 0.9205,
+                    "accepted": true,
+                    "critical_fields": 5,
+                    "important_fields": 7
+                  }
+                ],
+                "ambiguous": false
+              },
+              "critical_fields": 5,
+              "important_fields": 7
+            }
+          ],
+          "failures": 0
+        },
+        "reading_inference_count": 5,
+        "ocr_inference_count": 5,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-6",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-15",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "issue_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-30",
+              "alt-text-28"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-24",
+              "alt-text-18",
+              "alt-text-30"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "license_class",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-29",
+              "alt-text-26"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 10
+      },
+      "error": null
+    },
+    {
+      "id": "supplied-maryland-table_hand_perspective",
+      "condition": "table_hand_perspective",
+      "data_category": "authorized_supplied_example",
+      "positive_readable_target": true,
+      "image_sha256": "c6cebe6802fe48ff60658ab685813591c35261bb8ddc4363fbddf47d841aca77",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "MD-12345678901",
+          "actual": "MD-12345678901",
+          "raw_value": "MD-12345678901",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "JOHN DOE",
+          "actual": "JOHN DOE",
+          "raw_value": "JOHN DOE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "SAMPLE",
+          "actual": "SAMPLE",
+          "raw_value": "SAMPLE",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1990-05-25",
+          "actual": "1990-05-25",
+          "raw_value": "05/25/1990",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "issue_date": {
+          "expected": "2025-10-01",
+          "actual": "2025-10-01",
+          "raw_value": "10/01/2025",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "expiration_date": {
+          "expected": "2033-10-01",
+          "actual": "2033-10-01",
+          "raw_value": "10/01/2033",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "123 LONG EXAMPLE NAME ST 1000",
+          "raw_value": "123 LONG EXAMPLE NAME ST 1000",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "ANYTOWN",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "MD",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "20650",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "sex": {
+          "expected": "M",
+          "actual": "M",
+          "raw_value": "M",
+          "status": "needs_review",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "height": {
+          "expected": "5'10\"",
+          "actual": "5'10\"",
+          "raw_value": "5-10",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "weight": {
+          "expected": "180",
+          "actual": "180",
+          "raw_value": "180",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        },
+        "license_class": {
+          "expected": "B",
+          "actual": "B",
+          "raw_value": "B",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2
+          ],
+          "failure_layer": null
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "MD",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 7329.6,
+        "scores_calibrated": false,
+        "ocr_line_count": 50,
+        "original_ocr_line_count": 34,
+        "initial_ocr_line_count": 27,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.1127,
+              "accepted": true,
+              "critical_fields": 5,
+              "important_fields": 7
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 3,
+        "ocr_inference_count": 3,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-9",
+              "alt-text-8",
+              "alt-text-12"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-24",
+              "alt-text-20",
+              "alt-text-18"
+            ]
+          },
+          {
+            "field": "issue_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-30",
+              "alt-text-26"
+            ]
+          },
+          {
+            "field": "expiration_date",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-21",
+              "alt-text-16",
+              "alt-text-30"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": false,
+            "reason": "unsupported_alternate_field"
+          },
+          {
+            "field": "license_class",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-32",
+              "alt-text-27"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 13
+      },
+      "error": null
+    },
+    {
+      "id": "california-separated-name-labels-resolution_probe",
+      "condition": "resolution_probe",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": true,
+      "image_sha256": "7b70a588fcd4032a932cc69a8795abb25db4d5ae5984e4cc7d844d7789b60bf0",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "C00912233",
+          "actual": "02",
+          "raw_value": "02",
+          "status": "needs_review",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            2,
+            3
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "first_name": {
+          "expected": "ANNE-MARIE",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            6
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "last_name": {
+          "expected": "O'NEILL",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            2,
+            3
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "date_of_birth": {
+          "expected": "1989-01-17",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            2,
+            3
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "expiration_date": {
+          "expected": "2034-04-30",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            6
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "street_address": {
+          "expected": "84 FICTIONAL EXAMPLE RD",
+          "actual": "84 FICTIONAL EXAMPLE RD",
+          "raw_value": "84 FICTIONAL EXAMPLE RD",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "TEST CITY",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "state": {
+          "expected": "OR",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "zip_code": {
+          "expected": "97035",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "names_exact": false,
+      "negative_checks": null,
+      "issuing_jurisdiction": "CA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "MISSING_FIRST_NAME",
+        "MISSING_LAST_NAME",
+        "MISSING_DATE_OF_BIRTH",
+        "MISSING_EXPIRATION_DATE",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 16210.2,
+        "scores_calibrated": false,
+        "ocr_line_count": 16,
+        "original_ocr_line_count": 13,
+        "initial_ocr_line_count": 18,
+        "document_region_reread": {
+          "attempted": 0,
+          "selected": false,
+          "candidates": [],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 4,
+          "selected": true,
+          "attempts": [
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 180,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            },
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 90,
+              "accepted": false,
+              "region_reread": {
+                "attempted": 1,
+                "selected": true,
+                "candidates": [
+                  {
+                    "source": "contour",
+                    "area_fraction": 0.2447,
+                    "accepted": true,
+                    "critical_fields": 0,
+                    "important_fields": 1
+                  }
+                ],
+                "ambiguous": false
+              },
+              "critical_fields": 0,
+              "important_fields": 1
+            },
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 270,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            },
+            {
+              "operation": "higher_resolution_text_detection",
+              "rotation_degrees_clockwise": 0,
+              "accepted": true,
+              "region_reread": {
+                "attempted": 0,
+                "selected": false,
+                "candidates": [],
+                "ambiguous": false
+              },
+              "critical_fields": 1,
+              "important_fields": 2
+            }
+          ],
+          "failures": 0
+        },
+        "reading_inference_count": 7,
+        "ocr_inference_count": 7,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": false,
+            "reason": "models_disagree",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 2
+      },
+      "error": null
+    },
+    {
+      "id": "supplied-maryland-resolution_probe",
+      "condition": "resolution_probe",
+      "data_category": "authorized_supplied_example",
+      "positive_readable_target": true,
+      "image_sha256": "bd71c88965735cd9d233fc68ac5297679c079b960c5faca4366d66abebb2825e",
+      "passed": false,
+      "comparisons": {
+        "license_number": {
+          "expected": "MD-12345678901",
+          "actual": "MD-12345678901",
+          "raw_value": "MD-12345678901",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "given_names": {
+          "expected": "JOHN DOE",
+          "actual": "JOHN DOE",
+          "raw_value": "JOHN DOE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "last_name": {
+          "expected": "SAMPLE",
+          "actual": "SAMPLE",
+          "raw_value": "SAMPLE",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "date_of_birth": {
+          "expected": "1990-05-25",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "issue_date": {
+          "expected": "2025-10-01",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "expiration_date": {
+          "expected": "2033-10-01",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "initial_reading_lost_downstream"
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "123 LONG EXAMPLE NAME ST 1000",
+          "raw_value": "123 LONG EXAMPLE NAME ST 1000",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "city": {
+          "expected": "ANYTOWN",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "state": {
+          "expected": "MD",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "zip_code": {
+          "expected": "20650",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "sex": {
+          "expected": "M",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        },
+        "height": {
+          "expected": "5'10\"",
+          "actual": "5'10\"",
+          "raw_value": "5-10\"",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "weight": {
+          "expected": "180",
+          "actual": "180",
+          "raw_value": "180",
+          "status": "extracted",
+          "matches": true,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": null
+        },
+        "license_class": {
+          "expected": "B",
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": false,
+          "observed_in_ocr_attempts": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "failure_layer": "read_in_attempt_not_selected_or_mapped"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "names_exact": true,
+      "negative_checks": null,
+      "issuing_jurisdiction": "MD",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "MISSING_DATE_OF_BIRTH",
+        "MISSING_EXPIRATION_DATE",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 9982.8,
+        "scores_calibrated": false,
+        "ocr_line_count": 38,
+        "original_ocr_line_count": 29,
+        "initial_ocr_line_count": 21,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": true,
+          "candidates": [
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0498,
+              "accepted": true,
+              "critical_fields": 2,
+              "important_fields": 3
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 1,
+          "selected": true,
+          "attempts": [
+            {
+              "operation": "higher_resolution_text_detection",
+              "rotation_degrees_clockwise": 0,
+              "accepted": true,
+              "region_reread": {
+                "attempted": 1,
+                "selected": true,
+                "candidates": [
+                  {
+                    "source": "ocr_cluster",
+                    "area_fraction": 0.8478,
+                    "accepted": true,
+                    "critical_fields": 3,
+                    "important_fields": 4
+                  }
+                ],
+                "ambiguous": false
+              },
+              "critical_fields": 3,
+              "important_fields": 4
+            }
+          ],
+          "failures": 0
+        },
+        "reading_inference_count": 5,
+        "ocr_inference_count": 5,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3",
+              "alt-text-1"
+            ]
+          },
+          {
+            "field": "given_names",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-10",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-7",
+              "alt-text-10"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-12",
+              "alt-text-11"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 6
+      },
+      "error": null
+    },
+    {
+      "id": "heavy_blur_negative",
+      "condition": "heavy_blur_negative",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": false,
+      "image_sha256": "1de842835cdbbed13b9b610cc85b4dd67cd8a9f32ae04983b4efbf20e5078885",
+      "passed": true,
+      "comparisons": {},
+      "name_fields": [],
+      "names_exact": null,
+      "negative_checks": {
+        "requires_review": true,
+        "quality_or_recapture_warning": true,
+        "hidden_values_not_fabricated": true
+      },
+      "issuing_jurisdiction": null,
+      "document_type": "UNKNOWN",
+      "warnings": [
+        "POSSIBLE_BLUR",
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "MISSING_LICENSE_NUMBER",
+        "MISSING_FIRST_NAME",
+        "MISSING_LAST_NAME",
+        "MISSING_DATE_OF_BIRTH",
+        "MISSING_EXPIRATION_DATE",
+        "ISSUER_UNRESOLVED",
+        "UNRECOGNIZED_DOCUMENT",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 4742.9,
+        "scores_calibrated": false,
+        "ocr_line_count": 2,
+        "original_ocr_line_count": 2,
+        "initial_ocr_line_count": 2,
+        "document_region_reread": {
+          "attempted": 0,
+          "selected": false,
+          "candidates": [],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 4,
+          "selected": false,
+          "attempts": [
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 90,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            },
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 270,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            },
+            {
+              "operation": "whole_document_rotation",
+              "rotation_degrees_clockwise": 180,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            },
+            {
+              "operation": "higher_resolution_text_detection",
+              "rotation_degrees_clockwise": 0,
+              "accepted": false,
+              "critical_fields": 0,
+              "important_fields": 0
+            }
+          ],
+          "failures": 0
+        },
+        "reading_inference_count": 6,
+        "ocr_inference_count": 6,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": null,
+            "accepted": false,
+            "reason": "document_type_disagreement"
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 0
+      },
+      "error": null
+    },
+    {
+      "id": "frame_cut_negative",
+      "condition": "frame_cut_negative",
+      "data_category": "authored_synthetic",
+      "positive_readable_target": false,
+      "image_sha256": "92a68258b9f865254d6d4dd751686cacd6da28b6f67ae065a63df353d7af6234",
+      "passed": false,
+      "comparisons": {},
+      "name_fields": [],
+      "names_exact": null,
+      "negative_checks": {
+        "requires_review": true,
+        "quality_or_recapture_warning": true,
+        "hidden_values_not_fabricated": true
+      },
+      "edge_review_checks": {
+        "partial_name_is_not_presented_as_certain": false,
+        "specific_edge_warning_for_partial_text": false,
+        "recapture_recommended": false
+      },
+      "issuing_jurisdiction": "CA",
+      "document_type": "US_DRIVER_LICENSE",
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "MISSING_EXPIRATION_DATE",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 9906.2,
+        "scores_calibrated": false,
+        "ocr_line_count": 26,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 16,
+        "document_region_reread": {
+          "attempted": 1,
+          "selected": false,
+          "candidates": [
+            {
+              "source": "ocr_cluster",
+              "area_fraction": 0.0986,
+              "accepted": false,
+              "critical_fields": 4,
+              "important_fields": 5
+            }
+          ],
+          "ambiguous": false
+        },
+        "robust_reading": {
+          "attempted": 1,
+          "selected": false,
+          "attempts": [
+            {
+              "operation": "higher_resolution_text_detection",
+              "rotation_degrees_clockwise": 0,
+              "accepted": false,
+              "region_reread": {
+                "attempted": 1,
+                "selected": true,
+                "candidates": [
+                  {
+                    "source": "ocr_cluster",
+                    "area_fraction": 0.1058,
+                    "accepted": true,
+                    "critical_fields": 4,
+                    "important_fields": 5
+                  }
+                ],
+                "ambiguous": false
+              },
+              "critical_fields": 4,
+              "important_fields": 5
+            }
+          ],
+          "failures": 0
+        },
+        "reading_inference_count": 5,
+        "ocr_inference_count": 5,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [
+          {
+            "field": "license_number",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-4",
+              "alt-text-3"
+            ]
+          },
+          {
+            "field": "first_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-8",
+              "alt-text-6"
+            ]
+          },
+          {
+            "field": "last_name",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-7",
+              "alt-text-5"
+            ]
+          },
+          {
+            "field": "date_of_birth",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-11",
+              "alt-text-9"
+            ]
+          },
+          {
+            "field": "street_address",
+            "accepted": true,
+            "reason": "agreement",
+            "selected_model": "en_PP-OCRv4_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "city",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "state",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          },
+          {
+            "field": "zip_code",
+            "accepted": true,
+            "reason": "recovered_missing_labeled_field",
+            "selected_model": "en_PP-OCRv5_mobile_rec",
+            "alternate_evidence_ids": [
+              "alt-text-14",
+              "alt-text-13"
+            ]
+          }
+        ],
+        "attribute_retry_count": 0,
+        "extracted_field_count": 8
+      },
+      "error": null
+    }
+  ],
+  "passed": false,
+  "baseline_batches": 2,
+  "by_condition": {
+    "frame_cut_negative": {
+      "positive_cases": 0,
+      "exact_positive_cases": 0,
+      "printed_fields": 0,
+      "exact_printed_fields": 0,
+      "printed_name_fields": 0,
+      "exact_printed_name_fields": 0,
+      "exact_name_cases": 0,
+      "negative_cases": 1,
+      "negative_checks_passed": 0,
+      "basic_negative_checks_passed": 1,
+      "edge_review_cases": 1,
+      "edge_review_checks_passed": 0
+    },
+    "heavy_blur_negative": {
+      "positive_cases": 0,
+      "exact_positive_cases": 0,
+      "printed_fields": 0,
+      "exact_printed_fields": 0,
+      "printed_name_fields": 0,
+      "exact_printed_name_fields": 0,
+      "exact_name_cases": 0,
+      "negative_cases": 1,
+      "negative_checks_passed": 1,
+      "basic_negative_checks_passed": 1,
+      "edge_review_cases": 0,
+      "edge_review_checks_passed": 0
+    },
+    "resolution_probe": {
+      "positive_cases": 2,
+      "exact_positive_cases": 0,
+      "printed_fields": 23,
+      "exact_printed_fields": 7,
+      "printed_name_fields": 4,
+      "exact_printed_name_fields": 2,
+      "exact_name_cases": 1,
+      "negative_cases": 0,
+      "negative_checks_passed": 0,
+      "basic_negative_checks_passed": 0,
+      "edge_review_cases": 0,
+      "edge_review_checks_passed": 0
+    },
+    "small_phone": {
+      "positive_cases": 7,
+      "exact_positive_cases": 3,
+      "printed_fields": 68,
+      "exact_printed_fields": 55,
+      "printed_name_fields": 14,
+      "exact_printed_name_fields": 14,
+      "exact_name_cases": 7,
+      "negative_cases": 0,
+      "negative_checks_passed": 0,
+      "basic_negative_checks_passed": 0,
+      "edge_review_cases": 0,
+      "edge_review_checks_passed": 0
+    },
+    "table_hand_perspective": {
+      "positive_cases": 7,
+      "exact_positive_cases": 5,
+      "printed_fields": 68,
+      "exact_printed_fields": 64,
+      "printed_name_fields": 14,
+      "exact_printed_name_fields": 13,
+      "exact_name_cases": 6,
+      "negative_cases": 0,
+      "negative_checks_passed": 0,
+      "basic_negative_checks_passed": 0,
+      "edge_review_cases": 0,
+      "edge_review_checks_passed": 0
+    }
+  },
+  "negative_criteria_note": "Original basic quality/no-full-hidden-value checks are separate from the additional partial-edge certainty/recapture regression; the same additional checks are applied to the stored baseline response."
+}

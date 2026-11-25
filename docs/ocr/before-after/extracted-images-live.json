@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "engine": "paddleocr",
+  "detected_crops": [
+    {
+      "kind": "document",
+      "width": 900,
+      "height": 506,
+      "method": "processed_document",
+      "requires_review": true,
+      "decoded": true
+    },
+    {
+      "kind": "ghost_portrait",
+      "width": 134,
+      "height": 157,
+      "method": "local_face_detector",
+      "requires_review": true,
+      "decoded": true
+    },
+    {
+      "kind": "portrait",
+      "width": 279,
+      "height": 328,
+      "method": "local_face_detector",
+      "requires_review": true,
+      "decoded": true
+    },
+    {
+      "kind": "signature",
+      "width": 249,
+      "height": 93,
+      "method": "portrait_adjacent_ink",
+      "requires_review": true,
+      "decoded": true
+    }
+  ],
+  "signature_download_bytes_verified": true,
+  "signed_review_preserves_crops": true,
+  "compact_json_excludes_image_bytes": true,
+  "replacement_clears_crops": true,
+  "absent_parts_omitted": true,
+  "manual_analysis_requests": 2,
+  "mobile_horizontal_overflow": false,
+  "browser_errors": [],
+  "limitations": [
+    "One operator-selected sample plus one authored no-portrait fixture; not a general detection accuracy benchmark",
+    "Ghost portrait and signature are candidates requiring visual review"
+  ],
+  "source_images_saved_to_repository": false
+}

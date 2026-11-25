@@ -1,0 +1,52 @@
+{
+  "source": "supplied Maryland example, same locally processed pixels",
+  "model_unchanged": true,
+  "comparison": [
+    {
+      "variant": "original",
+      "duration_ms": 2546.9,
+      "ocr_token_count": 35,
+      "visible_annotated_fields": 13,
+      "exact_matches": 13,
+      "mismatches": {},
+      "total_populated_fields": 14
+    },
+    {
+      "variant": "upscale_1_5",
+      "duration_ms": 2745.1,
+      "ocr_token_count": 37,
+      "visible_annotated_fields": 13,
+      "exact_matches": 13,
+      "mismatches": {},
+      "total_populated_fields": 14
+    },
+    {
+      "variant": "contrast_clahe",
+      "duration_ms": 2109.1,
+      "ocr_token_count": 29,
+      "visible_annotated_fields": 13,
+      "exact_matches": 11,
+      "mismatches": {
+        "sex": {
+          "expected": "M",
+          "actual": null
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "23 LONG EXAMPLENAME ST 1000"
+        }
+      },
+      "total_populated_fields": 13
+    },
+    {
+      "variant": "mild_sharpen",
+      "duration_ms": 2246.9,
+      "ocr_token_count": 32,
+      "visible_annotated_fields": 13,
+      "exact_matches": 13,
+      "mismatches": {},
+      "total_populated_fields": 14
+    }
+  ],
+  "decision": "Retain non-destructive original; optional contrast changes corrupt visible address. Parser repair resolves primary failures without another inference pass."
+}

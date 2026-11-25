@@ -1,0 +1,38 @@
+id: generic-front-v1
+jurisdiction: null
+orientation: any
+version: 3
+status: tested_on_synthetic_data
+verified: false
+sources:
+  - Generic English field labels; this is not a verified state card design.
+  - https://kenticoprodupgrade.aamva.org/getmedia/feab821e-baa5-4524-b865-3eb172b51acd/2026-DLID-Card-Design-Standard.pdf
+known_limitations:
+  - Label aliases and spatial association require authorized state-layout benchmarks.
+  - No verified state-specific coordinates or identifier rules.
+  - Unlabeled names cannot be safely assigned to given and family names.
+  - REAL ID stars are not detected.
+regions: {}
+labels:
+  license_number: ['CUSTOMER IDENTIFIER', 'CUSTOMER ID', 'DL', 'DL NO', 'DL NUMBER', 'DLN', 'LICENSE NO', 'LICENSE NUMBER', 'DRIVER LICENSE NO', "DRIVER'S LICENSE NO", 'DRIVER LICENSE NUMBER', "DRIVER'S LICENSE NUMBER", 'LIC NO', 'ID NO']
+  first_name: ['FIRST NAME', 'FN']
+  given_names: ['GIVEN NAMES', 'GIVEN NAME', 'FIRST NAMES', 'FN/MN', 'FIRST/MIDDLE NAME', 'FIRST/MIDDLE NAMES', 'FIRST NAME/MIDDLE NAME', 'FIRST AND MIDDLE NAMES', 'FIRST & MIDDLE NAMES']
+  middle_name: ['MIDDLE NAME', 'MN']
+  last_name: ['LAST NAME', 'SURNAME', 'LN', 'FAMILY NAME']
+  name_suffix: ['SUFFIX']
+  full_name: ['FULL NAME', 'NAME', 'LAST/FIRST/MIDDLE', 'LAST NAME/FIRST NAME/MIDDLE NAME', 'LAST NAME, FIRST NAME']
+  date_of_birth: ['DOB', 'DATE OF BIRTH', 'BIRTH DATE', 'BIRTHDATE', 'BIRTH']
+  issue_date: ['ISS', 'ISSUED', 'ISSUE DATE', 'DATE ISSUED', 'DATE OF ISSUE', 'DATE OF ISS']
+  expiration_date: ['EXP', 'EXPIRES', 'EXPIRATION DATE', 'EXPIRATION', 'EXPIRY', 'DATE OF EXP', 'DATE OF EXPIRY', 'DATE OF EXPIRATION']
+  street_address: ['ADDRESS', 'ADDR', 'ADD', 'STREET ADDRESS', 'RESIDENCE ADDRESS']
+  address_line_2: ['ADDRESS LINE 2', 'APT', 'UNIT']
+  license_class: ['CLASS', 'CL', 'CLASSIFICATION', 'CLASSIFICATIONS', 'LICENSE CLASS']
+  sex: ['SEX']
+  height: ['HGT', 'HEIGHT', 'HT']
+  weight: ['WGT', 'WEIGHT', 'WT']
+  eye_color: ['EYES', 'EYE COLOR', 'EYE']
+  hair_color: ['HAIR', 'HAIR COLOR']
+  restrictions: ['RESTRICTIONS', 'REST', 'RSTR']
+  endorsements: ['ENDORSEMENTS', 'END', 'ENDOR']
+  document_discriminator: ['DD', 'DOCUMENT DISCRIMINATOR']
+  under_21_indicator: ['UNDER 21 UNTIL']

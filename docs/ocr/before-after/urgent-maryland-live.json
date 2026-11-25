@@ -1,0 +1,106 @@
+{
+  "test_date": "2026-11-25",
+  "status": "passed",
+  "route_mocks": false,
+  "original_source_image_copied": false,
+  "screenshot_uses_authored_synthetic_fixture": true,
+  "source_input_kind": "supplied_example",
+  "exact_reported_camera_capture_tested": false,
+  "pipeline": "Browser auto-upload -> Next.js proxy -> FastAPI -> real PaddleOCR CPU -> structured fields",
+  "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+  "source_duration_ms": 5969,
+  "source_ocr_regions": 56,
+  "source_populated_fields": 14,
+  "compact_exported_fields": 11,
+  "source_annotated_field_checks": {
+    "license_number": {
+      "expected": "MD-12345678901",
+      "actual": "MD-12345678901",
+      "passed": true
+    },
+    "last_name": {
+      "expected": "SAMPLE",
+      "actual": "SAMPLE",
+      "passed": true
+    },
+    "given_names": {
+      "expected": "JOHN DOE",
+      "actual": "JOHN DOE",
+      "passed": true
+    },
+    "first_name": {
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    "middle_name": {
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    "date_of_birth": {
+      "expected": "1990-05-25",
+      "actual": "1990-05-25",
+      "passed": true
+    },
+    "expiration_date": {
+      "expected": "2033-10-01",
+      "actual": "2033-10-01",
+      "passed": true
+    },
+    "issue_date": {
+      "expected": "2025-10-01",
+      "actual": "2025-10-01",
+      "passed": true
+    },
+    "sex": {
+      "expected": "M",
+      "actual": "M",
+      "passed": true
+    },
+    "height": {
+      "expected": "5'10\"",
+      "actual": "5'10\"",
+      "passed": true
+    },
+    "weight": {
+      "expected": "180",
+      "actual": "180",
+      "passed": true
+    },
+    "street_address": {
+      "expected": "123 LONG EXAMPLE NAME ST 1000",
+      "actual": "123 LONG EXAMPLE NAME ST 1000",
+      "passed": true
+    },
+    "city": {
+      "expected": "ANYTOWN",
+      "actual": "ANYTOWN",
+      "passed": true
+    },
+    "state": {
+      "expected": "MD",
+      "actual": "MD",
+      "passed": true
+    },
+    "zip_code": {
+      "expected": "20650",
+      "actual": "20650",
+      "passed": true
+    }
+  },
+  "critical_values_present": 5,
+  "unsplit_given_names_preserved": true,
+  "diagnostics_explicitly_requested": false,
+  "unchanged_image_reused_without_extra_request": true,
+  "user_correction_and_original_evidence_preserved": true,
+  "downloaded_json_verified": true,
+  "reset_verified": true,
+  "diagnostics_review_value_refreshed_and_machine_original_preserved": null,
+  "authored_fixture_annotations_checked": 18,
+  "browser_errors": [],
+  "limitations": [
+    "Original sample plus one authored synthetic fixture; no real-state design benchmark or nationwide accuracy claim.",
+    "Physical camera was not exercised by this upload flow."
+  ]
+}

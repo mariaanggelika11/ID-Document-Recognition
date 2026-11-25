@@ -1,0 +1,11 @@
+{
+  "status": "needs_review", "requires_review": true,
+  "issuing_jurisdiction": {"code": null},
+  "fields": {
+    "license_number": {"value": null, "status": "missing", "source": "ocr", "confidence": null},
+    "date_of_birth": {"value": null, "status": "missing", "source": "ocr", "confidence": null},
+    "middle_name": {"value": null, "status": "missing", "source": "ocr", "confidence": null}
+  },
+  "evidence": [],
+  "processing": {"duration_ms": 300}
+}

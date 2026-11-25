@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "purpose": "actual_ocr_regression_synthetic_only",
+  "samples": [
+    {
+      "id": "maryland-label-columns",
+      "image_path": "maryland-label-columns.png",
+      "jurisdiction": "MD",
+      "layout_id": "synthetic-label-columns-not-official-design",
+      "data_category": "synthetic",
+      "expected": {
+        "document_type": "US_DRIVER_LICENSE",
+        "issuing_jurisdiction": "MD",
+        "fields": {
+          "license_number": "MD-12345678901",
+          "last_name": "SAMPLE",
+          "given_names": "JOHN DOE",
+          "first_name": null,
+          "middle_name": null,
+          "date_of_birth": "1990-05-25",
+          "expiration_date": "2033-10-01",
+          "issue_date": "2025-10-01",
+          "sex": "M",
+          "height": "5'10\"",
+          "weight": "180",
+          "street_address": "123 LONG EXAMPLE NAME ST 1000",
+          "city": "ANYTOWN",
+          "state": "MD",
+          "zip_code": "20650",
+          "license_class": null,
+          "restrictions": "T",
+          "endorsements": null
+        }
+      },
+      "prediction_path": "predictions/maryland-label-columns.json"
+    },
+    {
+      "id": "texas-inline-rows",
+      "image_path": "texas-inline-rows.png",
+      "jurisdiction": "TX",
+      "layout_id": "synthetic-inline-rows-not-official-design",
+      "data_category": "synthetic",
+      "expected": {
+        "document_type": "US_DRIVER_LICENSE",
+        "issuing_jurisdiction": "TX",
+        "fields": {
+          "license_number": "TX-00098765",
+          "last_name": "EXAMPLE",
+          "first_name": "ALEX",
+          "given_names": null,
+          "middle_name": null,
+          "date_of_birth": "1987-08-21",
+          "issue_date": "2023-11-04",
+          "expiration_date": "2031-11-04",
+          "street_address": "45 SECOND EXAMPLE RD",
+          "city": "OTHER CITY",
+          "state": "WA",
+          "zip_code": "98101",
+          "sex": "F",
+          "height": "5'7\"",
+          "weight": "145",
+          "license_class": "C"
+        }
+      },
+      "prediction_path": "predictions/texas-inline-rows.json"
+    }
+  ]
+}

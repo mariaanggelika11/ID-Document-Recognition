@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:license-ocr:evaluation-manifest:1.0",
+  "title": "Authorized OCR evaluation manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "samples"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "evaluation_kind": {
+      "enum": [
+        "ocr_predictions",
+        "metric_fixture_only"
+      ]
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "data_category",
+          "jurisdiction",
+          "layout_id",
+          "expected",
+          "prediction_path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "data_category": {
+            "enum": [
+              "synthetic",
+              "authorized_real"
+            ]
+          },
+          "jurisdiction": {
+            "enum": [
+              "AK",
+              "AL",
+              "AR",
+              "AZ",
+              "CA",
+              "CO",
+              "CT",
+              "DC",
+              "DE",
+              "FL",
+              "GA",
+              "HI",
+              "IA",
+              "ID",
+              "IL",
+              "IN",
+              "KS",
+              "KY",
+              "LA",
+              "MA",
+              "MD",
+              "ME",
+              "MI",
+              "MN",
+              "MO",
+              "MS",
+              "MT",
+              "NC",
+              "ND",
+              "NE",
+              "NH",
+              "NJ",
+              "NM",
+              "NV",
+              "NY",
+              "OH",
+              "OK",
+              "OR",
+              "PA",
+              "RI",
+              "SC",
+              "SD",
+              "TN",
+              "TX",
+              "UT",
+              "VA",
+              "VT",
+              "WA",
+              "WI",
+              "WV",
+              "WY",
+              "UNKNOWN"
+            ]
+          },
+          "layout_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prediction_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "split": {
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          },
+          "subject_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_authorization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "object",
+            "required": [
+              "fields"
+            ],
+            "properties": {
+              "fields": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "issuing_jurisdiction": {
+                "enum": [
+                  "AK",
+                  "AL",
+                  "AR",
+                  "AZ",
+                  "CA",
+                  "CO",
+                  "CT",
+                  "DC",
+                  "DE",
+                  "FL",
+                  "GA",
+                  "HI",
+                  "IA",
+                  "ID",
+                  "IL",
+                  "IN",
+                  "KS",
+                  "KY",
+                  "LA",
+                  "MA",
+                  "MD",
+                  "ME",
+                  "MI",
+                  "MN",
+                  "MO",
+                  "MS",
+                  "MT",
+                  "NC",
+                  "ND",
+                  "NE",
+                  "NH",
+                  "NJ",
+                  "NM",
+                  "NV",
+                  "NY",
+                  "OH",
+                  "OK",
+                  "OR",
+                  "PA",
+                  "RI",
+                  "SC",
+                  "SD",
+                  "TN",
+                  "TX",
+                  "UT",
+                  "VA",
+                  "VT",
+                  "WA",
+                  "WI",
+                  "WV",
+                  "WY",
+                  null
+                ]
+              },
+              "document_type": {
+                "enum": [
+                  "US_DRIVER_LICENSE",
+                  "UNKNOWN"
+                ]
+              },
+              "raw_text": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "data_category": {
+                  "const": "authorized_real"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "source_authorization"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

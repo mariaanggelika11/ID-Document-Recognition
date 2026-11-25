@@ -1,0 +1,663 @@
+{
+  "schema_version": "1.0",
+  "purpose": "general_ocr_robustness_synthetic_only",
+  "notice": "Authored layouts and simulated conditions do not validate real state-design coverage or arbitrary photos.",
+  "samples": [
+    {
+      "id": "california-separated-name-labels-clean",
+      "image_path": "california-separated-name-labels-clean.png",
+      "layout": "abbreviated_columns",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "california-separated-name-labels-camera_light",
+      "image_path": "california-separated-name-labels-camera_light.jpg",
+      "layout": "abbreviated_columns",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "california-separated-name-labels-framed_perspective",
+      "image_path": "california-separated-name-labels-framed_perspective.jpg",
+      "layout": "abbreviated_columns",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "california-separated-name-labels-rotated",
+      "image_path": "california-separated-name-labels-rotated.jpg",
+      "layout": "abbreviated_columns",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 90,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "new-york-numbered-given-names-clean",
+      "image_path": "new-york-numbered-given-names-clean.png",
+      "layout": "numbered_rows",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "new-york-numbered-given-names-camera_light",
+      "image_path": "new-york-numbered-given-names-camera_light.jpg",
+      "layout": "numbered_rows",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "new-york-numbered-given-names-framed_perspective",
+      "image_path": "new-york-numbered-given-names-framed_perspective.jpg",
+      "layout": "numbered_rows",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "new-york-numbered-given-names-rotated",
+      "image_path": "new-york-numbered-given-names-rotated.jpg",
+      "layout": "numbered_rows",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 180,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "florida-stacked-family-suffix-clean",
+      "image_path": "florida-stacked-family-suffix-clean.png",
+      "layout": "stacked_columns",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "florida-stacked-family-suffix-camera_light",
+      "image_path": "florida-stacked-family-suffix-camera_light.jpg",
+      "layout": "stacked_columns",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "florida-stacked-family-suffix-framed_perspective",
+      "image_path": "florida-stacked-family-suffix-framed_perspective.jpg",
+      "layout": "stacked_columns",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "florida-stacked-family-suffix-rotated",
+      "image_path": "florida-stacked-family-suffix-rotated.jpg",
+      "layout": "stacked_columns",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 270,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name",
+        "name_suffix"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "texas-inline-hyphenated-family-clean",
+      "image_path": "texas-inline-hyphenated-family-clean.png",
+      "layout": "inline_rows",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "texas-inline-hyphenated-family-camera_light",
+      "image_path": "texas-inline-hyphenated-family-camera_light.jpg",
+      "layout": "inline_rows",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "texas-inline-hyphenated-family-framed_perspective",
+      "image_path": "texas-inline-hyphenated-family-framed_perspective.jpg",
+      "layout": "inline_rows",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "texas-inline-hyphenated-family-rotated",
+      "image_path": "texas-inline-hyphenated-family-rotated.jpg",
+      "layout": "inline_rows",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 90,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        }
+      },
+      "name_fields": [
+        "first_name",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "middle_name",
+        "given_names"
+      ]
+    },
+    {
+      "id": "washington-two-columns-givens-clean",
+      "image_path": "washington-two-columns-givens-clean.png",
+      "layout": "separated_columns",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "washington-two-columns-givens-camera_light",
+      "image_path": "washington-two-columns-givens-camera_light.jpg",
+      "layout": "separated_columns",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "washington-two-columns-givens-framed_perspective",
+      "image_path": "washington-two-columns-givens-framed_perspective.jpg",
+      "layout": "separated_columns",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "washington-two-columns-givens-rotated",
+      "image_path": "washington-two-columns-givens-rotated.jpg",
+      "layout": "separated_columns",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 180,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        }
+      },
+      "name_fields": [
+        "given_names",
+        "last_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name"
+      ]
+    },
+    {
+      "id": "virginia-preserved-full-name-clean",
+      "image_path": "virginia-preserved-full-name-clean.png",
+      "layout": "full_name_rows",
+      "condition": "clean",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name",
+        "given_names",
+        "last_name"
+      ]
+    },
+    {
+      "id": "virginia-preserved-full-name-camera_light",
+      "image_path": "virginia-preserved-full-name-camera_light.jpg",
+      "layout": "full_name_rows",
+      "condition": "camera_light",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name",
+        "given_names",
+        "last_name"
+      ]
+    },
+    {
+      "id": "virginia-preserved-full-name-framed_perspective",
+      "image_path": "virginia-preserved-full-name-framed_perspective.jpg",
+      "layout": "full_name_rows",
+      "condition": "framed_perspective",
+      "rotation_degrees_counterclockwise": 0,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name",
+        "given_names",
+        "last_name"
+      ]
+    },
+    {
+      "id": "virginia-preserved-full-name-rotated",
+      "image_path": "virginia-preserved-full-name-rotated.jpg",
+      "layout": "full_name_rows",
+      "condition": "rotated",
+      "rotation_degrees_counterclockwise": 270,
+      "data_category": "authored_synthetic",
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        }
+      },
+      "name_fields": [
+        "full_name"
+      ],
+      "expected_absent_name_fields": [
+        "first_name",
+        "middle_name",
+        "given_names",
+        "last_name"
+      ]
+    }
+  ]
+}

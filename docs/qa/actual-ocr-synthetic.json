@@ -1,0 +1,40 @@
+{
+  "test_kind": "actual_ocr_synthetic_only",
+  "image": "/private/tmp/clearline-synthetic-smoke.png",
+  "engine": {
+    "engine": "paddleocr",
+    "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+    "duration_ms": 32039.5,
+    "scores_calibrated": false
+  },
+  "recognized_line_count": 11,
+  "issuing_jurisdiction": {
+    "source": "ocr",
+    "original_code": null,
+    "original_name": null,
+    "original_confidence": null,
+    "code": "CA",
+    "name": "California",
+    "confidence": 0.895,
+    "alternatives": []
+  },
+  "extracted_fields": {
+    "license_number": "00012345",
+    "first_name": "SAMPLE",
+    "last_name": "PERSON",
+    "date_of_birth": "1995-06-15",
+    "issue_date": "2024-01-01",
+    "expiration_date": "2030-01-01",
+    "street_address": "123 EXAMPLE ST",
+    "city": "EXAMPLE CITY",
+    "state": "CA",
+    "zip_code": "90210"
+  },
+  "requires_review": true,
+  "warnings": [
+    "IMAGE_BRIGHT",
+    "DOCUMENT_REGION_UNCONFIRMED",
+    "UNVALIDATED_LAYOUT"
+  ],
+  "disclaimer": "One artificial label sheet is not evidence of state-design coverage or real-world accuracy."
+}

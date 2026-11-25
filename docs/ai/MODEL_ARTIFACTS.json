@@ -1,0 +1,53 @@
+{
+  "recorded_date": "2026-11-24",
+  "source": "Official Paddle BOS model host",
+  "files": [
+    {
+      "file": "PP-OCRv5_mobile_det/inference.json",
+      "bytes": 229777,
+      "sha256": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c"
+    },
+    {
+      "file": "PP-OCRv5_mobile_det/inference.pdiparams",
+      "bytes": 4692937,
+      "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b"
+    },
+    {
+      "file": "PP-OCRv5_mobile_det/inference.yml",
+      "bytes": 903,
+      "sha256": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699"
+    },
+    {
+      "file": "en_PP-OCRv4_mobile_rec/inference.json",
+      "bytes": 217706,
+      "sha256": "7a2302e09f0d501458db082cbcf21cdcb3a8d6dc9a143f73b17e297505f922f9"
+    },
+    {
+      "file": "en_PP-OCRv4_mobile_rec/inference.pdiparams",
+      "bytes": 7607269,
+      "sha256": "75f64a1ffb70c56b7a25655963ca16f5bf3286202e3f52ac972bee05cdee2f56"
+    },
+    {
+      "file": "en_PP-OCRv4_mobile_rec/inference.yml",
+      "bytes": 1376,
+      "sha256": "5f6b19b6b09b6b6f7924de6c25076d0b3528b6f641e64d4f12e6e6207ec33200"
+    },
+    {
+      "file": "en_PP-OCRv5_mobile_rec/inference.json",
+      "bytes": 217712,
+      "sha256": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753"
+    },
+    {
+      "file": "en_PP-OCRv5_mobile_rec/inference.pdiparams",
+      "bytes": 7772315,
+      "sha256": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b"
+    },
+    {
+      "file": "en_PP-OCRv5_mobile_rec/inference.yml",
+      "bytes": 3964,
+      "sha256": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067"
+    }
+  ],
+  "updated_date": "2026-11-25",
+  "additional_model_source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/en_PP-OCRv5_mobile_rec_infer.tar"
+}

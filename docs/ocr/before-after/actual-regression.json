@@ -1,0 +1,435 @@
+{
+  "test_kind": "actual_cpu_ocr_regression",
+  "route_mocks": false,
+  "notice": "Authored specimens and one supplied example do not validate nationwide card-design coverage.",
+  "cases": [
+    {
+      "case": "maryland-label-columns",
+      "category": "synthetic",
+      "passed": true,
+      "ocr_lines": 33,
+      "matching_annotated_fields": 18,
+      "annotated_field_count": 18,
+      "comparisons": {
+        "license_number": {
+          "expected": "MD-12345678901",
+          "actual": "MD-12345678901",
+          "raw_value": "MD-12345678901",
+          "status": "extracted",
+          "matches": true
+        },
+        "last_name": {
+          "expected": "SAMPLE",
+          "actual": "SAMPLE",
+          "raw_value": "SAMPLE",
+          "status": "extracted",
+          "matches": true
+        },
+        "given_names": {
+          "expected": "JOHN DOE",
+          "actual": "JOHN DOE",
+          "raw_value": "JOHN DOE",
+          "status": "extracted",
+          "matches": true
+        },
+        "first_name": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "middle_name": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "date_of_birth": {
+          "expected": "1990-05-25",
+          "actual": "1990-05-25",
+          "raw_value": "05/25/1990",
+          "status": "extracted",
+          "matches": true
+        },
+        "expiration_date": {
+          "expected": "2033-10-01",
+          "actual": "2033-10-01",
+          "raw_value": "10/01/2033",
+          "status": "extracted",
+          "matches": true
+        },
+        "issue_date": {
+          "expected": "2025-10-01",
+          "actual": "2025-10-01",
+          "raw_value": "10/01/2025",
+          "status": "extracted",
+          "matches": true
+        },
+        "sex": {
+          "expected": "M",
+          "actual": "M",
+          "raw_value": "M",
+          "status": "needs_review",
+          "matches": true
+        },
+        "height": {
+          "expected": "5'10\"",
+          "actual": "5'10\"",
+          "raw_value": "5'10\"",
+          "status": "extracted",
+          "matches": true
+        },
+        "weight": {
+          "expected": "180",
+          "actual": "180",
+          "raw_value": "180",
+          "status": "extracted",
+          "matches": true
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "123 LONG EXAMPLE NAME ST 1000",
+          "raw_value": "123 LONG EXAMPLE NAME ST 1000",
+          "status": "extracted",
+          "matches": true
+        },
+        "city": {
+          "expected": "ANYTOWN",
+          "actual": "ANYTOWN",
+          "raw_value": "ANYTOWN",
+          "status": "extracted",
+          "matches": true
+        },
+        "state": {
+          "expected": "MD",
+          "actual": "MD",
+          "raw_value": "MD",
+          "status": "extracted",
+          "matches": true
+        },
+        "zip_code": {
+          "expected": "20650",
+          "actual": "20650",
+          "raw_value": "20650",
+          "status": "extracted",
+          "matches": true
+        },
+        "license_class": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "restrictions": {
+          "expected": "T",
+          "actual": "T",
+          "raw_value": "T",
+          "status": "needs_review",
+          "matches": true
+        },
+        "endorsements": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        }
+      },
+      "issuing_jurisdiction": "MD",
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 4079.6,
+        "scores_calibrated": false,
+        "ocr_line_count": 33,
+        "original_ocr_line_count": 32,
+        "attribute_retry_count": 1,
+        "extracted_field_count": 14
+      },
+      "requires_review": true,
+      "warnings": [
+        "IMAGE_BRIGHT",
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ]
+    },
+    {
+      "case": "texas-inline-rows",
+      "category": "synthetic",
+      "passed": true,
+      "ocr_lines": 14,
+      "matching_annotated_fields": 16,
+      "annotated_field_count": 16,
+      "comparisons": {
+        "license_number": {
+          "expected": "TX-00098765",
+          "actual": "TX-00098765",
+          "raw_value": "TX-00098765",
+          "status": "extracted",
+          "matches": true
+        },
+        "last_name": {
+          "expected": "EXAMPLE",
+          "actual": "EXAMPLE",
+          "raw_value": "EXAMPLE",
+          "status": "extracted",
+          "matches": true
+        },
+        "first_name": {
+          "expected": "ALEX",
+          "actual": "ALEX",
+          "raw_value": "ALEX",
+          "status": "extracted",
+          "matches": true
+        },
+        "given_names": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "middle_name": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "date_of_birth": {
+          "expected": "1987-08-21",
+          "actual": "1987-08-21",
+          "raw_value": "08/21/1987",
+          "status": "extracted",
+          "matches": true
+        },
+        "issue_date": {
+          "expected": "2023-11-04",
+          "actual": "2023-11-04",
+          "raw_value": "11/04/2023",
+          "status": "extracted",
+          "matches": true
+        },
+        "expiration_date": {
+          "expected": "2031-11-04",
+          "actual": "2031-11-04",
+          "raw_value": "11/04/2031",
+          "status": "extracted",
+          "matches": true
+        },
+        "street_address": {
+          "expected": "45 SECOND EXAMPLE RD",
+          "actual": "45 SECOND EXAMPLE RD",
+          "raw_value": "45 SECOND EXAMPLE RD",
+          "status": "extracted",
+          "matches": true
+        },
+        "city": {
+          "expected": "OTHER CITY",
+          "actual": "OTHER CITY",
+          "raw_value": "OTHER CITY",
+          "status": "extracted",
+          "matches": true
+        },
+        "state": {
+          "expected": "WA",
+          "actual": "WA",
+          "raw_value": "WA",
+          "status": "extracted",
+          "matches": true
+        },
+        "zip_code": {
+          "expected": "98101",
+          "actual": "98101",
+          "raw_value": "98101",
+          "status": "extracted",
+          "matches": true
+        },
+        "sex": {
+          "expected": "F",
+          "actual": "F",
+          "raw_value": "F",
+          "status": "extracted",
+          "matches": true
+        },
+        "height": {
+          "expected": "5'7\"",
+          "actual": "5'7\"",
+          "raw_value": "5'07\"",
+          "status": "extracted",
+          "matches": true
+        },
+        "weight": {
+          "expected": "145",
+          "actual": "145",
+          "raw_value": "145",
+          "status": "extracted",
+          "matches": true
+        },
+        "license_class": {
+          "expected": "C",
+          "actual": "C",
+          "raw_value": "C",
+          "status": "extracted",
+          "matches": true
+        }
+      },
+      "issuing_jurisdiction": "TX",
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 1679.6,
+        "scores_calibrated": false,
+        "ocr_line_count": 14,
+        "original_ocr_line_count": 14,
+        "attribute_retry_count": 0,
+        "extracted_field_count": 14
+      },
+      "requires_review": true,
+      "warnings": [
+        "IMAGE_BRIGHT",
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNVALIDATED_LAYOUT"
+      ]
+    },
+    {
+      "case": "supplied-maryland-example",
+      "category": "user_supplied_example",
+      "passed": true,
+      "ocr_lines": 35,
+      "matching_annotated_fields": 15,
+      "annotated_field_count": 15,
+      "comparisons": {
+        "license_number": {
+          "expected": "MD-12345678901",
+          "actual": "MD-12345678901",
+          "raw_value": "MD-12345678901",
+          "status": "extracted",
+          "matches": true
+        },
+        "last_name": {
+          "expected": "SAMPLE",
+          "actual": "SAMPLE",
+          "raw_value": "SAMPLE",
+          "status": "extracted",
+          "matches": true
+        },
+        "given_names": {
+          "expected": "JOHN DOE",
+          "actual": "JOHN DOE",
+          "raw_value": "JOHN DOE",
+          "status": "extracted",
+          "matches": true
+        },
+        "first_name": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "middle_name": {
+          "expected": null,
+          "actual": null,
+          "raw_value": null,
+          "status": "missing",
+          "matches": true
+        },
+        "date_of_birth": {
+          "expected": "1990-05-25",
+          "actual": "1990-05-25",
+          "raw_value": "05/25/1990",
+          "status": "needs_review",
+          "matches": true
+        },
+        "expiration_date": {
+          "expected": "2033-10-01",
+          "actual": "2033-10-01",
+          "raw_value": "10/01/2033",
+          "status": "extracted",
+          "matches": true
+        },
+        "issue_date": {
+          "expected": "2025-10-01",
+          "actual": "2025-10-01",
+          "raw_value": "10/01/2025",
+          "status": "extracted",
+          "matches": true
+        },
+        "sex": {
+          "expected": "M",
+          "actual": "M",
+          "raw_value": "M",
+          "status": "needs_review",
+          "matches": true
+        },
+        "height": {
+          "expected": "5'10\"",
+          "actual": "5'10\"",
+          "raw_value": "5-10\"",
+          "status": "extracted",
+          "matches": true
+        },
+        "weight": {
+          "expected": "180",
+          "actual": "180",
+          "raw_value": "180",
+          "status": "extracted",
+          "matches": true
+        },
+        "street_address": {
+          "expected": "123 LONG EXAMPLE NAME ST 1000",
+          "actual": "123 LONG EXAMPLE NAME ST 1000",
+          "raw_value": "123 LONG EXAMPLE NAME ST 1000",
+          "status": "extracted",
+          "matches": true
+        },
+        "city": {
+          "expected": "ANYTOWN",
+          "actual": "ANYTOWN",
+          "raw_value": "ANYTOWN",
+          "status": "extracted",
+          "matches": true
+        },
+        "state": {
+          "expected": "MD",
+          "actual": "MD",
+          "raw_value": "MD",
+          "status": "extracted",
+          "matches": true
+        },
+        "zip_code": {
+          "expected": "20650",
+          "actual": "20650",
+          "raw_value": "20650",
+          "status": "extracted",
+          "matches": true
+        }
+      },
+      "issuing_jurisdiction": "MD",
+      "processing": {
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "duration_ms": 2518.8,
+        "scores_calibrated": false,
+        "ocr_line_count": 35,
+        "original_ocr_line_count": 35,
+        "attribute_retry_count": 0,
+        "extracted_field_count": 14
+      },
+      "requires_review": true,
+      "warnings": [
+        "DOCUMENT_REGION_UNCONFIRMED",
+        "UNCERTAIN_FIELD",
+        "UNCERTAIN_FIELD",
+        "UNVALIDATED_LAYOUT"
+      ]
+    }
+  ],
+  "passed": true
+}

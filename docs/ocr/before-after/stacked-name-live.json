@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "engine": "paddleocr",
+  "source_images_saved_to_repository": false,
+  "baseline": {
+    "name_fields_returned": 0,
+    "reason": "OCR text present but joint name label was not associated"
+  },
+  "after": {
+    "checks": {
+      "last_name": {
+        "matched": true,
+        "status": "extracted",
+        "method": "numbered_name_block"
+      },
+      "given_names": {
+        "matched": true,
+        "status": "extracted",
+        "method": "numbered_name_block"
+      },
+      "license_number": {
+        "matched": true,
+        "status": "needs_review",
+        "method": "label_below"
+      },
+      "date_of_birth": {
+        "matched": true,
+        "status": "extracted",
+        "method": "label_below"
+      },
+      "issue_date": {
+        "matched": true,
+        "status": "extracted",
+        "method": "label_below"
+      },
+      "expiration_date": {
+        "matched": true,
+        "status": "extracted",
+        "method": "label_below"
+      }
+    },
+    "first_and_middle_not_invented": true,
+    "ui_values_match_api": true,
+    "json_values_match_api": true,
+    "missing_critical_fields": [],
+    "reading_inference_count": 3
+  },
+  "browser_errors": [],
+  "limitations": [
+    "One supplied Virginia photo plus separate synthetic regression tests; not a nationwide accuracy benchmark"
+  ]
+}

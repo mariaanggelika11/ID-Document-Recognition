@@ -1,0 +1,11 @@
+{
+  "name": "clearline-local",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/run-local.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

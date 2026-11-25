@@ -1,0 +1,109 @@
+{
+  "test_kind": "bounded_diagnostic_appearance_experiment",
+  "automatic_pipeline_benchmark": false,
+  "production_default_changed": false,
+  "original_or_derived_portrait_images_in_repository": false,
+  "base_reading_calls": 5,
+  "configured_budget": 7,
+  "base_crop_dimensions": {
+    "width": 1026,
+    "height": 634
+  },
+  "variants": [
+    {
+      "name": "lab_local_contrast_1_5",
+      "fields": {
+        "license_number": "MD-12345678901",
+        "given_names": "JOHN DOE",
+        "last_name": "SAMPLE",
+        "street_address": "123 LONG EXAMPLE NAME ST 1000",
+        "city": "ANYTOWN",
+        "state": "MD",
+        "zip_code": "20650",
+        "height": "5'10\"",
+        "weight": "180"
+      },
+      "date_attribute_labels": [],
+      "duration_ms": 3030.8
+    },
+    {
+      "name": "gray_local_contrast_1_3",
+      "fields": {
+        "license_number": "MD-12345678901",
+        "given_names": "JOHN DOE",
+        "last_name": "SAMPLE",
+        "issue_date": "2025-10-01",
+        "street_address": "123 LONG EXAMPLE NAME ST 1000",
+        "city": "ANYTOWN",
+        "state": "MD",
+        "zip_code": "20650",
+        "license_class": "B",
+        "height": "5'10\"",
+        "weight": "180",
+        "endorsements": "10/01/2025"
+      },
+      "date_attribute_labels": [
+        {
+          "field": "license_class",
+          "text": "Classificat",
+          "match_score": 0.88
+        },
+        {
+          "field": "issue_date",
+          "text": "Date of hssue",
+          "match_score": 0.9090909090909091
+        }
+      ],
+      "duration_ms": 2248.3
+    },
+    {
+      "name": "gray_mild_unsharp",
+      "fields": {
+        "license_number": "MD-12345678901",
+        "given_names": "JOHN DOE",
+        "last_name": "SAMPLE",
+        "issue_date": "2025-10-01",
+        "street_address": "123 LONG EXAMPLE NAME ST 1000",
+        "license_class": "B",
+        "height": "5'10\"",
+        "weight": "180",
+        "restrictions": "T",
+        "endorsements": "10/01/2025"
+      },
+      "date_attribute_labels": [
+        {
+          "field": "license_class",
+          "text": "Classifications",
+          "match_score": 1.0
+        },
+        {
+          "field": "license_class",
+          "text": "Classifications",
+          "match_score": 1.0
+        },
+        {
+          "field": "license_class",
+          "text": "Classifications",
+          "match_score": 1.0
+        },
+        {
+          "field": "issue_date",
+          "text": "Date of issue",
+          "match_score": 1.0
+        },
+        {
+          "field": "issue_date",
+          "text": "Date of issue",
+          "match_score": 1.0
+        },
+        {
+          "field": "issue_date",
+          "text": "Date of issue",
+          "match_score": 1.0
+        }
+      ],
+      "duration_ms": 2078.1
+    }
+  ],
+  "known_spurious_attribute_observed": "endorsements received an issue-date string in the experimental grayscale readings; root is rejecting date-shaped attribute codes before runtime use"
+}
