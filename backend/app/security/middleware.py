@@ -23,6 +23,9 @@ class SecurityMiddleware:
         scope.setdefault("state", {})["request_id"] = request_id
         headers = Headers(scope=scope)
         path = scope["path"]
+        is_ocr = scope["method"] == "POST" and path in {"/api/ocr/front", "/api/v1/ocr/driver-license/front"}
+        if is_ocr:
+            scope["state"]["processing_admitted"] = time.monotonic()
 
         async def response_error(code, message, status):
             response = JSONResponse(
@@ -74,6 +77,10 @@ class SecurityMiddleware:
                 return await response_error("PAYLOAD_TOO_LARGE", "The request exceeds the upload size limit.", 413)
             buffer = bytearray()
             deadline = time.monotonic() + self.settings.upload_timeout
+            if is_ocr:
+                deadline = min(
+                    deadline, scope["state"]["processing_admitted"] + self.settings.processing_budget_seconds
+                )
             while True:
                 try:
                     event = await asyncio.wait_for(receive(), timeout=max(0.001, deadline - time.monotonic()))

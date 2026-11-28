@@ -1,5 +1,7 @@
 # Hasil pengujian aktual
 
+Halaman ini menyimpan hasil pengujian 24–25 November 2026. Angka suite, perintah bootstrap dan environment core di bawah merupakan riwayat audit. Untuk hasil terbaru gunakan [revisi contoh pengguna](../ocr/USER_EXAMPLE_ACCURACY_REVISION_2026_11_28.md); untuk menjalankan suite sekarang gunakan [README proyek](../../README.md).
+
 **25 November 2026 — hasil ringkas:** frontend build, typecheck dan lint lulus; **16/16 browser tests lulus**. Test baru memastikan field penting/terbaca sama pada UI dan JSON, field/kelompok kosong dan atribut fisik hilang, full signed response tetap dipakai untuk review, serta input tidak menghilang saat edit dikosongkan. Browser nyata tanpa mock pada file Maryland yang sama juga lulus: 11 field penting dalam export, koreksi/provenance/dedupe/reset tetap benar, tanpa error JavaScript. Bukti: [laporan](../ui-ux/compact-results-check.json) dan [screenshot fixture buatan](../ui-ux/compact-results.png). Backend dan model tidak diubah pada perubahan tampilan ini.
 
 **Revisi terkini:** 124 backend + 9 evaluator + 14 browser = **147 automated tests lulus**. Actual OCR pada file Maryland yang sama berubah 5→14 field; authored MD18/18, TX16/16, supplied example15/15 annotated assertions lulus. Alur browser tanpa mock, auto-scan, dedupe, koreksi, diagnostik dan ekspor lulus. Lihat [laporan revisi](../ocr/OCR_REVISION_REPORT.md) untuk detail.

@@ -3,29 +3,32 @@
 import math
 
 import pytest
-from conftest import line
-
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import Jurisdiction
+from conftest import line
 
 
 def extract(evidence, trace=None):
-    profile = select_profile(Jurisdiction(), evidence, 1200, 800)
+    profile = select_profile(Jurisdiction(), evidence)
     return extract_fields(evidence, profile, trace=trace, image_size=(1200, 800))
 
 
 def context():
-    return [line("DRIVER LICENSE", x=200, y=20, width=300, id="title"),
-            line("DOB 03/11/1986", x=200, y=400, width=300, id="birth")]
+    return [
+        line("DRIVER LICENSE", x=200, y=20, width=300, id="title"),
+        line("DOB 03/11/1986", x=200, y=400, width=300, id="birth"),
+    ]
 
 
 def stacked(label="1,2 Name", family="HART", given="AMINA NOOR"):
-    return context() + [line(label, x=185, y=110, width=90, id="name-label"),
-                        line(family, x=200, y=136, width=180, id="family"),
-                        line(given, x=200, y=164, width=270, id="given"),
-                        line("8 Address", x=185, y=215, width=130, id="address-label"),
-                        line("123 EXAMPLE ST", x=200, y=245, width=260, id="street")]
+    return context() + [
+        line(label, x=185, y=110, width=90, id="name-label"),
+        line(family, x=200, y=136, width=180, id="family"),
+        line(given, x=200, y=164, width=270, id="given"),
+        line("8 Address", x=185, y=215, width=130, id="address-label"),
+        line("123 EXAMPLE ST", x=200, y=245, width=260, id="street"),
+    ]
 
 
 @pytest.mark.parametrize("label", ["1,2 Name", "1.2Name", "1 / 2 NAME", "1 & 2 Name", "1-2 Name"])
@@ -42,7 +45,7 @@ def test_joint_numbered_name_label_reads_two_rows_without_splitting_given_names(
     assert fields["street_address"].value == "123 EXAMPLE ST"
 
 
-@pytest.mark.parametrize("scale,dx,dy,angle", [(1, 0, 0, 0), (.5, 40, 25, 0), (1.3, 50, 80, 7)])
+@pytest.mark.parametrize("scale,dx,dy,angle", [(1, 0, 0, 0), (0.5, 40, 25, 0), (1.3, 50, 80, 7)])
 def test_stacked_name_rule_follows_observed_labels_not_state_or_pixel_coordinates(scale, dx, dy, angle):
     evidence = stacked(family="DE LA CRUZ", given="ELENA ROSE")
     cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
@@ -55,8 +58,10 @@ def test_stacked_name_rule_follows_observed_labels_not_state_or_pixel_coordinate
 
 def test_fragmented_given_name_row_keeps_every_word_and_unicode():
     evidence = [item for item in stacked(family="O’NEILL") if item.id != "given"]
-    evidence += [line("ZOË", x=200, y=164, width=55, id="given-one"),
-                 line("ANNE-MARIE", x=265, y=164, width=170, id="given-two")]
+    evidence += [
+        line("ZOË", x=200, y=164, width=55, id="given-one"),
+        line("ANNE-MARIE", x=265, y=164, width=170, id="given-two"),
+    ]
     fields = extract(evidence)
     assert fields["given_names"].value == "ZOË ANNE-MARIE"
     assert {"given-one", "given-two"}.issubset(fields["given_names"].evidence_ids)
@@ -114,8 +119,10 @@ def test_next_field_label_and_non_name_rows_stop_the_name_block():
 
 
 def test_another_labeled_column_cannot_enter_the_name_block():
-    evidence = stacked() + [line("EYES", x=600, y=110, width=70, id="other-label"),
-                            line("BROWN", x=600, y=136, width=100, id="other-value")]
+    evidence = stacked() + [
+        line("EYES", x=600, y=110, width=70, id="other-label"),
+        line("BROWN", x=600, y=136, width=100, id="other-value"),
+    ]
     fields = extract(evidence)
     assert fields["last_name"].value == "HART"
     assert fields["given_names"].value == "AMINA NOOR"

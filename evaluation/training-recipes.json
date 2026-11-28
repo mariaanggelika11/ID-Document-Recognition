@@ -1,0 +1,43 @@
+{
+  "status": "prepared_not_trained",
+  "paddleocr_source_tag": "v3.7.0",
+  "automatic_promotion_to_production": false,
+  "requirements": {
+    "source_training_permission": true,
+    "reviewed_original_exif_oriented_text_regions": true,
+    "grouped_development_and_validation": true,
+    "test_split_excluded": true,
+    "detector_requires_complete_region_annotation": true,
+    "matching_training_checkpoint_pdparams_required": true,
+    "runtime_and_weight_license_review_required": true
+  },
+  "detector": {
+    "candidate": "PP-OCRv5_mobile_det",
+    "upstream_config": "configs/det/PP-OCRv5/PP-OCRv5_mobile_det.yml",
+    "upstream_config_url": "https://github.com/PaddlePaddle/PaddleOCR/blob/v3.7.0/configs/det/PP-OCRv5/PP-OCRv5_mobile_det.yml",
+    "training_labels": "det_train.txt",
+    "validation_labels": "det_val.txt",
+    "diagnostic_trigger": "Reviewed field regions are missing from detector output after crop/transform fixes.",
+    "decision_now": "No training: no authorized, human-reviewed real detection dataset."
+  },
+  "recognizer": {
+    "candidate": "en_PP-OCRv4_mobile_rec",
+    "upstream_config": "configs/rec/PP-OCRv4/en_PP-OCRv4_mobile_rec.yml",
+    "upstream_config_url": "https://github.com/PaddlePaddle/PaddleOCR/blob/v3.7.0/configs/rec/PP-OCRv4/en_PP-OCRv4_mobile_rec.yml",
+    "training_labels": "rec_train.txt",
+    "validation_labels": "rec_val.txt",
+    "diagnostic_trigger": "Reviewed native text crop is correct but the model reads different characters.",
+    "decision_now": "No training: no authorized, human-reviewed real text crops. Verify character dictionary and long-name length before training."
+  },
+  "layout": {
+    "diagnostic_trigger": "The reviewed text/geometry path still maps critical fields incorrectly across independent layouts.",
+    "decision_now": "Use ordinary extractor fixes for reproduced alias-boundary defects; no layout model training or new inference provider."
+  },
+  "promotion_gates": [
+    "Compare on the same validation set, including critical-document automation and false acceptances.",
+    "Select thresholds on validation only and freeze config/weights/source hashes.",
+    "Run known-layout/new-card and unseen-layout tests once without using their outcomes to retune.",
+    "Measure actual browser p50/p95, resource use and deadline behavior on the same configuration.",
+    "Synthetic or specimen improvement alone is not evidence of original real-photo accuracy."
+  ]
+}

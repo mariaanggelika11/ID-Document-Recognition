@@ -1,0 +1,2405 @@
+{
+  "generated_at": "2026-11-28T13:15:24.730Z",
+  "route_mocks": false,
+  "measurement": "Actual Analyze click event to result/error DOM at next render frame",
+  "percentile_method": "linear interpolation at (n-1)*q",
+  "source_images_copied": false,
+  "identity_values_recorded_for": [
+    "compound-prefix",
+    "apostrophe-boundary",
+    "attribute-word-prefix",
+    "compound-suffix",
+    "unicode-boundary",
+    "given-compound"
+  ],
+  "physical_camera_tested": false,
+  "cold_start_confirmed_by_operator": true,
+  "samples": [
+    {
+      "input_id": "compound-prefix",
+      "image_sha256": "0b65e09a17233d9d024d2b25155f1334b22e379ba1d663baed25e4dd74f3cb12",
+      "condition": "clear",
+      "phase": "cold",
+      "run": 1,
+      "button_to_visible_ms": 2747,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 2733.38,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.68,
+        "decode_preprocess": 17.27,
+        "primary_ocr": 2634.85,
+        "layout_extraction": 12.65,
+        "document_region": 3.27,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.23,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.37,
+        "image_crops": 62.62,
+        "validation_assessment_and_diagnostics": 0.4
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001473",
+            "raw_value": "00001473",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": "MIRA JO",
+            "raw_value": "MIRA JO",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "HEIGHT-SMITH",
+            "raw_value": "HEIGHT-SMITH",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001473",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "given_names": "MIRA JO",
+          "last_name": "HEIGHT-SMITH"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001473",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "given_names": {
+              "value": "MIRA JO",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "HEIGHT-SMITH",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "compound-prefix",
+      "image_sha256": "0b65e09a17233d9d024d2b25155f1334b22e379ba1d663baed25e4dd74f3cb12",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 1848,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 1833.59,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.6,
+        "decode_preprocess": 18.26,
+        "primary_ocr": 1787.29,
+        "layout_extraction": 3.37,
+        "document_region": 3.58,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.23,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.34,
+        "image_crops": 18.62,
+        "validation_assessment_and_diagnostics": 0.28
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001473",
+            "raw_value": "00001473",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": "MIRA JO",
+            "raw_value": "MIRA JO",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "HEIGHT-SMITH",
+            "raw_value": "HEIGHT-SMITH",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001473",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "given_names": "MIRA JO",
+          "last_name": "HEIGHT-SMITH"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001473",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "given_names": {
+              "value": "MIRA JO",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "HEIGHT-SMITH",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "apostrophe-boundary",
+      "image_sha256": "6e7ea1fb7b87c14cf6ed339e93905baabc00138a9e3689898fab90e2e2f44142",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 2134,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 2120.77,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.43,
+        "decode_preprocess": 15.5,
+        "primary_ocr": 2079.16,
+        "layout_extraction": 3.52,
+        "document_region": 3.44,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.37,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.32,
+        "image_crops": 16.69,
+        "validation_assessment_and_diagnostics": 0.31
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "first_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "first_name",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001474",
+            "raw_value": "00001474",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": "IAN",
+            "raw_value": "IAN",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "O'HAIR",
+            "raw_value": "O'HAIR",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001474",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "first_name": "IAN",
+          "last_name": "O'HAIR"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001474",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "first_name": {
+              "value": "IAN",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "O'HAIR",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "attribute-word-prefix",
+      "image_sha256": "095396a3cc530fedc83f0db592ae1d70685cd2cfe2bf74efbfc0804acaca44a3",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 2149,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 2125.87,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.46,
+        "decode_preprocess": 15.75,
+        "primary_ocr": 2082.84,
+        "layout_extraction": 3.93,
+        "document_region": 2.88,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.83,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.32,
+        "image_crops": 17.55,
+        "validation_assessment_and_diagnostics": 0.29
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001475",
+            "raw_value": "00001475",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": "NOA ALIX",
+            "raw_value": "NOA ALIX",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "CLASS-MOREAU",
+            "raw_value": "CLASS-MOREAU",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001475",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "given_names": "NOA ALIX",
+          "last_name": "CLASS-MOREAU"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001475",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "given_names": {
+              "value": "NOA ALIX",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "CLASS-MOREAU",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "compound-suffix",
+      "image_sha256": "92e70e5e1b1ef05fe4e575ad29d455ffa35c486917282a701afd4362cd73d9f1",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 1865,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 1846.61,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.43,
+        "decode_preprocess": 15.19,
+        "primary_ocr": 1805.01,
+        "layout_extraction": 3.27,
+        "document_region": 2.79,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.31,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.33,
+        "image_crops": 17.99,
+        "validation_assessment_and_diagnostics": 0.27
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001476",
+            "raw_value": "00001476",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": "LEO MARIN",
+            "raw_value": "LEO MARIN",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "DU-HAIR",
+            "raw_value": "DU-HAIR",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001476",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "given_names": "LEO MARIN",
+          "last_name": "DU-HAIR"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001476",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "given_names": {
+              "value": "LEO MARIN",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "DU-HAIR",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "unicode-boundary",
+      "image_sha256": "ab23b3977a44f2577e877b180fb4cb2fe2c3b01a37f34ac45c0c90a0dac16e05",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 8666,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 8651.49,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.42,
+        "decode_preprocess": 15.67,
+        "primary_ocr": 2101.78,
+        "layout_extraction": 3.93,
+        "document_region": 1116.77,
+        "robust_recovery": 3219.73,
+        "attribute_recovery": 1.86,
+        "secondary_ocr_and_consensus": 2173.63,
+        "prior_and_name_reconciliation": 0.4,
+        "image_crops": 16.92,
+        "validation_assessment_and_diagnostics": 0.39
+      },
+      "inference_count": 5,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "api": false,
+            "ui": false,
+            "json": false,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": false,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001477",
+            "raw_value": "00001477",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": "LEA INES",
+            "raw_value": "LEA INES",
+            "status": "needs_review",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "ÉHEIGHT",
+            "raw_value": "ÉHEIGHT",
+            "status": "needs_review",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001477",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "given_names": "LEA INES",
+          "last_name": "ÉHEIGHT"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001477",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "given_names": {
+              "value": "LEA INES",
+              "status": "needs_review",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "ÉHEIGHT",
+              "status": "needs_review",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNCERTAIN_FIELD",
+              "message": "Given names needs manual review.",
+              "field": "given_names"
+            },
+            {
+              "code": "UNCERTAIN_FIELD",
+              "message": "Last name needs manual review.",
+              "field": "last_name"
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "input_id": "given-compound",
+      "image_sha256": "5b2c089353a91be55b5ebe6023d96151ca8bfc5c7b347afad2dd40dc250d8596",
+      "condition": "clear",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 1866,
+      "outcome": "result_visible",
+      "visible_rows": 5,
+      "api_status": 200,
+      "api_duration_ms": 1841.8,
+      "pipeline_revision": "2026-11-28-compound-name-boundaries-1",
+      "stage_timings_ms": {
+        "admission": 0.4,
+        "decode_preprocess": 15.18,
+        "primary_ocr": 1799.11,
+        "layout_extraction": 3.38,
+        "document_region": 3.45,
+        "robust_recovery": 0.02,
+        "attribute_recovery": 1.23,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.33,
+        "image_crops": 18.43,
+        "validation_assessment_and_diagnostics": 0.28
+      },
+      "inference_count": 1,
+      "requires_review": true,
+      "verification": {
+        "matches": {
+          "license_number": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "first_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "api": true,
+            "ui": true,
+            "json": true,
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "all_annotations_match": true,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 900,
+            "height": 553,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": false
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "first_name",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        },
+        "api_fields": {
+          "license_number": {
+            "value": "00001478",
+            "raw_value": "00001478",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "first_name": {
+            "value": "CLASS-JEAN",
+            "raw_value": "CLASS-JEAN",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "given_names": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "middle_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "last_name": {
+            "value": "VAN VELDEN",
+            "raw_value": "VAN VELDEN",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "name_suffix": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "full_name": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "date_of_birth": {
+            "value": "1988-04-13",
+            "raw_value": "04/13/1988",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "issue_date": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "expiration_date": {
+            "value": "2037-05-17",
+            "raw_value": "05/17/2037",
+            "status": "extracted",
+            "source": "ocr"
+          },
+          "street_address": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "address_line_2": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "city": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "state": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "zip_code": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "license_class": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "sex": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "height": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "weight": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "eye_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "hair_color": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "restrictions": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "endorsements": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "document_discriminator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "real_id_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          },
+          "under_21_indicator": {
+            "value": null,
+            "raw_value": null,
+            "status": "missing",
+            "source": "ocr"
+          }
+        },
+        "rendered_values": {
+          "license_number": "00001478",
+          "date_of_birth": "1988-04-13",
+          "expiration_date": "2037-05-17",
+          "first_name": "CLASS-JEAN",
+          "last_name": "VAN VELDEN"
+        },
+        "compact_json": {
+          "document_type": "US_DRIVER_LICENSE",
+          "document_side": "FRONT",
+          "issuing_jurisdiction": {
+            "code": "CO",
+            "name": "Colorado",
+            "source": "ocr"
+          },
+          "fields": {
+            "license_number": {
+              "value": "00001478",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "date_of_birth": {
+              "value": "1988-04-13",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "04/13/1988"
+            },
+            "expiration_date": {
+              "value": "2037-05-17",
+              "status": "extracted",
+              "source": "ocr",
+              "raw_value": "05/17/2037"
+            },
+            "first_name": {
+              "value": "CLASS-JEAN",
+              "status": "extracted",
+              "source": "ocr"
+            },
+            "last_name": {
+              "value": "VAN VELDEN",
+              "status": "extracted",
+              "source": "ocr"
+            }
+          },
+          "requires_review": true,
+          "warnings": [
+            {
+              "code": "IMAGE_BRIGHT",
+              "message": "The image is very bright. Check for glare or washed-out text.",
+              "field": null
+            },
+            {
+              "code": "UNVALIDATED_LAYOUT",
+              "message": "This layout has no authorized state-design benchmark. Review all extracted details.",
+              "field": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "completed_results": 7,
+    "failed_or_timed_out": 0,
+    "verification_failures": 1,
+    "response_propagation_failures": 0,
+    "completed_over10s": 0,
+    "p50_ms": 2134,
+    "p95_ms": 6890,
+    "p99_ms": 8311,
+    "max_ms": 8666
+  },
+  "by_phase_condition": {
+    "cold/clear": {
+      "total": 1,
+      "completed_results": 1,
+      "failed_or_timed_out": 0,
+      "verification_failures": 0,
+      "response_propagation_failures": 0,
+      "completed_over10s": 0,
+      "p50_ms": 2747,
+      "p95_ms": 2747,
+      "p99_ms": 2747,
+      "max_ms": 2747
+    },
+    "warm/clear": {
+      "total": 6,
+      "completed_results": 6,
+      "failed_or_timed_out": 0,
+      "verification_failures": 1,
+      "response_propagation_failures": 0,
+      "completed_over10s": 0,
+      "p50_ms": 2000,
+      "p95_ms": 7037,
+      "p99_ms": 8340,
+      "max_ms": 8666
+    }
+  },
+  "browser_errors": 0,
+  "limitations": [
+    "Only supplied inputs; authored layouts do not establish real-state or population accuracy",
+    "Initial sample is cold only when operator confirms fresh unloaded service",
+    "Completed latency statistics exclude failures, counted separately",
+    "Review/crop verification occurs after the timed recognition result"
+  ]
+}

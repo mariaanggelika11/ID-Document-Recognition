@@ -1,0 +1,22 @@
+{
+  "test_kind": "deterministic_parser_regressions_not_image_ocr",
+  "before_observation": "Captured before audit edits with authored Evidence boxes; recorded in audit tool transcript. Not a frozen previous pipeline OCR benchmark.",
+  "cases": [
+    {
+      "id": "adjacent_document_legend",
+      "field": "first_name",
+      "expected": "AMINA",
+      "before_observed_value": "AMINA ORGAN DONOR",
+      "after_value": "AMINA",
+      "after_passed": true
+    },
+    {
+      "id": "small_label_large_value",
+      "field": "given_names",
+      "expected": "AMINA NOOR",
+      "before_observed_value": null,
+      "after_value": "AMINA NOOR",
+      "after_passed": true
+    }
+  ]
+}

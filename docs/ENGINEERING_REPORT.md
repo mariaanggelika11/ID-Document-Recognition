@@ -2,6 +2,8 @@
 
 Tanggal: 24 November 2026 (Asia/Jakarta). Produk dibangun dari workspace kosong; tidak ada source aplikasi lama yang ditimpa. [Audit awal](REPOSITORY_AUDIT.md) menjelaskan batas pemeriksaan referensi AUTOID dan MiniAiLive.
 
+Laporan ini menyimpan kondisi audit awal. Untuk implementasi, metrik dan batasan terbaru, gunakan [indeks dokumentasi](README.md); instruksi lingkungan aktif ada pada [setup lokal](operations/LOCAL_SETUP.md).
+
 ## A. Analisis bisnis
 
 Clearline mengurangi pengetikan manual informasi lisensi mengemudi AS sisi depan dengan OCR lokal dan review operator. Alur utama: capture/upload → preview → scan nyata → pemeriksaan kualitas/ekstraksi → review field dan bukti teks → koreksi tervalidasi → ekspor JSON. Prioritas produk adalah akurasi, reliability, keamanan dan usability sebelum billing atau administrasi komersial.
@@ -54,7 +56,7 @@ Tidak ada deployment publik. Compose mengikat frontend pada loopback dan tidak m
 
 ## G. Cara menjalankan
 
-Perintah instalasi, backend, frontend dan Docker tersedia pada [README](../README.md). Konfigurasi rahasia lokal telah dihasilkan tanpa dicetak, dengan izin file 0600, dan diabaikan Git. Pada mesin ini `.venv/` memakai Python 3.11 mandiri; `.venv-core/` memisahkan test ringan dari instalasi model.
+Perintah instalasi, backend, frontend dan Docker tersedia pada [README](../README.md). Konfigurasi rahasia lokal telah dihasilkan tanpa dicetak, dengan izin file 0600, dan diabaikan Git. Pada audit awal, `.venv/` memakai Python 3.11 mandiri dan `.venv-core/` dipakai untuk test ringan; environment terpisah tersebut tidak diperlukan untuk menjalankan aplikasi atau suite saat ini.
 
 ```sh
 # Terminal 1, dari root proyek

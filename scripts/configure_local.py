@@ -1,6 +1,7 @@
 """Create matching local-only secrets without printing them or replacing existing files."""
-import secrets
+
 import os
+import secrets
 import shlex
 from pathlib import Path
 
@@ -15,10 +16,18 @@ def configure():
     entries = {
         targets[0]: "BACKEND_API_KEY=" + key + "\nOCR_DEVICE=cpu\n",
         targets[1]: (
-            "OCR_API_KEY=" + key + "\nOCR_DEVICE=cpu\n"
-            + "PADDLE_PDX_CACHE_HOME=" + shlex.quote(str(ROOT / ".cache/paddlex")) + "\n"
-            + "HF_HOME=" + shlex.quote(str(ROOT / ".cache/huggingface")) + "\n"
-            + "PADDLE_EXTENSION_DIR=" + shlex.quote(str(ROOT / ".cache/paddle_extensions")) + "\n"
+            "OCR_API_KEY="
+            + key
+            + "\nOCR_DEVICE=cpu\n"
+            + "PADDLE_PDX_CACHE_HOME="
+            + shlex.quote(str(ROOT / ".cache/paddlex"))
+            + "\n"
+            + "HF_HOME="
+            + shlex.quote(str(ROOT / ".cache/huggingface"))
+            + "\n"
+            + "PADDLE_EXTENSION_DIR="
+            + shlex.quote(str(ROOT / ".cache/paddle_extensions"))
+            + "\n"
         ),
         targets[2]: "BACKEND_URL=http://127.0.0.1:8000\nBACKEND_API_KEY=" + key + "\n",
     }

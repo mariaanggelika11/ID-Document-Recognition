@@ -4,10 +4,9 @@ from dataclasses import dataclass, field
 
 import cv2
 import numpy as np
-from PIL import Image, ImageOps, UnidentifiedImageError
-
 from app.core.errors import ServiceError
 from app.schemas.models import WarningItem
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 ALLOWED = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 
@@ -116,10 +115,11 @@ def prepare_image(payload, content_type, settings):
     corrected = False
     boundary = None
     image_area = resized.shape[0] * resized.shape[1]
+    card_candidates = []
     for contour in sorted(contours, key=cv2.contourArea, reverse=True)[:10]:
         approximation = cv2.approxPolyDP(contour, 0.02 * cv2.arcLength(contour, True), True)
         area = cv2.contourArea(approximation)
-        if len(approximation) != 4 or not cv2.isContourConvex(approximation) or not 0.35 < area / image_area < 0.98:
+        if len(approximation) != 4 or not cv2.isContourConvex(approximation) or not 0.06 < area / image_area < 0.98:
             continue
         corners = _ordered_corners(approximation.reshape(4, 2))
         card_width = max(np.linalg.norm(corners[1] - corners[0]), np.linalg.norm(corners[2] - corners[3]))
@@ -127,9 +127,26 @@ def prepare_image(payload, content_type, settings):
         ratio = card_width / max(card_height, 1)
         if not (1.3 < ratio < 1.95 or 0.51 < ratio < 0.77):
             continue
-        out_width, out_height = int(card_width), int(card_height)
-        if min(out_width, out_height) < 160:
+        if min(card_width, card_height) < 85:
             continue
+        card_candidates.append((corners, card_width, card_height, area))
+    # Choosing the largest rectangle first can silently discard another card.
+    # Preserve the whole frame when separate plausible rectangles exist. Their
+    # shape alone never declares multiple identities: downstream OCR must still
+    # establish credential titles/fields in both regions.
+    crop_deferred = False
+    for index, (first, _, _, first_area) in enumerate(card_candidates):
+        for second, _, _, second_area in card_candidates[index + 1 :]:
+            intersection, _ = cv2.intersectConvexConvex(first, second)
+            if intersection / max(1, min(first_area, second_area)) < 0.1:
+                crop_deferred = True
+                break
+        if crop_deferred:
+            break
+    for corners, card_width, card_height, area in card_candidates:
+        if crop_deferred or area / image_area <= 0.35 or min(card_width, card_height) < 160:
+            continue
+        out_width, out_height = int(card_width), int(card_height)
         destination = np.array(
             [[0, 0], [out_width - 1, 0], [out_width - 1, out_height - 1], [0, out_height - 1]], dtype=np.float32
         )
@@ -162,6 +179,10 @@ def prepare_image(payload, content_type, settings):
                 "original_frame": "EXIF-oriented upload",
                 "processed_frame": "processed_document",
                 "document_boundary_original": boundary,
+                "initial_crop_deferred": crop_deferred,
+                "candidate_card_regions_original": [
+                    (corners / scale).astype(float).tolist() for corners, *_ in card_candidates
+                ],
                 "original_to_processed": transform.tolist(),
                 "processed_to_original": np.linalg.inv(transform).tolist(),
                 "orientation": "EXIF only; no inferred whole-document rotation",

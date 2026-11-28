@@ -1,0 +1,1206 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "authored-robustness-regressions",
+  "purpose": "Frozen development regression inventory; never real-photo or independent holdout evidence",
+  "evaluation_protocol": {
+    "kind": "development"
+  },
+  "samples": [
+    {
+      "id": "california-separated-name-labels-clean",
+      "card_group": "california-separated-name-labels",
+      "issuing_state": "CA",
+      "layout_id": "abbreviated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/california-separated-name-labels-clean.png",
+      "image_sha256": "3e46740aee479c01b6d91ee364be2db5d506a9bd0668cd34d903e60746c490fc",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "california-separated-name-labels-camera_light",
+      "card_group": "california-separated-name-labels",
+      "issuing_state": "CA",
+      "layout_id": "abbreviated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/california-separated-name-labels-camera_light.jpg",
+      "image_sha256": "2f5194385fe381b8e3b14bf43223846641281d255beac048db10971b16fdda20",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "california-separated-name-labels-framed_perspective",
+      "card_group": "california-separated-name-labels",
+      "issuing_state": "CA",
+      "layout_id": "abbreviated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/california-separated-name-labels-framed_perspective.jpg",
+      "image_sha256": "191c93dc858f8b004e06736cb73a510254188972bf29a1b5b1492ee130275051",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "california-separated-name-labels-rotated",
+      "card_group": "california-separated-name-labels",
+      "issuing_state": "CA",
+      "layout_id": "abbreviated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/california-separated-name-labels-rotated.jpg",
+      "image_sha256": "3add14ca1d04aa83dbd72d4ec3abe2d59beb4af26d7a5db2c84a4028473dd36b",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "CA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "C00912233",
+          "first_name": "ANNE-MARIE",
+          "last_name": "O'NEILL",
+          "date_of_birth": "1989-01-17",
+          "expiration_date": "2034-04-30"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "new-york-numbered-given-names-clean",
+      "card_group": "new-york-numbered-given-names",
+      "issuing_state": "NY",
+      "layout_id": "numbered_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/new-york-numbered-given-names-clean.png",
+      "image_sha256": "cedf94786afa85c85f8c377ac58983588cabf195e8dd2c329e10a237822131dd",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "new-york-numbered-given-names-camera_light",
+      "card_group": "new-york-numbered-given-names",
+      "issuing_state": "NY",
+      "layout_id": "numbered_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/new-york-numbered-given-names-camera_light.jpg",
+      "image_sha256": "e8de63854b2e1e11438d531e5c3ce16a4251dc69d7c989f6c9c771f19b0a286b",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "new-york-numbered-given-names-framed_perspective",
+      "card_group": "new-york-numbered-given-names",
+      "issuing_state": "NY",
+      "layout_id": "numbered_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/new-york-numbered-given-names-framed_perspective.jpg",
+      "image_sha256": "86c5be9ab1ded4c10c30ebff25bfd6621e7941c24f50e5e8f0f06096db1e6398",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "new-york-numbered-given-names-rotated",
+      "card_group": "new-york-numbered-given-names",
+      "issuing_state": "NY",
+      "layout_id": "numbered_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/new-york-numbered-given-names-rotated.jpg",
+      "image_sha256": "6f3fd4e698845ef5f97521adc3f2af6ce590f2c2a46a7c9e11d305b3018093c6",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "NY",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "N00124567",
+          "given_names": "LUCIA MARIA",
+          "last_name": "DE LA CRUZ",
+          "date_of_birth": "1992-09-23",
+          "expiration_date": "2035-02-28"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "florida-stacked-family-suffix-clean",
+      "card_group": "florida-stacked-family-suffix",
+      "issuing_state": "FL",
+      "layout_id": "stacked_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/florida-stacked-family-suffix-clean.png",
+      "image_sha256": "ce014eb739a7d4c9b2693c5c20d52062cd0a02b74f11fc2aa2a3f14cbcb56736",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "name_suffix": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "florida-stacked-family-suffix-camera_light",
+      "card_group": "florida-stacked-family-suffix",
+      "issuing_state": "FL",
+      "layout_id": "stacked_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/florida-stacked-family-suffix-camera_light.jpg",
+      "image_sha256": "8ba11c7aba885f046f75b5ee423397dccae5eef55201ecb846267168bbec2eff",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "name_suffix": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "florida-stacked-family-suffix-framed_perspective",
+      "card_group": "florida-stacked-family-suffix",
+      "issuing_state": "FL",
+      "layout_id": "stacked_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/florida-stacked-family-suffix-framed_perspective.jpg",
+      "image_sha256": "b6aae466f98d30ffea75c921aa14a168a2b54b8eca36c457c2c76d47b96be288",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "name_suffix": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "florida-stacked-family-suffix-rotated",
+      "card_group": "florida-stacked-family-suffix",
+      "issuing_state": "FL",
+      "layout_id": "stacked_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/florida-stacked-family-suffix-rotated.jpg",
+      "image_sha256": "210b64a2bdf0c3318a46270a4d2e1f87767625047461a102a0657c75e4e73e3a",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "FL",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "F00455781",
+          "given_names": "ELENA ROSE",
+          "last_name": "VAN DER MEER",
+          "name_suffix": "JR",
+          "date_of_birth": "1986-03-11",
+          "expiration_date": "2033-07-20"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "name_suffix": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "texas-inline-hyphenated-family-clean",
+      "card_group": "texas-inline-hyphenated-family",
+      "issuing_state": "TX",
+      "layout_id": "inline_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/texas-inline-hyphenated-family-clean.png",
+      "image_sha256": "b7d5d7d64e4bb30bd90771be00ec368e9986817d2304b253c4a20fcddd51b41f",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "texas-inline-hyphenated-family-camera_light",
+      "card_group": "texas-inline-hyphenated-family",
+      "issuing_state": "TX",
+      "layout_id": "inline_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/texas-inline-hyphenated-family-camera_light.jpg",
+      "image_sha256": "b75098250127e06f997496576148a3cb5c1ad3dedf4e16124277a68ed949cde1",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "texas-inline-hyphenated-family-framed_perspective",
+      "card_group": "texas-inline-hyphenated-family",
+      "issuing_state": "TX",
+      "layout_id": "inline_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/texas-inline-hyphenated-family-framed_perspective.jpg",
+      "image_sha256": "17a5b0dda1bab009ac83d9398d8978c74e75306301199c59ba0f05e78aac4e73",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "texas-inline-hyphenated-family-rotated",
+      "card_group": "texas-inline-hyphenated-family",
+      "issuing_state": "TX",
+      "layout_id": "inline_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/texas-inline-hyphenated-family-rotated.jpg",
+      "image_sha256": "846d49021ffa79ee9ce956b28f44a07b4089f9e07cc43991fb493ef8646fb0e3",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "TX",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "T00887561",
+          "first_name": "AVERY",
+          "last_name": "SMITH-JONES",
+          "date_of_birth": "1995-12-05",
+          "expiration_date": "2034-08-19"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "first_name": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "first_name"
+      }
+    },
+    {
+      "id": "washington-two-columns-givens-clean",
+      "card_group": "washington-two-columns-givens",
+      "issuing_state": "WA",
+      "layout_id": "separated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/washington-two-columns-givens-clean.png",
+      "image_sha256": "8100f65f0d0310f9d56e32fb6e84d4d4b41b159df13339cc6ef09c60c1593d17",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "washington-two-columns-givens-camera_light",
+      "card_group": "washington-two-columns-givens",
+      "issuing_state": "WA",
+      "layout_id": "separated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/washington-two-columns-givens-camera_light.jpg",
+      "image_sha256": "e575bea2f67e74e3f7d8acd45d366b2ae3f1687862c4e0df63451dd6cd0a0df2",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "washington-two-columns-givens-framed_perspective",
+      "card_group": "washington-two-columns-givens",
+      "issuing_state": "WA",
+      "layout_id": "separated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/washington-two-columns-givens-framed_perspective.jpg",
+      "image_sha256": "8dfb3674a1fb426e1fe6fa66dcae28d09cc5ac51504223808aeb787ff9e93ecb",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "washington-two-columns-givens-rotated",
+      "card_group": "washington-two-columns-givens",
+      "issuing_state": "WA",
+      "layout_id": "separated_columns",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/washington-two-columns-givens-rotated.jpg",
+      "image_sha256": "ac0d40dc097138b09d287c9fe9ce8081707854de30d1e12cec83cdceadaab88a",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "WA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "W00781244",
+          "given_names": "KAI LI",
+          "last_name": "ST JOHN",
+          "date_of_birth": "1991-06-14",
+          "expiration_date": "2032-11-16"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "given_names": "readable",
+          "last_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        },
+        "given_name_field": "given_names"
+      }
+    },
+    {
+      "id": "virginia-preserved-full-name-clean",
+      "card_group": "virginia-preserved-full-name",
+      "issuing_state": "VA",
+      "layout_id": "full_name_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "clean"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/virginia-preserved-full-name-clean.png",
+      "image_sha256": "9026e6bb2e5828ce50697a88d77c575e5c55a30846cf735acfd9e8f2c1e8606b",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "full_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        }
+      }
+    },
+    {
+      "id": "virginia-preserved-full-name-camera_light",
+      "card_group": "virginia-preserved-full-name",
+      "issuing_state": "VA",
+      "layout_id": "full_name_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "camera_light"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/virginia-preserved-full-name-camera_light.jpg",
+      "image_sha256": "743c0464c9d796141c35d7aa468be44d5321bfc83b2e1ec38fa057b9b1cde92a",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "full_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        }
+      }
+    },
+    {
+      "id": "virginia-preserved-full-name-framed_perspective",
+      "card_group": "virginia-preserved-full-name",
+      "issuing_state": "VA",
+      "layout_id": "full_name_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "framed_perspective"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/virginia-preserved-full-name-framed_perspective.jpg",
+      "image_sha256": "0dde8cbfb9d509ab9c4b42a757aacec972cc76edfcc71306dcace67b963d5bbe",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "full_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        }
+      }
+    },
+    {
+      "id": "virginia-preserved-full-name-rotated",
+      "card_group": "virginia-preserved-full-name",
+      "issuing_state": "VA",
+      "layout_id": "full_name_rows",
+      "layout_provenance": "authored_schematic_not_official_state_design",
+      "source_kind": "synthetic",
+      "capture_mode": "digital_render",
+      "conditions": [
+        "rotated"
+      ],
+      "image_path": "../../backend/tests/fixtures/robustness/virginia-preserved-full-name-rotated.jpg",
+      "image_sha256": "6b3029c5d53ad01d305194e7cc61773453692b8ff96331631611cf0ce053898c",
+      "split": "development",
+      "readability": "readable",
+      "annotation": {
+        "status": "authored",
+        "author": "backend/scripts/create_robustness_fixtures.py",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "approved",
+        "reference": "project-authored-fixtures",
+        "source": "backend/scripts/create_robustness_fixtures.py",
+        "license": "Project-authored fictitious schematic test assets",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "expected": {
+        "issuing_jurisdiction": "VA",
+        "document_type": "US_DRIVER_LICENSE",
+        "fields": {
+          "license_number": "V00345678",
+          "full_name": "MORGAN ELLIS PARKER",
+          "date_of_birth": "1988-10-26",
+          "expiration_date": "2036-09-17"
+        },
+        "field_visibility": {
+          "license_number": "readable",
+          "full_name": "readable",
+          "date_of_birth": "readable",
+          "expiration_date": "readable",
+          "issuing_jurisdiction": "readable"
+        }
+      }
+    }
+  ]
+}

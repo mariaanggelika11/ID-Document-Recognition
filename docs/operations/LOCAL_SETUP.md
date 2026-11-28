@@ -2,7 +2,7 @@
 
 Untuk komputer yang sudah disiapkan, jalankan **`npm start` dari root proyek** atau klik dua kali **`Start Clearline.command`** di Finder. Satu launcher menyalakan backend dan frontend, menunggu layanan sehat, lalu membuka browser. Ctrl+C menutup keduanya. Klik kedua memakai aplikasi yang sudah berjalan; port yang dipakai layanan lain tidak dihentikan otomatis.
 
-Ikuti perintah lengkap di README. Python 3.11 direkomendasikan karena dependensi native OCR; Python bawaan macOS 3.9 bukan runtime target. Selama pengerjaan, interpreter mandiri dipasang di `.runtime/`, bootstrap uv di `.bootstrap/`, dan runtime aplikasi di `.venv/`; semuanya diabaikan Git.
+Ikuti perintah lengkap di README. Python 3.11 direkomendasikan karena dependensi native OCR; Python bawaan macOS 3.9 bukan runtime target. Pada mesin ini interpreter mandiri berada di `.runtime/` dan environment aplikasi di `.venv/`; keduanya diabaikan Git dan diperlukan oleh launcher. Bootstrap installer dan environment percobaan lama sudah dibersihkan setelah setup selesai.
 
 Jika menggunakan runtime proyek yang sudah tersedia pada mesin ini:
 

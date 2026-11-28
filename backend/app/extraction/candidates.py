@@ -34,6 +34,15 @@ NON_NAME_TEXT = {
     "UNITED STATES",
     "ISSUING AUTHORITY",
 }
+# Multiword document legends are not part of an adjacent printed name. Single
+# words remain exact-only exclusions; broad substring/state blacklists would
+# lose legitimate printed names such as Virginia and Sexton.
+NON_NAME_PHRASES = tuple(text for text in NON_NAME_TEXT if " " in text)
+
+
+def _contains_document_legend(value):
+    words = " ".join(value.upper().split())
+    return any(re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", words) for phrase in NON_NAME_PHRASES)
 
 
 def date_shape(value):
@@ -54,24 +63,26 @@ def validate_candidate(key, value, weak=False, method=""):
         valid = any(char.isalpha() for char in value) and all(
             unicodedata.category(char)[0] in {"L", "M"} or char in punctuation for char in value
         )
-        if value.upper() in NON_NAME_TEXT:
+        if value.upper() in NON_NAME_TEXT or _contains_document_legend(value):
             valid = False
         return valid, "name_text" if valid else "not_name_text"
     if key in {"license_number", "document_discriminator"}:
         valid = bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 -]{1,49}", value)) and any(c.isdigit() for c in value)
         if date_shape(value) or re.search(r"\b(?:STREET|ADDRESS|DOB|ISSUE|EXPIR|YEARS)\b", value, re.I):
             valid = False
-        if (
-            weak
-            and (
-                method != "inline" and (len(value.replace(" ", "")) < 6 or value.isdigit() and len(value) in (5, 9))
-                or method == "inline" and value.isdigit() and len(value) < 6
-            )
+        if weak and (
+            method != "inline"
+            and (len(value.replace(" ", "")) < 6 or value.isdigit() and len(value) in (5, 9))
+            or method == "inline"
+            and value.isdigit()
+            and len(value) < 6
         ):
             valid = False
         return valid, "identifier_shape" if valid else "not_a_supported_identifier_candidate"
     if key == "street_address":
-        valid = bool(re.match(r"(?:\d+[A-Za-z-]*\s+\S+|P\.?\s*O\.?\s+BOX\s+\d+)", value, re.I))
+        valid = bool(
+            re.match(r"(?:\d+[A-Za-z-]*\s+\S+|P\.?\s*O\.?\s*BOX\s+\d+)", value, re.I)
+        ) and not _contains_document_legend(value)
         return valid, "street_text" if valid else "not_street_text"
     if key == "sex":
         valid = value.upper() in {"M", "F", "X", "U", "MALE", "FEMALE", "UNSPECIFIED"}
@@ -156,7 +167,9 @@ def choose_candidates(candidates, fields, trace=None):
         accepted = [candidate for candidate in candidates if candidate.field == key and candidate.valid]
         if not accepted:
             continue
-        accepted.sort(key=lambda candidate: (candidate.score, len(candidate.value)), reverse=True)
+        accepted.sort(
+            key=lambda candidate: (candidate.score, 0 if key in NAME_FIELDS else len(candidate.value)), reverse=True
+        )
         best = accepted[0]
         if key in NAME_FIELDS:
             # OCR often emits a multiword name as several adjacent boxes. A
@@ -167,12 +180,16 @@ def choose_candidates(candidates, fields, trace=None):
                 if candidate.value.casefold().startswith(best.value.casefold() + " ")
                 and candidate.score >= best.score - 0.08
                 and set(candidate.label_ids) & set(best.label_ids)
+                and best.token_keys
+                and set(best.token_keys).issubset(candidate.token_keys)
                 and _same_row(candidate, best)
             ]
             if complete:
                 best = max(complete, key=lambda candidate: (len(candidate.value), candidate.score))
         alternatives = []
-        for candidate in accepted[1:]:
+        for candidate in accepted:
+            if candidate is best:
+                continue
             different = candidate.value.casefold() != best.value.casefold()
             if key in NAME_FIELDS | {"street_address"} and best.value.casefold().startswith(
                 candidate.value.casefold() + " "
@@ -181,7 +198,13 @@ def choose_candidates(candidates, fields, trace=None):
             if different and candidate.score >= best.score - 0.10:
                 alternatives.append(candidate)
         needs_review = bool(alternatives) or best.score < 0.75 or best.label_quality < 0.9
-        supporting = [candidate for candidate in accepted if candidate.score >= best.score - 0.10]
+        # Conflicting alternatives belong in diagnostics, never in the selected
+        # value's source evidence. Downstream name reconciliation reads these IDs.
+        supporting = [
+            candidate
+            for candidate in accepted
+            if candidate.value.casefold() == best.value.casefold() and candidate.score >= best.score - 0.10
+        ]
         ids = list(
             dict.fromkeys(
                 best.evidence_ids + best.label_ids + [item for c in supporting for item in c.evidence_ids + c.label_ids]
@@ -215,5 +238,7 @@ def _same_row(first, second):
     if not first.bbox or not second.bbox:
         return False
     first_y, second_y = [point[1] for point in first.bbox], [point[1] for point in second.bbox]
+    small, large = sorted((max(first_y) - min(first_y), max(second_y) - min(second_y)))
+    center_distance = abs((max(first_y) + min(first_y) - max(second_y) - min(second_y)) / 2)
     overlap = min(max(first_y), max(second_y)) - max(min(first_y), min(second_y))
-    return overlap > min(max(first_y) - min(first_y), max(second_y) - min(second_y)) * 0.5
+    return small > 0 and large <= small * 1.8 and center_distance <= small * 0.45 and overlap > small * 0.5

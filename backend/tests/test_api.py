@@ -2,12 +2,11 @@ import json
 import time
 from dataclasses import replace
 
-from conftest import FixtureEngine
-from fastapi.testclient import TestClient
-
 from app.core.errors import ServiceError
 from app.core.version import PIPELINE_REVISION
 from app.main import create_app
+from conftest import FixtureEngine
+from fastapi.testclient import TestClient
 
 
 def test_upload_and_compatibility_route(client, auth, image_bytes):

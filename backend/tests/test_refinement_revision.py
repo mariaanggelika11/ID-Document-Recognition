@@ -1,7 +1,6 @@
 """Weak short attributes are reread from pixels; lookalikes are never substituted by rule."""
 
 import numpy as np
-
 from app.ocr.refinement import refine_short_attributes
 from app.schemas.models import Evidence, FieldResult
 

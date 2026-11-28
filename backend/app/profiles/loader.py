@@ -16,7 +16,7 @@ def load_profiles():
     return profiles
 
 
-def select_profile(jurisdiction, evidence, width, height):
+def select_profile(jurisdiction, evidence):
     # Never select an unverified state layout on a state-name match alone.
     profiles = load_profiles()
     candidates = [p for p in profiles if p.get("jurisdiction") == jurisdiction.code and p.get("verified")]

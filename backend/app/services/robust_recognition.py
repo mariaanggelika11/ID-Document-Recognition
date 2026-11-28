@@ -1,10 +1,10 @@
 """Recover incomplete readings with bounded image-based attempts, without guessing text."""
 
+import time
 from copy import deepcopy
 from dataclasses import replace
 
 import numpy as np
-
 from app.core.errors import ServiceError
 from app.extraction.candidates import date_shape
 from app.ocr.robustness import (
@@ -19,20 +19,52 @@ from app.validation.critical import critical_slot_count, supported
 
 
 class ReadingBudget:
-    def __init__(self, engine, maximum):
+    def __init__(self, engine, maximum, *, deadline=None, clock=time.monotonic, finish_reserve=0.25):
         self.engine = engine
         self.maximum = maximum
         self.calls = 0
+        self.deadline = deadline
+        self.clock = clock
+        self.finish_reserve = finish_reserve
+        self.inference_timings = []
+        self.deadline_stop_reason = None
+
+    @property
+    def remaining_seconds(self):
+        return max(0.0, self.deadline - self.clock()) if self.deadline is not None else float("inf")
+
+    @property
+    def deadline_exceeded(self):
+        return self.deadline is not None and self.clock() >= self.deadline
+
+    def can_start(self):
+        # Native inference cannot safely be interrupted. Keep time to finalize
+        # the current reading, and use observed call cost to avoid a predictably
+        # over-budget retry. This is a scheduling estimate, not an SLA claim.
+        estimate = max((item["duration_ms"] / 1000 for item in self.inference_timings), default=0) * 1.2
+        required = self.finish_reserve + estimate if self.calls else 0
+        if self.remaining_seconds <= required:
+            self.deadline_stop_reason = "deadline_reached" if self.deadline_exceeded else "insufficient_time_for_retry"
+            return False
+        return True
 
     @property
     def remaining(self):
-        return self.maximum - self.calls
+        return max(0, self.maximum - self.calls) if self.can_start() else 0
 
     def _call(self, method, pixels):
         if self.remaining <= 0:
+            if self.deadline_stop_reason:
+                raise ServiceError("OCR_TIMEOUT", "The processing time budget was reached.", 504)
             raise ServiceError("OCR_RETRY_BUDGET_EXHAUSTED", "The bounded image-reading budget was reached.")
         self.calls += 1
-        return method(pixels)
+        started = self.clock()
+        try:
+            return method(pixels)
+        finally:
+            self.inference_timings.append(
+                {"method": method.__name__, "duration_ms": round((self.clock() - started) * 1000, 2)}
+            )
 
     def recognize(self, pixels):
         return self._call(self.engine.recognize, pixels)
@@ -92,7 +124,8 @@ def recover_reading(budget, prepared, initial, *, include_diagnostics=False, res
                     candidate_prepared,
                     candidate,
                     include_diagnostics,
-                    allow_reread=budget.remaining > reserve_calls + 1,
+                    allow_reread=budget.remaining > reserve_calls + 1
+                    and (needs_robust_reading(candidate.kind, candidate.fields) or candidate.jurisdiction.code is None),
                 )
                 event["region_reread"] = region
                 if region["ambiguous"]:

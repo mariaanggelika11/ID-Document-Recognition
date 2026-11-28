@@ -4,11 +4,10 @@ from copy import deepcopy
 
 import numpy as np
 import pytest
-from conftest import line
-
 from app.schemas.models import FieldResult
 from app.services.document_reading import read_evidence
 from app.services.model_consensus import merge_model_readings
+from conftest import line
 
 
 def reading(*, first="ALEX", city="EXAMPLE CITY", diagnostics=True):

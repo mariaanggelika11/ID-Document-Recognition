@@ -1,0 +1,7 @@
+{
+  "status": "not_ready",
+  "training_executed": false,
+  "development_count": 0,
+  "validation_count": 0,
+  "blocked": []
+}

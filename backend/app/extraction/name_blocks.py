@@ -13,10 +13,19 @@ def is_combined_name(label):
 
 def _candidate(field, span, label, method, association):
     return Candidate(
-        field=field, value=span.text, evidence_ids=span.evidence_ids, label_ids=label.evidence_ids,
-        label=label.text, method=method, association=association, ocr_confidence=span.confidence,
-        label_quality=label.quality, valid=validate_candidate(field, span.text)[0], reason="labeled_name_block",
-        token_keys=tuple(token.key for token in span.tokens), bbox=span.bbox,
+        field=field,
+        value=span.text,
+        evidence_ids=span.evidence_ids,
+        label_ids=label.evidence_ids,
+        label=label.text,
+        method=method,
+        association=association,
+        ocr_confidence=span.confidence,
+        label_quality=label.quality,
+        valid=validate_candidate(field, span.text)[0],
+        reason="labeled_name_block",
+        token_keys=tuple(token.key for token in span.tokens),
+        bbox=span.bbox,
     )
 
 
@@ -52,7 +61,9 @@ def name_block_candidates(tokens, labels, *, typed_license_context):
         # the same left edge (e.g. Address) bound every remaining name row.
         stop = top + height * 8
         for other in labels:
-            if other is label or {token.key for token in other.anchor.tokens} == {token.key for token in label.anchor.tokens}:
+            if other is label or {token.key for token in other.anchor.tokens} == {
+                token.key for token in label.anchor.tokens
+            }:
                 continue
             ox1, oy1, ox2, oy2 = bounds(other.anchor)
             if (oy1 + oy2) / 2 <= (top + bottom) / 2 + height * 0.5:
@@ -60,7 +71,7 @@ def name_block_candidates(tokens, labels, *, typed_license_context):
             if abs(ox1 - left) <= height * 2.5 or min(right, ox2) > max(left, ox1):
                 stop = min(stop, oy1)
         block = []
-        inline = label.span.text[label.end:].strip(" :#|,;")
+        inline = label.span.text[label.end :].strip(" :#|,;")
         if inline and validate_candidate("full_name", inline)[0]:
             block.append(replace(label.span, text=inline))
         for span in spans:
@@ -78,7 +89,8 @@ def name_block_candidates(tokens, labels, *, typed_license_context):
                 previous = bounds(block[-1])
                 if (y1 + y2) / 2 <= (previous[1] + previous[3]) / 2 + min(row_height, previous[3] - previous[1]) * 0.4:
                     continue
-                if y1 - previous[3] > max(row_height, previous[3] - previous[1]) * 1.2:
+                max_gap = 0.45 if inline else 1.2
+                if y1 - previous[3] > max(row_height, previous[3] - previous[1]) * max_gap:
                     break
                 if abs(x1 - previous[0]) > max(row_height, height) * 1.5:
                     break
@@ -92,7 +104,9 @@ def name_block_candidates(tokens, labels, *, typed_license_context):
         if is_combined_name(label) and len(block) == 2:
             keys = ("last_name", "given_names") if label.alias.startswith("1,") else ("given_names", "last_name")
             if all(validate_candidate(key, span.text)[0] for key, span in zip(keys, block)):
-                candidates.extend(_candidate(key, span, label, "numbered_name_block", 0.94) for key, span in zip(keys, block))
+                candidates.extend(
+                    _candidate(key, span, label, "numbered_name_block", 0.94) for key, span in zip(keys, block)
+                )
                 continue
         if is_combined_name(label) or len(block) > 1:
             complete = make_span([token for span in block for token in span.tokens])

@@ -5,10 +5,9 @@ from dataclasses import dataclass, field
 
 import cv2
 import numpy as np
-
 from app.classification.jurisdictions import classify_jurisdiction
 from app.core.errors import ServiceError
-from app.extraction.spatial import document_kind, extract_fields
+from app.extraction.spatial import document_kind, extract_fields, unsupported_document_marker
 from app.preprocessing.regions import find_document_regions
 from app.profiles.loader import select_profile
 from app.schemas.models import FIELD_NAMES, Evidence, FieldResult, Jurisdiction
@@ -41,16 +40,32 @@ class DocumentReading:
     trace: dict | None
     kind: str
     coverage: dict = field(default_factory=dict)
+    unsupported: bool = False
 
 
 def read_evidence(evidence, pixels, include_diagnostics):
     height, width = pixels.shape[:2]
     jurisdiction = classify_jurisdiction(evidence, height)
-    profile = select_profile(jurisdiction, evidence, width, height)
+    profile = select_profile(jurisdiction, evidence)
     trace = {} if include_diagnostics else None
     coverage = {}
     fields = extract_fields(evidence, profile, trace=trace, image_size=(width, height), coverage=coverage)
-    return DocumentReading(evidence, fields, jurisdiction, profile, trace, document_kind(evidence), coverage)
+    unsupported = unsupported_document_marker(evidence)
+    if unsupported:
+        # Shared labels (given names, surname, DOB) do not make a passport or
+        # non-driver ID a partial driver-license extraction. Keep raw evidence
+        # for review, but do not populate this endpoint's identity fields.
+        fields = {key: FieldResult() for key in FIELD_NAMES}
+        jurisdiction = Jurisdiction()
+        if trace is not None:
+            trace["unsupported_document_type"] = True
+            trace["selected"] = {}
+            for candidate in trace.get("candidates", []):
+                candidate.update(selected=False, reason="unsupported_document_type")
+            trace["rejected"] = list(trace.get("candidates", []))
+    return DocumentReading(
+        evidence, fields, jurisdiction, profile, trace, document_kind(evidence), coverage, unsupported
+    )
 
 
 def _rank(reading):
@@ -107,7 +122,18 @@ def excluded_supported_fields(reading, region, candidate):
             or not value.value
             or value.status == "invalid"
             or (value.association_confidence or 0) < 0.8
-            or value.extraction_method not in {"inline", "label_below", "label_right", "address_block", "numbered_name_block", "labeled_name_block"}
+            or value.extraction_method
+            not in {
+                "inline",
+                "label_below",
+                "label_right",
+                "address_block",
+                "address_street_continuation",
+                "address_unit_line",
+                "numbered_name_block",
+                "labeled_name_block",
+                "full_name_family_boundary",
+            }
             or replacement
             and replacement.value == value.value
         ):
@@ -169,6 +195,7 @@ def focus_document(engine, prepared, initial, include_diagnostics=False, *, allo
         )
         initial.fields = {key: FieldResult() for key in FIELD_NAMES}
         initial.jurisdiction = Jurisdiction()
+        initial.kind = "UNKNOWN"
         if initial.trace is not None:
             initial.trace = {"selected": {}, "candidates": [], "rejected": [], "labels": [], "tokens": []}
         return initial, details

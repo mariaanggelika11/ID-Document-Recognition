@@ -1,0 +1,31 @@
+{
+  "test_kind": "actual_local_ocr_authored_address_smoke",
+  "route_mocks": false,
+  "notice": "Two authored text-only development images; not the user screenshot or real-photo accuracy. Fused locality must be preserved for review instead of guessed.",
+  "cases": [
+    {
+      "case": "clear",
+      "passed": true,
+      "actual": {
+        "street_address": "123 ANY STREET",
+        "address_line_2": null,
+        "city": "GLEN BURNIE",
+        "state": "MD",
+        "zip_code": "21062"
+      },
+      "pipeline_revision": "2026-11-28-address-completeness-1"
+    },
+    {
+      "case": "fused",
+      "passed": true,
+      "actual": {
+        "street_address": "123 ANY STREET",
+        "address_line_2": "GLEN BURNIEMD21062",
+        "city": null,
+        "state": null,
+        "zip_code": null
+      },
+      "pipeline_revision": "2026-11-28-address-completeness-1"
+    }
+  ]
+}

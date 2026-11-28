@@ -1,8 +1,10 @@
 """Run real OCR against a local API, retaining predictions only in the chosen private dataset directory."""
+
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import mimetypes
 import os
 import time
@@ -21,6 +23,38 @@ class LocalOnlyRedirectHandler(HTTPRedirectHandler):
         return None
 
 
+def request_prediction(opener, request: Request, timeout: float) -> dict:
+    """Retain one outcome per attempted input, including transport timeouts.
+
+    Error bodies are deliberately not retained: they can contain source values.
+    HTTP 408/504 and socket timeouts remain distinguishable from other failures.
+    """
+    start = time.monotonic()
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            prediction = json.load(response)
+        if (
+            not isinstance(prediction, dict)
+            or not isinstance(prediction.get("processing", {}), dict)
+            or not isinstance(prediction.get("fields"), dict)
+            or prediction.get("status") not in ("completed", "needs_review")
+            or not isinstance(prediction.get("requires_review"), bool)
+        ):
+            raise ValueError("Invalid OCR response contract.")
+    except HTTPError as error:
+        prediction = {"status": "error", "requires_review": True, "fields": {}, "error_status": error.code}
+    except (URLError, TimeoutError) as error:
+        reason = error.reason if isinstance(error, URLError) else error
+        code = "timeout" if isinstance(reason, TimeoutError) else "transport_failure"
+        prediction = {"status": "error", "requires_review": True, "fields": {}, "error_status": code}
+    except (ValueError, OSError):
+        prediction = {"status": "error", "requires_review": True, "fields": {}, "error_status": "invalid_response"}
+    processing = prediction.setdefault("processing", {})
+    processing["client_duration_ms"] = round((time.monotonic() - start) * 1000, 2)
+    processing["client_timeout_ms"] = timeout * 1000
+    return prediction
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
@@ -30,9 +64,14 @@ def main() -> None:
     args = parser.parse_args()
     endpoint = urlparse(args.url)
     # This tool deliberately cannot upload identity documents to external services.
-    if endpoint.scheme not in ("http", "https") or endpoint.hostname not in ("localhost", "127.0.0.1", "::1") or endpoint.username or endpoint.password:
+    if (
+        endpoint.scheme not in ("http", "https")
+        or endpoint.hostname not in ("localhost", "127.0.0.1", "::1")
+        or endpoint.username
+        or endpoint.password
+    ):
         parser.exit(2, "Only an explicitly configured loopback OCR endpoint is supported.\n")
-    if args.timeout <= 0:
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.exit(2, "Timeout must be positive.\n")
     key = os.environ.get(args.api_key_env)
     if not key:
@@ -49,19 +88,23 @@ def main() -> None:
             if image_path.stat().st_size > 10 * 1024 * 1024:
                 raise ValueError("Evaluation image exceeds 10 MiB.")
             boundary = "ocr-evaluation-" + uuid.uuid4().hex
-            body = ("--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"sample" + image_path.suffix.lower() + "\"\r\nContent-Type: " + content_type + "\r\n\r\n").encode()
+            body = (
+                "--"
+                + boundary
+                + '\r\nContent-Disposition: form-data; name="file"; filename="sample'
+                + image_path.suffix.lower()
+                + '"\r\nContent-Type: '
+                + content_type
+                + "\r\n\r\n"
+            ).encode()
             body += image_path.read_bytes() + ("\r\n--" + boundary + "--\r\n").encode()
-            request = Request(args.url, data=body, headers={"Content-Type": "multipart/form-data; boundary=" + boundary, "X-API-Key": key}, method="POST")
-            start = time.monotonic()
-            try:
-                with opener.open(request, timeout=args.timeout) as response:
-                    prediction = json.load(response)
-            except HTTPError as error:
-                # Never write untrusted server error bodies to shared reports/logs.
-                prediction = {"status": "error", "requires_review": True, "fields": {}, "error_status": error.code}
-            except (URLError, TimeoutError):
-                prediction = {"status": "error", "requires_review": True, "fields": {}, "error_status": "transport_failure"}
-            prediction.setdefault("processing", {})["client_duration_ms"] = round((time.monotonic() - start) * 1000, 2)
+            request = Request(
+                args.url,
+                data=body,
+                headers={"Content-Type": "multipart/form-data; boundary=" + boundary, "X-API-Key": key},
+                method="POST",
+            )
+            prediction = request_prediction(opener, request, args.timeout)
             output = (manifest_path.parent / sample["prediction_path"]).resolve()
             if output in (image_path, manifest_path):
                 raise ValueError("Prediction output must not overwrite dataset source files.")

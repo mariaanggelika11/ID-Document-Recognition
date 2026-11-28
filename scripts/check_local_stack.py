@@ -1,4 +1,5 @@
 """Exercise Next -> FastAPI -> real OCR with an explicitly synthetic local image."""
+
 import argparse
 import json
 import time
@@ -33,7 +34,11 @@ def main():
     if len(image) > 10 * 1024 * 1024:
         parser.error("Image exceeds the test upload limit.")
     boundary = "clearline-smoke-" + uuid.uuid4().hex
-    body = ("--" + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="synthetic.png"\r\nContent-Type: image/png\r\n\r\n').encode()
+    body = (
+        "--"
+        + boundary
+        + '\r\nContent-Disposition: form-data; name="file"; filename="synthetic.png"\r\nContent-Type: image/png\r\n\r\n'
+    ).encode()
     body += image + ("\r\n--" + boundary + "--\r\n").encode()
     started = time.monotonic()
     capabilities = call("/api/capabilities")

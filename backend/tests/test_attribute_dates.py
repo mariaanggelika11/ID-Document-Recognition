@@ -1,7 +1,6 @@
 """A recognized date next to an attribute must never become its code."""
 
 import pytest
-
 from app.extraction.candidates import validate_candidate
 
 

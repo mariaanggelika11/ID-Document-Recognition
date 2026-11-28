@@ -5,8 +5,6 @@ from copy import deepcopy
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-
 from app.ocr.robustness import (
     enhancement_attempt,
     needs_robust_reading,
@@ -14,6 +12,7 @@ from app.ocr.robustness import (
     rotate_image,
 )
 from app.schemas.models import FieldResult
+from conftest import line
 
 
 @pytest.mark.parametrize("degrees", [90, 180, 270])

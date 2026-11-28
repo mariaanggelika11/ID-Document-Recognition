@@ -62,9 +62,7 @@ STATES = dict(
 )
 
 
-_LICENSE_TITLE = re.compile(
-    r"\b(?:(?:COMMERCIAL\s+)?DRIVER[’'`]?S?|DRIVING)\s*LICEN[CS]E\b", re.IGNORECASE
-)
+_LICENSE_TITLE = re.compile(r"\b(?:(?:COMMERCIAL\s+)?DRIVER[’'`]?S?|DRIVING)\s*LICEN[CS]E\b", re.IGNORECASE)
 _ADDRESS_WORDS = re.compile(r"\d{3,}|\b(?:ST|STREET|AVE|AVENUE|ROAD|RD|BLVD|ZIP)\b")
 
 

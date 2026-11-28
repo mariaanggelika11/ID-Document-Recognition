@@ -1,9 +1,8 @@
 """Issuer checks for a credential embedded in a camera photograph of a screen."""
 
 import pytest
-from conftest import line
-
 from app.classification.jurisdictions import classify_jurisdiction
+from conftest import line
 
 
 def test_issuer_is_relative_to_title_instead_of_surrounding_camera_frame():

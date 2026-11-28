@@ -1,5 +1,7 @@
 # Security testing evidence — 24 November 2026
 
+Snapshot historis: jumlah test, environment core dan hasil pemindaian di bawah berlaku pada audit bertanggal tersebut. Hasil ini bukan pemindaian dependency terkini. Untuk lingkungan aktif dan laporan revisi terbaru, lihat [indeks dokumentasi](../README.md).
+
 Revisi OCR berikutnya mempertahankan dependency pins dan menambah diagnostics opt-in: test membuktikan default off, service auth wajib, APP_ENV=production selalu menolak trace, dan response no-store. Suite backend terkini 124 test lulus; snapshot pemindaian package di bawah tetap merujuk paket yang tidak berubah. Full trace/user image asli tidak disalin ke Git; report hanya memakai nilai contoh fiktif dan screenshot fixture yang dibuat sendiri.
 
 Environment OCR Python 3.11.18: 68 backend tests lulus pada pin final, termasuk autentikasi, missing-key fail closed, malformed/oversized/pixel-bomb inputs, MIME mismatch, rate limit, timeout yang mempertahankan slot worker, CORS preflight, sanitasi error, HMAC tampering, NaN dan Unicode signature handling, serta roundtrip JSON JavaScript nyata. Ruff bersih; generated OpenAPI sesuai kode.

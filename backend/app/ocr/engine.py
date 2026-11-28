@@ -1,11 +1,11 @@
 import json
 import logging
 import threading
+import time
 from dataclasses import replace
 from importlib.metadata import version
 
 import numpy as np
-
 from app.core.errors import ServiceError
 from app.schemas.models import Evidence
 
@@ -21,10 +21,17 @@ class PaddleEngine:
         self._lock = threading.Lock()
         self.model_version = None
         self._alternative = None
+        self.load_duration_ms = None
+        self.load_count = 0
+
+    @property
+    def loaded(self):
+        return self._pipeline is not None
 
     def _load(self):
         if self._pipeline is not None:
             return
+        started = time.monotonic()
         try:
             # Avoid library logging of recognized personal data.
             for name in ("paddleocr", "paddlex", "ppocr"):
@@ -48,6 +55,8 @@ class PaddleEngine:
             self.model_version = (
                 f"paddleocr-{version('paddleocr')}:{self.settings.detection_model}+{self.settings.recognition_model}"
             )
+            self.load_duration_ms = round((time.monotonic() - started) * 1000, 2)
+            self.load_count += 1
         except Exception:
             self._pipeline = None
             raise ServiceError(
@@ -83,7 +92,10 @@ class PaddleEngine:
             if self._alternative is None:
                 self._alternative = PaddleEngine(
                     replace(
-                        self.settings, recognition_model=model, recognition_model_dir="", alternative_recognition_model=""
+                        self.settings,
+                        recognition_model=model,
+                        recognition_model_dir="",
+                        alternative_recognition_model="",
                     )
                 )
         return self._alternative.recognize(image)

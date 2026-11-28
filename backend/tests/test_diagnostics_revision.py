@@ -2,10 +2,9 @@
 
 from dataclasses import replace
 
+from app.main import create_app
 from conftest import FixtureEngine
 from fastapi.testclient import TestClient
-
-from app.main import create_app
 
 
 def test_diagnostics_disabled_by_default(client, auth, image_bytes):

@@ -1,0 +1,208 @@
+{
+  "before_source_sha256": "f2755e54804726a86cdcfad6dafa98d569ff9b420e808e2cf6bc191f59bdd6dc",
+  "after_source_sha256": "ff5077ae2f787fe16558c3a7d39561b8a9c7464fe6ee9af2d0d6657b4d81554a",
+  "same_original_inputs": true,
+  "case_catalog_sha256": "b404985f9c0bad537947bda310a683aff6c25638da4032b3d88e838e20a37d51",
+  "accuracy_scored": false,
+  "human_verified": false,
+  "route_mocks": false,
+  "execution_boundary": "direct_service_in_process",
+  "source_files_copied_or_published": false,
+  "training_permitted": false,
+  "cases": [
+    {
+      "case_id": "user-md-female",
+      "image_sha256": "3cfb11e633d5cafc120a22342fc6ee84cc00097cc3c941caa55892967146e26c",
+      "dimensions": [
+        678,
+        452
+      ],
+      "accuracy_scored": false,
+      "annotation_status": "unverified",
+      "source_kind": "user_supplied_unverified_example",
+      "before_field_count": 10,
+      "after_field_count": 14,
+      "newly_populated_fields": [
+        "issue_date",
+        "city",
+        "state",
+        "zip_code"
+      ],
+      "changed_existing_fields": [],
+      "scope": {
+        "recognized_kind": "US_DRIVER_LICENSE",
+        "supported": true,
+        "reason": "supported_driver_license_front",
+        "message": "US driver license front recognized.",
+        "title_evidence_ids": []
+      },
+      "before_ms": 3054.8,
+      "after_ms": 3491.44,
+      "before_model_calls": 2,
+      "after_model_calls": 3,
+      "warnings": [
+        {
+          "code": "LOW_RESOLUTION",
+          "field": null
+        },
+        {
+          "code": "DOCUMENT_REGION_UNCONFIRMED",
+          "field": null
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "issue_date"
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "license_class"
+        },
+        {
+          "code": "UNVALIDATED_LAYOUT",
+          "field": null
+        }
+      ]
+    },
+    {
+      "case_id": "user-va-driver",
+      "image_sha256": "789d9c727f0d09065e646f8c0721c60bb6dd090368b2efa3492f321df02e5410",
+      "dimensions": [
+        552,
+        362
+      ],
+      "accuracy_scored": false,
+      "annotation_status": "unverified",
+      "source_kind": "user_supplied_unverified_example",
+      "before_field_count": 14,
+      "after_field_count": 17,
+      "newly_populated_fields": [
+        "sex",
+        "height",
+        "document_discriminator"
+      ],
+      "changed_existing_fields": [
+        "endorsements"
+      ],
+      "scope": {
+        "recognized_kind": "US_DRIVER_LICENSE",
+        "supported": true,
+        "reason": "supported_driver_license_front",
+        "message": "US driver license front recognized.",
+        "title_evidence_ids": []
+      },
+      "before_ms": 5280.24,
+      "after_ms": 5045.49,
+      "before_model_calls": 3,
+      "after_model_calls": 2,
+      "warnings": [
+        {
+          "code": "LOW_RESOLUTION",
+          "field": null
+        },
+        {
+          "code": "DOCUMENT_REGION_UNCONFIRMED",
+          "field": null
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "license_number"
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "endorsements"
+        },
+        {
+          "code": "UNVALIDATED_LAYOUT",
+          "field": null
+        }
+      ]
+    },
+    {
+      "case_id": "user-va-identification",
+      "image_sha256": "23c54d3ffb04a86e310c1126892efe131e2308769573dc317701097e0bd8b9f6",
+      "dimensions": [
+        552,
+        362
+      ],
+      "accuracy_scored": false,
+      "annotation_status": "unverified",
+      "source_kind": "user_supplied_unverified_example",
+      "before_field_count": 0,
+      "after_field_count": 0,
+      "newly_populated_fields": [],
+      "changed_existing_fields": [],
+      "scope": {
+        "recognized_kind": "US_STATE_ID",
+        "supported": false,
+        "reason": "unsupported_state_id",
+        "message": "An identification card was detected. This workspace currently extracts US driver license fronts only.",
+        "title_evidence_ids": [
+          "text-4"
+        ]
+      },
+      "before_ms": 2512.16,
+      "after_ms": 2493.52,
+      "before_model_calls": 1,
+      "after_model_calls": 1,
+      "warnings": [
+        {
+          "code": "LOW_RESOLUTION",
+          "field": null
+        },
+        {
+          "code": "DOCUMENT_REGION_UNCONFIRMED",
+          "field": null
+        },
+        {
+          "code": "UNSUPPORTED_DOCUMENT_TYPE",
+          "field": null
+        }
+      ]
+    },
+    {
+      "case_id": "user-md-male",
+      "image_sha256": "33c5bc3b42d6ae50333a65649c2e1b1e00dbb45ea28b6dc2ba5d41a0aeccd306",
+      "dimensions": [
+        1174,
+        660
+      ],
+      "accuracy_scored": false,
+      "annotation_status": "unverified",
+      "source_kind": "user_supplied_unverified_example",
+      "before_field_count": 14,
+      "after_field_count": 14,
+      "newly_populated_fields": [],
+      "changed_existing_fields": [],
+      "scope": {
+        "recognized_kind": "US_DRIVER_LICENSE",
+        "supported": true,
+        "reason": "supported_driver_license_front",
+        "message": "US driver license front recognized.",
+        "title_evidence_ids": []
+      },
+      "before_ms": 2605.05,
+      "after_ms": 2584.78,
+      "before_model_calls": 1,
+      "after_model_calls": 1,
+      "warnings": [
+        {
+          "code": "DOCUMENT_REGION_UNCONFIRMED",
+          "field": null
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "date_of_birth"
+        },
+        {
+          "code": "UNCERTAIN_FIELD",
+          "field": "sex"
+        },
+        {
+          "code": "UNVALIDATED_LAYOUT",
+          "field": null
+        }
+      ]
+    }
+  ],
+  "note": "User examples are qualitative reproductions with unverified provenance/labels; field counts do not establish field correctness, real-state coverage or population accuracy."
+}

@@ -1,7 +1,6 @@
 """Mixed-size OCR text must not merge credential labels with the values below."""
 
 import pytest
-
 from app.extraction.spatial import extract_fields
 from app.extraction.tokens import build_tokens
 from app.profiles.loader import select_profile
@@ -9,7 +8,9 @@ from app.schemas.models import Evidence, Jurisdiction
 
 
 def token(text, left, top, right, bottom, key):
-    return Evidence(id=key, text=text, confidence=0.97, bbox=[[left, top], [right, top], [right, bottom], [left, bottom]])
+    return Evidence(
+        id=key, text=text, confidence=0.97, bbox=[[left, top], [right, top], [right, bottom], [left, bottom]]
+    )
 
 
 @pytest.fixture
@@ -45,7 +46,7 @@ def test_tall_decorative_text_cannot_bridge_label_and_value_rows(camera_label_ro
 
 
 def test_fragmented_issue_label_extracts_its_own_value(camera_label_row):
-    profile = select_profile(Jurisdiction(), camera_label_row, 1600, 1000)
+    profile = select_profile(Jurisdiction(), camera_label_row)
     fields = extract_fields(camera_label_row, profile, image_size=(1600, 1000))
     assert fields["issue_date"].value == "10/01/2025"
     assert {"date", "of", "issue", "issue-value"}.issubset(fields["issue_date"].evidence_ids)

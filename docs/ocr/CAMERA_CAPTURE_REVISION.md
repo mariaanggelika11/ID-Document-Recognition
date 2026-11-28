@@ -38,4 +38,4 @@ The controlled supplied-camera scene improved from 7/10 to 10/10 important print
 
 The remaining Texas camera mismatch is a space: the model reads `OTHERCITY` instead of `OTHER CITY`. Twelve private line-crop experiments recovered the space in two variants, but incorrect variants scored higher. No expected-value-dependent correction was added. The strict six-input OCR report therefore deliberately remains `passed: false` for that one mismatch; it is separate from the passing implementation tests.
 
-Evidence: [strict OCR regression](before-after/camera-regression.json), [important-field before/after](before-after/camera-before-after.json), [real browser run](before-after/live-camera-simulation.json). The saved [UI screenshot](../ui-ux/camera-revision.png) uses the authored specimen only.
+Evidence: [strict OCR regression](before-after/camera-regression.json), [important-field before/after](before-after/camera-before-after.json), [real browser run](before-after/live-camera-simulation.json). The saved [UI screenshot](../ui-ux/compact-results.png) uses the authored specimen only.

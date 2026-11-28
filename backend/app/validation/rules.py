@@ -4,7 +4,8 @@ from datetime import date
 from app.classification.jurisdictions import STATES
 from app.schemas.models import FIELD_NAMES, FieldResult, WarningItem
 from app.validation.critical import critical_field_keys
-from app.validation.dates import normalize_date, normalize_date_details
+from app.validation.dates import normalize_date_details
+from app.validation.name_values import name_key
 
 DATE_FIELDS = ("date_of_birth", "issue_date", "expiration_date")
 
@@ -30,12 +31,10 @@ def normalize_height(value):
     return value
 
 
-def normalize_value(key, value, date_order=None):
+def normalize_value(key, value):
     if value is None or not value.strip():
         return None
     value = re.sub(r"\s+", " ", value).strip()
-    if key in DATE_FIELDS:
-        return normalize_date(value, date_order=date_order)
     if key == "height":
         return normalize_height(value)
     if key in ("sex", "eye_color", "hair_color", "license_class"):
@@ -53,7 +52,13 @@ def validate_result(result):
     warnings = [WarningItem(**w) for w in result.quality.get("warnings", [])]
     checks = []
     date_order, context_source = date_context(result)
-    required_keys = critical_field_keys(result.fields)
+    scope = result.processing.get("document_scope", {})
+    unsupported = scope.get("supported") is False and scope.get("recognized_kind") in {
+        "US_STATE_ID",
+        "PASSPORT",
+        "LEARNER_PERMIT",
+    }
+    required_keys = () if unsupported else critical_field_keys(result.fields)
     for key in FIELD_NAMES:
         field = result.fields.setdefault(key, FieldResult())
         before = field.value
@@ -146,6 +151,23 @@ def validate_result(result):
                     message=key.replace("_", " ").capitalize() + " needs manual review.",
                 )
             )
+    given = result.fields.get("given_names")
+    if given and given.source == "ocr" and given.extraction_method == "full_name_family_boundary":
+        mapping = given.normalization.get("name_components", {})
+        stale = any(
+            name_key(result.fields[key].value) != name_key(mapping.get(original))
+            for key, original in (("full_name", "original_full_name"), ("last_name", "original_family_name"))
+        )
+        if stale:
+            given.status = "needs_review"
+            mapping["source_fields_changed"] = True
+            warnings.append(
+                WarningItem(
+                    code="NAME_COMPONENTS_CHANGED",
+                    field="given_names",
+                    message="A source name was edited. Check the given names mapped from the original full name.",
+                )
+            )
     today = date.today()
     dates = {key: date.fromisoformat(result.fields[key].value) for key in DATE_FIELDS if result.fields[key].value}
 
@@ -172,21 +194,23 @@ def validate_result(result):
                 message="The printed expiration date is in the past. This is not a DMV status check.",
             )
         )
-    if result.issuing_jurisdiction.code is None:
+    if result.issuing_jurisdiction.code is None and not unsupported:
         warnings.append(
             WarningItem(
                 code="ISSUER_UNRESOLVED",
                 message="The issuing jurisdiction could not be confidently identified from the header.",
             )
         )
-    if result.document_type == "UNKNOWN":
+    if unsupported:
+        warnings.append(WarningItem(code="UNSUPPORTED_DOCUMENT_TYPE", message=scope["message"]))
+    elif result.document_type == "UNKNOWN":
         warnings.append(
             WarningItem(
                 code="UNRECOGNIZED_DOCUMENT",
                 message="A US driver license front could not be established. Check the image and document type.",
             )
         )
-    if not result.layout.get("verified", False):
+    if not unsupported and not result.layout.get("verified", False):
         warnings.append(
             WarningItem(
                 code="UNVALIDATED_LAYOUT",

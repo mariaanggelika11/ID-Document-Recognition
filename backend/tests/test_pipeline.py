@@ -3,16 +3,16 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
-from conftest import line
-from PIL import Image
-
 from app.classification.jurisdictions import STATES, classify_jurisdiction, coverage_registry
 from app.core.errors import ServiceError
 from app.extraction.spatial import document_kind, extract_fields
 from app.preprocessing.images import PreparedImage, map_bbox_to_original, prepare_image
 from app.profiles.loader import select_profile
 from app.schemas.models import FieldResult, Jurisdiction, OCRResult
-from app.validation.rules import apply_corrections, normalize_date, validate_result
+from app.validation.dates import normalize_date
+from app.validation.rules import apply_corrections, validate_result
+from conftest import line
+from PIL import Image
 
 
 @pytest.mark.parametrize(
@@ -51,7 +51,7 @@ def test_conflicting_headers_remain_unknown():
 
 
 def test_spatial_extraction_preserves_leading_zero(synthetic_evidence):
-    profile = select_profile(Jurisdiction(code="CA"), synthetic_evidence, 900, 600)
+    profile = select_profile(Jurisdiction(code="CA"), synthetic_evidence)
     fields = extract_fields(synthetic_evidence, profile)
     assert fields["license_number"].value == "00012345"
     assert fields["first_name"].value == "SAMPLE"
@@ -64,7 +64,7 @@ def test_spatial_extraction_preserves_leading_zero(synthetic_evidence):
 
 
 def test_spatial_right_and_below_neighbors():
-    profile = select_profile(Jurisdiction(), [], 900, 600)
+    profile = select_profile(Jurisdiction(), [])
     evidence = [
         line("DOB", x=20, y=100, width=50),
         line("06/15/1995", x=90, y=100, width=150),
@@ -77,14 +77,14 @@ def test_spatial_right_and_below_neighbors():
 
 
 def test_multiple_labels_are_separated():
-    profile = select_profile(Jurisdiction(), [], 900, 600)
+    profile = select_profile(Jurisdiction(), [])
     fields = extract_fields([line("DOB 06/15/1995 EXP 01/01/2030", width=600)], profile)
     assert fields["date_of_birth"].value == "06/15/1995"
     assert fields["expiration_date"].value == "01/01/2030"
 
 
 def test_unlabeled_name_is_not_invented():
-    profile = select_profile(Jurisdiction(), [], 900, 600)
+    profile = select_profile(Jurisdiction(), [])
     fields = extract_fields([line("SAMPLE PERSON")], profile)
     assert fields["first_name"].value is None and fields["last_name"].value is None
 

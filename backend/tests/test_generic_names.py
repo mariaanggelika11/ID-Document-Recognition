@@ -1,15 +1,14 @@
 """Names vary in typography, length and labeling; no state coordinates are used."""
 
 import pytest
-from conftest import line
-
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import Jurisdiction
+from conftest import line
 
 
 def extract(evidence, *, trace=None):
-    profile = select_profile(Jurisdiction(), evidence, 1200, 800)
+    profile = select_profile(Jurisdiction(), evidence)
     return extract_fields(evidence, profile, trace=trace, image_size=(1200, 800))
 
 

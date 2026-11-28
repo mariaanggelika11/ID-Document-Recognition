@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "note": "References identify only the explicitly described specimen/design. They do not establish accuracy, population coverage, current circulation completeness, or a verified extraction profile.",
+  "references": [
+    {
+      "id": "ca-dmv-new-design-2025-10-01",
+      "issuing_state": "CA",
+      "design_id": "CA-new-design-announced-2025-10-01",
+      "layout_ids": [
+        "ca-official-2025-press-release"
+      ],
+      "document_kinds": [
+        "US_DRIVER_LICENSE",
+        "STATE_ID"
+      ],
+      "source": "https://oag.ca.gov/system/files/media/dmv-press-release-dated-10012025.pdf",
+      "publisher": "California DMV; official release hosted by California Department of Justice",
+      "title": "DMV to Release New California Driver's License and Identification Card Design with Advanced Security Features",
+      "published_at": "2025-10-01",
+      "accessed_at": "2026-11-28",
+      "verification": "Official release explicitly announces a new design on October 1, 2025 and displays the fictitious sample. It also states earlier cards remain valid until expiration.",
+      "limitations": [
+        "Only the one displayed fictitious card is available locally, in two image forms.",
+        "Sample ground truth is machine-transcribed and unreviewed; it cannot be scored as verified accuracy.",
+        "A license issue year alone cannot identify an arbitrary card as this design.",
+        "No complete catalog of still-circulating California designs was established."
+      ]
+    },
+    {
+      "id": "aamva-card-design-standard-2025",
+      "reference_kind": "cross_jurisdiction_standard_not_state_adoption_evidence",
+      "issuing_state": null,
+      "layout_ids": [],
+      "source": "https://www.aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+      "publisher": "AAMVA",
+      "title": "2025 AAMVA DL/ID Card Design Standard, Version 1.0",
+      "published_at": "2025",
+      "accessed_at": "2026-11-28",
+      "verification": "The official standard describes common DL/ID data elements and design guidance. It provides no proof that every state or still-circulating card follows this edition.",
+      "limitations": [
+        "No state design count, tested-card count or validation credit is added from a standard reference."
+      ]
+    },
+    {
+      "id": "aamva-card-design-standard-2026",
+      "reference_kind": "cross_jurisdiction_standard_not_state_adoption_evidence",
+      "issuing_state": null,
+      "layout_ids": [],
+      "source": "https://aamva.org/getmedia/feab821e-baa5-4524-b865-3eb172b51acd/2026-DLID-Card-Design-Standard.pdf",
+      "publisher": "AAMVA",
+      "title": "2026 AAMVA DL/ID Card Design Standard, Version 1.0 (October 2026)",
+      "published_at": "2026-10",
+      "accessed_at": "2026-11-28",
+      "verification": "The official October 2026 edition was checked alongside the 2025 edition. Numbered labels such as 3/DOB, 4a/ISS and 4b/EXP inform generic parsing; jurisdiction-specific issuance and adoption remain separate evidence requirements.",
+      "limitations": [
+        "Neither this standard's publication nor generic numbered-label support proves adoption, design recognition or OCR accuracy for any state."
+      ]
+    }
+  ],
+  "layout_orientation_evidence": [
+    {
+      "layout_ids": [
+        "abbreviated_columns",
+        "numbered_rows",
+        "stacked_columns",
+        "inline_rows",
+        "separated_columns",
+        "full_name_rows"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        1600,
+        1000
+      ],
+      "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+      "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+      "source_lines": [
+        96
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "quarter_turn_degrees_ccw_by_sample_prefix": {
+        "california-separated-name-labels-": 90,
+        "new-york-numbered-given-names-": 180,
+        "florida-stacked-family-suffix-": 270,
+        "texas-inline-hyphenated-family-": 90,
+        "washington-two-columns-givens-": 180,
+        "virginia-preserved-full-name-": 270
+      },
+      "permitted_author_sources": [
+        "backend/scripts/create_robustness_fixtures.py",
+        "backend/scripts/create_transfer_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "authored-name-boundary-inline-v1",
+        "authored-name-boundary-stacked-v1",
+        "authored-name-boundary-right-v1"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        1600,
+        1000
+      ],
+      "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+      "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+      "source_lines": [
+        29
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_compound_name_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "portrait_grid"
+      ],
+      "orientation": "vertical",
+      "canvas_dimensions": [
+        1100,
+        1550
+      ],
+      "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+      "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+      "source_lines": [
+        29
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_transfer_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "wide_label_value_rows"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        1700,
+        1000
+      ],
+      "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+      "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+      "source_lines": [
+        56
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_transfer_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "compact_dual_name_date_rows"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        1400,
+        900
+      ],
+      "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+      "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+      "source_lines": [
+        86
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_transfer_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "authored-address-block-v1"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        1600,
+        1100
+      ],
+      "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+      "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+      "source_lines": [
+        89
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_multiline_address_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "authored-generic-attributes-two-columns-v1"
+      ],
+      "orientation": "horizontal",
+      "canvas_dimensions": [
+        2000,
+        1350
+      ],
+      "renderer_reference": "backend/scripts/create_attribute_development_fixtures.py",
+      "renderer_sha256": "e2418c519cf0dc8af63b865630261cf2438ca13b4c8585af0d3a5753b2baaf2b",
+      "source_lines": [
+        43
+      ],
+      "derived_metadata": true,
+      "method": "literal_renderer_canvas_source_inspection",
+      "reviewed_at": "2026-11-28",
+      "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+      "permitted_author_sources": [
+        "backend/scripts/create_attribute_development_fixtures.py"
+      ]
+    },
+    {
+      "layout_ids": [
+        "ca-official-2025-press-release"
+      ],
+      "source_kind": "official_specimen",
+      "orientation": "horizontal",
+      "derived_metadata": true,
+      "method": "published_specimen_orientation_metadata",
+      "reference": "https://oag.ca.gov/system/files/media/dmv-press-release-dated-10012025.pdf",
+      "accessed_at": "2026-11-28",
+      "cached_crop_image_sha256": "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68",
+      "note": "Card orientation inspected on the published specimen crop, not inferred from the full-page PDF/raster aspect ratio. This is model-inspected metadata, not human-verified field ground truth.",
+      "source_image_sha256": [
+        "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+        "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68"
+      ]
+    }
+  ]
+}

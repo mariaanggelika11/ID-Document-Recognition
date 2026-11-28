@@ -1,0 +1,134 @@
+{
+  "client_date": "2026-11-28",
+  "python": "3.11.18",
+  "os": "Darwin",
+  "machine": "arm64",
+  "cpu": "Apple M5 Pro",
+  "logical_cpu_count": 18,
+  "memory_bytes": 51539607552,
+  "dependencies": {
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.4",
+    "Pillow": "13.0.0",
+    "numpy": "2.2.6",
+    "opencv-contrib-python": "4.10.0.84",
+    "paddleocr": "3.7.0",
+    "paddlepaddle": "3.0.0",
+    "paddlex": "3.7.2"
+  },
+  "model_artifacts": [
+    {
+      "model": "PP-OCRv5_mobile_det",
+      "file": "inference.json",
+      "bytes": 229777,
+      "sha256": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c"
+    },
+    {
+      "model": "PP-OCRv5_mobile_det",
+      "file": "inference.pdiparams",
+      "bytes": 4692937,
+      "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b"
+    },
+    {
+      "model": "PP-OCRv5_mobile_det",
+      "file": "inference.yml",
+      "bytes": 903,
+      "sha256": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699"
+    },
+    {
+      "model": "en_PP-OCRv4_mobile_rec",
+      "file": "inference.json",
+      "bytes": 217706,
+      "sha256": "7a2302e09f0d501458db082cbcf21cdcb3a8d6dc9a143f73b17e297505f922f9"
+    },
+    {
+      "model": "en_PP-OCRv4_mobile_rec",
+      "file": "inference.pdiparams",
+      "bytes": 7607269,
+      "sha256": "75f64a1ffb70c56b7a25655963ca16f5bf3286202e3f52ac972bee05cdee2f56"
+    },
+    {
+      "model": "en_PP-OCRv4_mobile_rec",
+      "file": "inference.yml",
+      "bytes": 1376,
+      "sha256": "5f6b19b6b09b6b6f7924de6c25076d0b3528b6f641e64d4f12e6e6207ec33200"
+    },
+    {
+      "model": "en_PP-OCRv5_mobile_rec",
+      "file": "inference.json",
+      "bytes": 217712,
+      "sha256": "fd1b6ec722ea841a72d3ba43e527df1d1066d5d7808e0503ee3eec7265188753"
+    },
+    {
+      "model": "en_PP-OCRv5_mobile_rec",
+      "file": "inference.pdiparams",
+      "bytes": 7772315,
+      "sha256": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b"
+    },
+    {
+      "model": "en_PP-OCRv5_mobile_rec",
+      "file": "inference.yml",
+      "bytes": 3964,
+      "sha256": "27e91d0582f40168aa218303c76e184bc78fa7a5d105aad0cfbad8458b441067"
+    }
+  ],
+  "source_sha256": "ff5077ae2f787fe16558c3a7d39561b8a9c7464fe6ee9af2d0d6657b4d81554a",
+  "git_head": "30832cc4596e27e10548bbf7efc746c3cb1df527",
+  "worktree_modified": true,
+  "new_training_run": false,
+  "new_model_download": false,
+  "remote_inference": false,
+  "document_evaluation_mode": "FRONT_ONLY",
+  "native_execution": "isolated_process_api; direct_service_in_process_diagnostics",
+  "loopback_api_test_configuration": {
+    "requests_per_minute": 1000,
+    "inference_concurrency": 1,
+    "processing_budget_seconds": 10,
+    "reason": "Controlled local user-example and stress probes; production default unchanged."
+  },
+  "evaluation_source_hashes": {
+    "evaluation/full_scope.py": "08286dea7d2a39dc9b9d3fa7380ba5d4124c286f20bea1401d60412d9f20f45f",
+    "evaluation/dataset.py": "48cbf6859c296ef3b654a14a837ff4262e3779fa343700e5ca37cddbb3133dce",
+    "evaluation/diagnose.py": "e3ee445befd0478a98f83b3d584d3276976fffd957c971e6eef7d8757a5622f1",
+    "evaluation/compare_full_scope.py": "ef4d5810d7437be92c715294eec9178122789244a80bbeb6537d63384ab86152",
+    "evaluation/coverage_matrix.py": "2607ac10cfe518b728c0b88fe3c106775545015c64539bcecf09def83d288580"
+  },
+  "verification": {
+    "pytest_passed": 800,
+    "pytest_subtests_passed": 25,
+    "ruff": "passed",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_build": "passed",
+    "playwright_contract_tests_passed": 36,
+    "actual_browser_user_case_analyses": 5,
+    "actual_browser_value_propagation_failures": 0,
+    "physical_camera_tested": false
+  },
+  "observed_retry_rates_main45": {
+    "baseline": {
+      "request_count": 45,
+      "requests_with_retry": 7,
+      "retry_rate": 0.15555555555555556,
+      "total_calls": 57
+    },
+    "final": {
+      "request_count": 45,
+      "requests_with_retry": 13,
+      "retry_rate": 0.28888888888888886,
+      "total_calls": 63
+    }
+  },
+  "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+  "user_case_accuracy_scored": false,
+  "user_case_classification": "user_supplied_unverified_examples",
+  "current_coverage_bindings": "artifacts/private/example-revision/coverage-evidence-final.json",
+  "local_service_restored": {
+    "requests_per_minute": 30,
+    "ready": true,
+    "execution_mode": "isolated_process",
+    "pipeline_revision": "2026-11-28-locality-labeled-reading-4"
+  }
+}

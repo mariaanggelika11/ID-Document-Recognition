@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "node scripts/run-local.mjs"
+    "start": "node scripts/run-local.mjs",
+    "format": ".venv/bin/python -m ruff format backend evaluation scripts && npm --prefix frontend run format && frontend/node_modules/.bin/prettier --write scripts/*.mjs",
+    "format:check": ".venv/bin/python -m ruff format --check backend evaluation scripts && npm --prefix frontend run format:check && frontend/node_modules/.bin/prettier --check scripts/*.mjs"
   },
   "engines": {
     "node": ">=24"

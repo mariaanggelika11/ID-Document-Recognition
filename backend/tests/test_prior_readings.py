@@ -5,11 +5,10 @@ from copy import deepcopy
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-
 from app.schemas.models import FieldResult, Jurisdiction
 from app.services.document_reading import read_evidence
 from app.services.prior_readings import retain_prior_readings
+from conftest import line
 
 INVERSE = np.float64([[1.5, 0.04, 100], [0.02, 1.4, 50], [0.00001, -0.00001, 1]])
 SIZE = (600, 500)

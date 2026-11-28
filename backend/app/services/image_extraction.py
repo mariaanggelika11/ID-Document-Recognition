@@ -12,7 +12,6 @@ import re
 
 import cv2
 import numpy as np
-
 from app.schemas.models import ExtractedImage
 
 _LABELS = {"document": "Document", "ghost_portrait": "Ghost portrait", "portrait": "Portrait", "signature": "Signature"}
@@ -21,7 +20,12 @@ _SIGNATURE = re.compile(r"^(?:(?:HOLDER|BEARER|DRIVER|APPLICANT)[’'S]*\s+)?SIG
 
 def _clip(rect, width, height):
     x1, y1, x2, y2 = rect
-    return [max(0, int(np.floor(x1))), max(0, int(np.floor(y1))), min(width, int(np.ceil(x2))), min(height, int(np.ceil(y2)))]
+    return [
+        max(0, int(np.floor(x1))),
+        max(0, int(np.floor(y1))),
+        min(width, int(np.ceil(x2))),
+        min(height, int(np.ceil(y2))),
+    ]
 
 
 def _polygon(rect):
@@ -78,10 +82,15 @@ def _detect_faces(pixels):
     if cascade.empty():
         return []
     faces = cascade.detectMultiScale(
-        cv2.equalizeHist(gray), scaleFactor=1.06, minNeighbors=5, minSize=(24, 24),
+        cv2.equalizeHist(gray),
+        scaleFactor=1.06,
+        minNeighbors=5,
+        minSize=(24, 24),
         maxSize=(max(25, round(small.shape[0] * 0.68)),) * 2,
     )
-    return [[float(x / scale), float(y / scale), float((x + w) / scale), float((y + h) / scale)] for x, y, w, h in faces]
+    return [
+        [float(x / scale), float(y / scale), float((x + w) / scale), float((y + h) / scale)] for x, y, w, h in faces
+    ]
 
 
 def _portraits(pixels, evidence):
@@ -105,8 +114,10 @@ def _portraits(pixels, evidence):
     faces.sort(key=lambda r: (r[2] - r[0]) * (r[3] - r[1]), reverse=True)
     if not faces:
         return []
+
     def area(rect):
         return (rect[2] - rect[0]) * (rect[3] - rect[1])
+
     if len(faces) > 1 and area(faces[1]) > area(faces[0]) * 0.65:
         # Two similarly sized faces cannot establish a primary/ghost ordering.
         return []
@@ -175,16 +186,26 @@ def _signature(pixels, evidence, primary_face):
         if bottom - top > height * 0.045 and right - left > width * 0.13:
             return [left - 8, top - 6, right + 8, bottom + 6], "ocr_signature_anchor"
         search = [left - width * 0.07, top - height * 0.17, min(width, left + width * 0.40), bottom + height * 0.10]
-        found = _ink_region(pixels, search, minimum_width=width * 0.10, minimum_height=height * 0.025,
-                            ignore=[item.bbox for item in evidence])
+        found = _ink_region(
+            pixels,
+            search,
+            minimum_width=width * 0.10,
+            minimum_height=height * 0.025,
+            ignore=[item.bbox for item in evidence],
+        )
         if found:
             return found, "signature_label_and_ink"
     if primary_face:
         left, top, right, bottom = primary_face
         fw, fh = right - left, bottom - top
         search = [left - fw * 0.45, bottom + fh * 0.18, right + fw * 0.45, min(height, bottom + fh * 1.05)]
-        found = _ink_region(pixels, search, minimum_width=width * 0.10, minimum_height=height * 0.025,
-                            ignore=[item.bbox for item in evidence if not _SIGNATURE.fullmatch(item.text.strip())])
+        found = _ink_region(
+            pixels,
+            search,
+            minimum_width=width * 0.10,
+            minimum_height=height * 0.025,
+            ignore=[item.bbox for item in evidence if not _SIGNATURE.fullmatch(item.text.strip())],
+        )
         if found:
             return found, "portrait_adjacent_ink"
     return None
@@ -192,8 +213,13 @@ def _signature(pixels, evidence, primary_face):
 
 def extract_images(prepared, evidence, *, document_type, ambiguous=False):
     height, width = prepared.pixels.shape[:2]
-    document = _crop(prepared, [0, 0, width, height], "document", "processed_document",
-                     requires_review=not prepared.quality.get("document_detected", False))
+    document = _crop(
+        prepared,
+        [0, 0, width, height],
+        "document",
+        "processed_document",
+        requires_review=not prepared.quality.get("document_detected", False),
+    )
     images = [document] if document else []
     if document_type != "US_DRIVER_LICENSE" or ambiguous:
         return images

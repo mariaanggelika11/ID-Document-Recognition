@@ -1,0 +1,134 @@
+{
+  "source_sha256": "ff5077ae2f787fe16558c3a7d39561b8a9c7464fe6ee9af2d0d6657b4d81554a",
+  "route_mocks": false,
+  "summary": {
+    "total": 5,
+    "completed_results": 5,
+    "failed_or_timed_out": 0,
+    "annotation_scored_results": 0,
+    "annotation_unscored_results": 5,
+    "verification_failures": 0,
+    "response_propagation_failures": 0,
+    "completed_over10s": 0,
+    "p50_ms": 2782,
+    "p95_ms": 4892,
+    "p99_ms": 5111,
+    "max_ms": 5166
+  },
+  "browser_errors": 0,
+  "physical_camera_tested": false,
+  "accuracy_scored": false,
+  "source_kind": "user_supplied_unverified_examples",
+  "local_test_requests_per_minute": 1000,
+  "cases": [
+    {
+      "input_id": "operator-input-1",
+      "image_sha256": "3cfb11e633d5cafc120a22342fc6ee84cc00097cc3c941caa55892967146e26c",
+      "phase": "cold",
+      "model_phase": "cold",
+      "worker_generation": 1,
+      "outcome": "result_visible",
+      "api_status": 200,
+      "error_code": null,
+      "button_to_visible_ms": 3797,
+      "api_duration_ms": 3734.48,
+      "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+      "execution_mode": "isolated_process",
+      "all_response_values_match": true,
+      "annotation_scored": false,
+      "crop_kinds_checked": [
+        "document",
+        "portrait",
+        "signature"
+      ],
+      "signed_correction_checked": true
+    },
+    {
+      "input_id": "operator-input-1",
+      "image_sha256": "3cfb11e633d5cafc120a22342fc6ee84cc00097cc3c941caa55892967146e26c",
+      "phase": "warm",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "outcome": "result_visible",
+      "api_status": 200,
+      "error_code": null,
+      "button_to_visible_ms": 2782,
+      "api_duration_ms": 2709.7,
+      "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+      "execution_mode": "isolated_process",
+      "all_response_values_match": true,
+      "annotation_scored": false,
+      "crop_kinds_checked": [
+        "document",
+        "portrait",
+        "signature"
+      ],
+      "signed_correction_checked": true
+    },
+    {
+      "input_id": "operator-input-2",
+      "image_sha256": "789d9c727f0d09065e646f8c0721c60bb6dd090368b2efa3492f321df02e5410",
+      "phase": "warm",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "outcome": "result_visible",
+      "api_status": 200,
+      "error_code": null,
+      "button_to_visible_ms": 5166,
+      "api_duration_ms": 5138.58,
+      "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+      "execution_mode": "isolated_process",
+      "all_response_values_match": true,
+      "annotation_scored": false,
+      "crop_kinds_checked": [
+        "document",
+        "portrait",
+        "signature"
+      ],
+      "signed_correction_checked": true
+    },
+    {
+      "input_id": "operator-input-3",
+      "image_sha256": "23c54d3ffb04a86e310c1126892efe131e2308769573dc317701097e0bd8b9f6",
+      "phase": "warm",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "outcome": "result_visible",
+      "api_status": 200,
+      "error_code": null,
+      "button_to_visible_ms": 2566,
+      "api_duration_ms": 2536.56,
+      "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+      "execution_mode": "isolated_process",
+      "all_response_values_match": true,
+      "annotation_scored": false,
+      "crop_kinds_checked": [
+        "document"
+      ],
+      "signed_correction_checked": false
+    },
+    {
+      "input_id": "operator-input-4",
+      "image_sha256": "33c5bc3b42d6ae50333a65649c2e1b1e00dbb45ea28b6dc2ba5d41a0aeccd306",
+      "phase": "warm",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "outcome": "result_visible",
+      "api_status": 200,
+      "error_code": null,
+      "button_to_visible_ms": 2682,
+      "api_duration_ms": 2626.67,
+      "pipeline_revision": "2026-11-28-locality-labeled-reading-4",
+      "execution_mode": "isolated_process",
+      "all_response_values_match": true,
+      "annotation_scored": false,
+      "crop_kinds_checked": [
+        "document",
+        "ghost_portrait",
+        "portrait",
+        "signature"
+      ],
+      "signed_correction_checked": true
+    }
+  ]
+}

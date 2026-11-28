@@ -1,0 +1,249 @@
+{
+  "scope": "Actual local OCR on authored synthetic specimens only",
+  "route_mocks": false,
+  "before": {
+    "status": "failed",
+    "route_mocks": false,
+    "inputs": "Four authored synthetic images; no portraits or real identity documents",
+    "cases": [
+      {
+        "case": "family-at-end",
+        "passed": false,
+        "actual_names": {
+          "full_name": "AMINA NOOR HART",
+          "last_name": "HART",
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": false,
+        "missing_critical_fields": [],
+        "name_mapping": null,
+        "reading_inference_count": 3
+      },
+      {
+        "case": "compound-family-at-start",
+        "passed": false,
+        "actual_names": {
+          "full_name": "DE LA CRUZ, ELENA ROSE",
+          "last_name": "DE LA CRUZ",
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": false,
+        "missing_critical_fields": [],
+        "name_mapping": null,
+        "reading_inference_count": 3
+      },
+      {
+        "case": "full-name-without-component-evidence",
+        "passed": false,
+        "actual_names": {
+          "full_name": "MORGAN ELLIS PARKER SYNTHETIC DATA ONLY",
+          "last_name": null,
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [],
+        "name_mapping": null,
+        "reading_inference_count": 3
+      },
+      {
+        "case": "family-only-is-not-complete-name",
+        "passed": false,
+        "actual_names": {
+          "full_name": "HART",
+          "last_name": "HART",
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [],
+        "name_mapping": null,
+        "reading_inference_count": 3
+      }
+    ],
+    "limitations": [
+      "These specimens test the reported mapping condition, not nationwide photo accuracy"
+    ]
+  },
+  "after": {
+    "status": "passed",
+    "route_mocks": false,
+    "inputs": "Four authored synthetic images; no portraits or real identity documents",
+    "cases": [
+      {
+        "case": "family-at-end",
+        "passed": true,
+        "actual_names": {
+          "full_name": "AMINA NOOR HART",
+          "last_name": "HART",
+          "given_names": "AMINA NOOR",
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [],
+        "name_mapping": [
+          {
+            "field": "given_names",
+            "method": "full_name_family_boundary",
+            "accepted": true,
+            "reason": "preserved_observed_family_name_boundary",
+            "evidence_ids": [
+              "text-4",
+              "text-5",
+              "alt-text-4",
+              "alt-text-5"
+            ]
+          }
+        ],
+        "reading_inference_count": 3
+      },
+      {
+        "case": "compound-family-at-start",
+        "passed": true,
+        "actual_names": {
+          "full_name": "DE LA CRUZ, ELENA ROSE",
+          "last_name": "DE LA CRUZ",
+          "given_names": "ELENA ROSE",
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [],
+        "name_mapping": [
+          {
+            "field": "given_names",
+            "method": "full_name_family_boundary",
+            "accepted": true,
+            "reason": "preserved_observed_family_name_boundary",
+            "evidence_ids": [
+              "text-4",
+              "text-5",
+              "alt-text-4",
+              "alt-text-5"
+            ]
+          }
+        ],
+        "reading_inference_count": 3
+      },
+      {
+        "case": "full-name-without-component-evidence",
+        "passed": true,
+        "actual_names": {
+          "full_name": "MORGAN ELLIS PARKER",
+          "last_name": null,
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [],
+        "name_mapping": [],
+        "reading_inference_count": 3
+      },
+      {
+        "case": "family-only-is-not-complete-name",
+        "passed": true,
+        "actual_names": {
+          "full_name": "HART",
+          "last_name": "HART",
+          "given_names": null,
+          "first_name": null,
+          "middle_name": null
+        },
+        "given_names_match": true,
+        "missing_critical_fields": [
+          "first_name"
+        ],
+        "name_mapping": [
+          {
+            "field": "given_names",
+            "method": "full_name_family_boundary",
+            "accepted": false,
+            "reason": "ambiguous_or_missing_given_sequence"
+          }
+        ],
+        "reading_inference_count": 4
+      }
+    ],
+    "limitations": [
+      "These specimens test the reported mapping condition, not nationwide photo accuracy"
+    ]
+  },
+  "regression": {
+    "summary": {
+      "case_count": 24,
+      "exact_cases": 24,
+      "printed_field_count": 120,
+      "matching_printed_fields": 120,
+      "printed_name_field_count": 48,
+      "matching_printed_name_fields": 48,
+      "exact_name_cases": 24,
+      "name_character_errors": 0,
+      "name_reference_characters": 440,
+      "absent_name_preservation_cases": 24
+    },
+    "by_condition": {
+      "camera_light": {
+        "case_count": 6,
+        "exact_cases": 6,
+        "printed_field_count": 30,
+        "matching_printed_fields": 30,
+        "printed_name_field_count": 12,
+        "matching_printed_name_fields": 12,
+        "exact_name_cases": 6,
+        "name_character_errors": 0,
+        "name_reference_characters": 110,
+        "absent_name_preservation_cases": 6
+      },
+      "clean": {
+        "case_count": 6,
+        "exact_cases": 6,
+        "printed_field_count": 30,
+        "matching_printed_fields": 30,
+        "printed_name_field_count": 12,
+        "matching_printed_name_fields": 12,
+        "exact_name_cases": 6,
+        "name_character_errors": 0,
+        "name_reference_characters": 110,
+        "absent_name_preservation_cases": 6
+      },
+      "framed_perspective": {
+        "case_count": 6,
+        "exact_cases": 6,
+        "printed_field_count": 30,
+        "matching_printed_fields": 30,
+        "printed_name_field_count": 12,
+        "matching_printed_name_fields": 12,
+        "exact_name_cases": 6,
+        "name_character_errors": 0,
+        "name_reference_characters": 110,
+        "absent_name_preservation_cases": 6
+      },
+      "rotated": {
+        "case_count": 6,
+        "exact_cases": 6,
+        "printed_field_count": 30,
+        "matching_printed_fields": 30,
+        "printed_name_field_count": 12,
+        "matching_printed_name_fields": 12,
+        "exact_name_cases": 6,
+        "name_character_errors": 0,
+        "name_reference_characters": 110,
+        "absent_name_preservation_cases": 6
+      }
+    },
+    "passed": true
+  },
+  "limitations": [
+    "No failing employer photo was supplied for this revision",
+    "A full name without an independently established family-name boundary remains unsplit",
+    "The synthetic suite does not establish nationwide or all-photo accuracy"
+  ]
+}

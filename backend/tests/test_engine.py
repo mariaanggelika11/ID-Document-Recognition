@@ -2,7 +2,6 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-
 from app.core.errors import ServiceError
 from app.ocr.engine import PaddleEngine
 

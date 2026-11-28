@@ -1,0 +1,531 @@
+{
+  "dataset_id": "workspace-image-inventory",
+  "image_count": 41,
+  "unique_image_hash_count": 41,
+  "card_group_count": 22,
+  "by_source_kind": {
+    "camera_real": {
+      "image_count": 0,
+      "unique_image_hash_count": 0,
+      "card_group_count": 0,
+      "layout_count": 0,
+      "annotation_status": {},
+      "missing_or_unreadable_critical_annotation_slots": {},
+      "benchmark_status": "not_run",
+      "accuracy": null
+    },
+    "scan_real": {
+      "image_count": 0,
+      "unique_image_hash_count": 0,
+      "card_group_count": 0,
+      "layout_count": 0,
+      "annotation_status": {},
+      "missing_or_unreadable_critical_annotation_slots": {},
+      "benchmark_status": "not_run",
+      "accuracy": null
+    },
+    "official_specimen": {
+      "image_count": 2,
+      "unique_image_hash_count": 2,
+      "card_group_count": 1,
+      "layout_count": 1,
+      "annotation_status": {
+        "machine_transcribed": 2
+      },
+      "missing_or_unreadable_critical_annotation_slots": {
+        "license_number": 2
+      },
+      "benchmark_status": "not_run",
+      "accuracy": null
+    },
+    "synthetic": {
+      "image_count": 39,
+      "unique_image_hash_count": 39,
+      "card_group_count": 21,
+      "layout_count": 12,
+      "annotation_status": {
+        "authored": 39
+      },
+      "missing_or_unreadable_critical_annotation_slots": {
+        "first_name": 5,
+        "last_name": 5
+      },
+      "benchmark_status": "not_run",
+      "accuracy": null
+    }
+  },
+  "state_coverage": [
+    {
+      "state": "AK",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "AL",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "AR",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "AZ",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "CA",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 2,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "CO",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 6,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "CT",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "DC",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 1,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "DE",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "FL",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "GA",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "HI",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "IA",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "ID",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "IL",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "IN",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "KS",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "KY",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "LA",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MA",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MD",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "ME",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MI",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 1,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MN",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MO",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MS",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "MT",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NC",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "ND",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NE",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NH",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NJ",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NM",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NV",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 1,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "NY",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "OH",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "OK",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "OR",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "PA",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "RI",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "SC",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "SD",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "TN",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "TX",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "UT",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "VA",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "VT",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "WA",
+      "status": "limited",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 5,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "WI",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "WV",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    },
+    {
+      "state": "WY",
+      "status": "not_tested",
+      "real_image_count": 0,
+      "real_card_count": 0,
+      "specimen_image_count": 0,
+      "synthetic_image_count": 0,
+      "verified_official_layout_count": 0
+    }
+  ],
+  "note": "Inventory is not inference accuracy or verified state-design coverage.",
+  "fixture_manifest": "evaluation/datasets/robustness.dataset.json",
+  "annotation_provenance": "Synthetic regression truth is generator-authored; official specimen labels remain provisional AI transcription. No independent human annotation claim.",
+  "document_source_images": 22,
+  "official_card_design_count": 1,
+  "verified_official_card_design_count": 0,
+  "printed_annotation_count": 120,
+  "printed_annotation_count_scope": "120 generator-authored regression fields only; unreviewed official specimens excluded",
+  "excluded_from_raw_identity_inventory": {
+    "documentation_image_count": 13,
+    "reason": "UI screenshots, report figures and OCR-token fixtures do not establish source-image permission, original capture conditions or independent ground truth.",
+    "other_authored_regression_images": 2
+  }
+}

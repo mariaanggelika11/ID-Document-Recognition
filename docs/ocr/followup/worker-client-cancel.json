@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "route_mocks": false,
+  "physical_camera": false,
+  "request_admitted_before_disconnect": true,
+  "capacity_recovered": true,
+  "native_child_stopped": true,
+  "elapsed_disconnect_to_ready_ms": 1013.27,
+  "admission_probes": [
+    {
+      "status": 429,
+      "elapsed_ms": 0.68
+    }
+  ],
+  "recovery": [
+    {
+      "status": 429,
+      "elapsed_ms": 0.34,
+      "terminated_cancellations": null,
+      "worker_generation": null
+    },
+    {
+      "status": 429,
+      "elapsed_ms": 0.55,
+      "terminated_cancellations": null,
+      "worker_generation": null
+    },
+    {
+      "status": 200,
+      "elapsed_ms": 902.37,
+      "terminated_cancellations": 1,
+      "worker_generation": 3
+    }
+  ]
+}

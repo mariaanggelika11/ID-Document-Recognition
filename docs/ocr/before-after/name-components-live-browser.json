@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "route_mocks": false,
+  "inputs": "Four authored portrait-free synthetic specimens",
+  "cases": [
+    {
+      "id": "family-at-end",
+      "passed": true,
+      "api_values_match": true,
+      "ui_values_match": true,
+      "json_values_match": true,
+      "pipeline_revision": "2026-11-28-name-components-3"
+    },
+    {
+      "id": "compound-family-at-start",
+      "passed": true,
+      "api_values_match": true,
+      "ui_values_match": true,
+      "json_values_match": true,
+      "pipeline_revision": "2026-11-28-name-components-3"
+    },
+    {
+      "id": "full-name-without-component-evidence",
+      "passed": true,
+      "api_values_match": true,
+      "ui_values_match": true,
+      "json_values_match": true,
+      "pipeline_revision": "2026-11-28-name-components-3"
+    },
+    {
+      "id": "family-only-is-not-complete-name",
+      "passed": true,
+      "api_values_match": true,
+      "ui_values_match": true,
+      "json_values_match": true,
+      "pipeline_revision": "2026-11-28-name-components-3"
+    }
+  ],
+  "signed_review_preserves_full_name": true,
+  "browser_errors": [],
+  "limitations": [
+    "No failing employer photo was supplied; these cases reproduce the clarified Full name + Last name mapping condition"
+  ]
+}

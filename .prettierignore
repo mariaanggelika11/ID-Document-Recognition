@@ -1,0 +1,6 @@
+**/node_modules/**
+**/.next/**
+**/test-results/**
+**/playwright-report/**
+frontend/next-env.d.ts
+frontend/package-lock.json

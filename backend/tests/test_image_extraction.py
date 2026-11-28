@@ -5,8 +5,6 @@ import base64
 import cv2
 import numpy as np
 import pytest
-from conftest import FixtureEngine, line
-
 from app.core.errors import ServiceError
 from app.preprocessing.images import PreparedImage
 from app.schemas.models import OCRResult
@@ -14,6 +12,7 @@ from app.security.signatures import ResultSigner
 from app.services import image_extraction
 from app.services.recognition import RecognitionService
 from app.validation.rules import apply_corrections
+from conftest import FixtureEngine, line
 
 
 def preparation():
@@ -67,7 +66,7 @@ def test_detected_portraits_are_sorted_and_signature_requires_visible_connected_
 def test_printed_signature_label_alone_is_not_exported_as_a_signature(monkeypatch):
     prepared = preparation()
     monkeypatch.setattr(image_extraction, "_detect_faces", lambda pixels: [])
-    cv2.putText(prepared.pixels, "SIGNATURE", (50, 450), cv2.FONT_HERSHEY_SIMPLEX, .45, (0, 0, 0), 1)
+    cv2.putText(prepared.pixels, "SIGNATURE", (50, 450), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 1)
     evidence = [line("SIGNATURE", x=48, y=432, width=95)]
     result = image_extraction.extract_images(prepared, evidence, document_type="US_DRIVER_LICENSE")
     assert [item.kind for item in result] == ["document"]
@@ -77,6 +76,7 @@ def test_printed_signature_label_alone_is_not_exported_as_a_signature(monkeypatc
 def test_unknown_or_multiple_documents_do_not_attribute_portraits(monkeypatch, document_type, ambiguous):
     def should_not_run(pixels):
         raise AssertionError("Face attribution must be skipped")
+
     monkeypatch.setattr(image_extraction, "_detect_faces", should_not_run)
     result = image_extraction.extract_images(preparation(), [], document_type=document_type, ambiguous=ambiguous)
     assert [item.kind for item in result] == ["document"]
@@ -90,16 +90,24 @@ def test_two_similar_faces_do_not_invent_a_ghost_portrait(monkeypatch):
 def test_optional_detector_failure_preserves_text_result(settings, synthetic_evidence, image_bytes, monkeypatch):
     def unavailable(pixels):
         raise cv2.error("detector unavailable")
+
     monkeypatch.setattr(image_extraction, "_detect_faces", unavailable)
-    result = RecognitionService(settings, FixtureEngine(synthetic_evidence)).recognize(image_bytes, "image/png", "crop-test")
+    result = RecognitionService(settings, FixtureEngine(synthetic_evidence)).recognize(
+        image_bytes, "image/png", "crop-test"
+    )
     assert result.fields["first_name"].value == "SAMPLE"
     assert [item.kind for item in result.extracted_images] == ["document"]
 
 
 def test_crops_roundtrip_signed_review_and_tampering_is_rejected():
     signer = ResultSigner("image-crop-test-key")
-    result = signer.sign(OCRResult(request_id="crop-contract", image={"width": 1000, "height": 600},
-                                   extracted_images=image_extraction.extract_images(preparation(), [], document_type="UNKNOWN")))
+    result = signer.sign(
+        OCRResult(
+            request_id="crop-contract",
+            image={"width": 1000, "height": 600},
+            extracted_images=image_extraction.extract_images(preparation(), [], document_type="UNKNOWN"),
+        )
+    )
     roundtrip = OCRResult.model_validate_json(result.model_dump_json())
     signer.verify(roundtrip)
     reviewed = apply_corrections(roundtrip, {"first_name": "SYNTHETIC"})

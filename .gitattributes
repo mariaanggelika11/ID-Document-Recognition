@@ -1,0 +1,2 @@
+# Store generated coverage tables with consistent line endings.
+docs/coverage/*.csv text eol=lf

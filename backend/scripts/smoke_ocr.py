@@ -8,11 +8,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from PIL import Image, ImageDraw, ImageFont
-
 from app.core.config import Settings
 from app.ocr.engine import PaddleEngine
 from app.services.recognition import RecognitionService
+from PIL import Image, ImageDraw, ImageFont
 
 
 def generate(path):

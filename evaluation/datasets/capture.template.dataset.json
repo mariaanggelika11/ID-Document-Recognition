@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "operator-draft-example",
+  "evaluation_protocol": {
+    "kind": "development"
+  },
+  "samples": [
+    {
+      "id": "capture-000001",
+      "card_group": "card-000001",
+      "issuing_state": "UNKNOWN",
+      "layout_id": "unknown",
+      "source_kind": "camera_real",
+      "capture_mode": "camera",
+      "conditions": [
+        "not_yet_reviewed"
+      ],
+      "image_path": "../../datasets/private/capture-000001.jpg",
+      "split": "development",
+      "annotation": {
+        "status": "draft",
+        "reviewers": []
+      },
+      "authorization": {
+        "status": "pending",
+        "reference": "Record participant consent/reference here",
+        "source": "Operator-supplied original image",
+        "license": "Consent scope pending",
+        "evaluation_permitted": false,
+        "training_permitted": false,
+        "redistribution_permitted": false
+      },
+      "expected": {
+        "fields": {},
+        "field_visibility": {}
+      }
+    }
+  ]
+}

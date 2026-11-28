@@ -13,6 +13,7 @@ npm run dev
 Open `http://127.0.0.1:3000`. Camera capture requires localhost or HTTPS and user permission. The frontend needs `BACKEND_URL` and `BACKEND_API_KEY` in `.env.local`; the API key must match the backend's `OCR_API_KEY`. These variables are server-only. The local browser talks only to the same-origin Next.js proxy.
 
 ```sh
+npm run format:check
 npm run typecheck
 npm run lint
 npm run build
@@ -28,7 +29,7 @@ On a host with Chrome already installed, avoid downloading a second browser:
 PLAYWRIGHT_CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:e2e
 ```
 
-Otherwise install the supported Playwright browser with `npx playwright install chromium`. Browser tests explicitly mock the OCR API contract; they verify upload/error/cancellation, camera denial and synthetic video-frame capture, rotation, manual edits with provenance, issuer correction, revalidation, export, reset, mobile overflow, and proxy origin rejection. They do not measure real OCR accuracy.
+Otherwise install the supported Playwright browser with `npx playwright install chromium`. Browser tests explicitly mock the OCR API contract; they verify upload/error/cancellation, camera denial and synthetic video-frame capture, rotation, manual edits with provenance, revalidation, export, reset, mobile overflow, and proxy origin rejection. They do not measure real OCR accuracy.
 
 The UI keeps the selected image, evidence, corrections, and result in memory for the current session. It revokes object URLs and stops camera tracks on close; it does not use localStorage, sessionStorage, IndexedDB, or analytics. Downloaded JSON and clipboard contents remain under user/browser control. HTTP responses use `no-store`. Inference already started by the backend may continue after browser cancellation.
 

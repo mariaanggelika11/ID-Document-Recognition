@@ -56,10 +56,24 @@ def _summary(cases):
     }
 
 
+def _source_fingerprint(app_root):
+    digest = hashlib.sha256()
+    paths = sorted((app_root / "app").rglob("*.py"))
+    paths += sorted(path for path in (app_root / "profiles").rglob("*") if path.is_file())
+    for path in paths:
+        digest.update(str(path.relative_to(app_root)).encode() + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fixtures", type=Path, default=ROOT / "tests/fixtures/robustness")
     parser.add_argument("--report", type=Path, default=Path("/private/tmp/clearline-robustness.json"))
+    parser.add_argument(
+        "--predictions-dir",
+        type=Path,
+        help="Persist synthetic machine results privately for the strict evaluation adapter",
+    )
     parser.add_argument(
         "--app-root", type=Path, default=ROOT, help="Frozen source directory containing app/ and profiles/"
     )
@@ -96,9 +110,10 @@ def main():
     if not samples:
         raise SystemExit("No matching authored samples")
     settings = Settings()
+    source_fingerprint = _source_fingerprint(args.app_root.resolve())
     engine = PaddleEngine(settings)
     service = RecognitionService(settings, engine)
-    private = Path(tempfile.mkdtemp(prefix="clearline-robustness-"))
+    private = args.predictions_dir or Path(tempfile.mkdtemp(prefix="clearline-robustness-"))
     cases = []
     for sample in samples:
         path = args.fixtures / sample["image_path"]
@@ -112,6 +127,17 @@ def main():
         except ServiceError as failure:
             error = failure.code
             fields, issuer, kind, processing = {}, None, None, {}
+            _private_json(
+                private / (sample["id"] + ".json"),
+                {
+                    "status": "error",
+                    "requires_review": True,
+                    "fields": {},
+                    "issuing_jurisdiction": {"code": None},
+                    "document_type": "UNKNOWN",
+                    "error": {"code": failure.code},
+                },
+            )
         # The expected values are consulted only for scoring the completed response.
         expected = sample["expected"]
         comparisons = {}
@@ -160,6 +186,17 @@ def main():
         "test_kind": "actual_cpu_ocr_general_robustness",
         "route_mocks": False,
         "recognition_model": settings.recognition_model,
+        "source_sha256": source_fingerprint,
+        "source_unchanged_during_run": source_fingerprint == _source_fingerprint(args.app_root.resolve()),
+        "configuration": {
+            "detection_model": settings.detection_model,
+            "recognition_model": settings.recognition_model,
+            "alternative_recognition_model": settings.alternative_recognition_model,
+            "alternative_reading_policy": getattr(settings, "alternative_reading_policy", "always"),
+            "max_reading_attempts": settings.max_reading_attempts,
+            "processing_budget_seconds": getattr(settings, "processing_budget_seconds", settings.inference_timeout),
+            "device": settings.device,
+        },
         "notice": manifest["notice"],
         "null_preservation_checks_excluded_from_accuracy_counts": True,
         "summary": _summary(cases),

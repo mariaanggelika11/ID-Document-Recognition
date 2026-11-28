@@ -1,0 +1,98 @@
+{
+  "test_kind": "actual_local_ocr_with_separate_reference_diagnosis",
+  "versions": {
+    "current": {
+      "partitions": {
+        "camera_real": {
+          "run_status": "not_run",
+          "accuracy_status": "not_run",
+          "image_count": 0,
+          "card_group_count": 0,
+          "layout_count": 0,
+          "actual_ocr": null,
+          "accuracy": null,
+          "prediction_status_counts": {},
+          "latency_ms": {
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "reference_annotations_used_for_scoring": false
+        },
+        "scan_real": {
+          "run_status": "not_run",
+          "accuracy_status": "not_run",
+          "image_count": 0,
+          "card_group_count": 0,
+          "layout_count": 0,
+          "actual_ocr": null,
+          "accuracy": null,
+          "prediction_status_counts": {},
+          "latency_ms": {
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "reference_annotations_used_for_scoring": false
+        },
+        "official_specimen": {
+          "run_status": "run",
+          "accuracy_status": "not_scored_pending_human_review",
+          "image_count": 2,
+          "card_group_count": 1,
+          "layout_count": 1,
+          "actual_ocr": null,
+          "accuracy": null,
+          "prediction_status_counts": {
+            "needs_review": 2
+          },
+          "latency_ms": {
+            "p50": 11332.805,
+            "p95": 13964.319499999998,
+            "p99": 14198.231899999999
+          },
+          "reference_annotations_used_for_scoring": false
+        },
+        "synthetic": {
+          "run_status": "not_run",
+          "accuracy_status": "not_run",
+          "image_count": 0,
+          "card_group_count": 0,
+          "layout_count": 0,
+          "actual_ocr": null,
+          "accuracy": null,
+          "prediction_status_counts": {},
+          "latency_ms": {
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "reference_annotations_used_for_scoring": false
+        }
+      },
+      "normalization": "Exact canonical string comparison; diagnostic evidence-text matching is not scoring normalization.",
+      "note": "Four source kinds stay separate. Oracle and manual-crop paths diagnose failures and never count as full-image OCR success. Authored references are not human-reviewed real data. Exploratory outputs are never scored against unverified annotations.",
+      "exploratory_unscored": true,
+      "manifest_sha256": "d1d5b49fef5398bdada22126f4ec15061c523294839b3aa59c78317230c34a84",
+      "source_sha256": "3577690af4557b22a237934915ab8068560b0a6c2e6e135de8700f6248f1c8ee",
+      "source_unchanged_during_run": true,
+      "configuration": {
+        "device": "cpu",
+        "detection_model": "PP-OCRv5_mobile_det",
+        "recognition_model": "en_PP-OCRv4_mobile_rec",
+        "alternative_recognition_model": "en_PP-OCRv5_mobile_rec",
+        "alternative_reading_policy": "adaptive",
+        "max_reading_attempts": 7,
+        "processing_budget_seconds": 10.0
+      },
+      "route_mocks": false,
+      "input_image_hashes": {
+        "official-ca-2025-page": "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+        "official-ca-2025-crop": "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68"
+      }
+    }
+  },
+  "paired_input_hashes_match": null,
+  "raw_case_values_are_private": true,
+  "note": "No human-reference or manual-crop result is included in actual full-image OCR success counts."
+}

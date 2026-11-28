@@ -3,7 +3,6 @@ import shutil
 import subprocess
 
 import pytest
-
 from app.core.errors import ServiceError
 from app.schemas.models import OCRResult
 from app.security.signatures import ResultSigner

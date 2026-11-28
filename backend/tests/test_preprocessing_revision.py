@@ -2,9 +2,10 @@ import io
 
 import cv2
 import numpy as np
-from PIL import Image
-
 from app.preprocessing.images import map_bbox_to_original, prepare_image
+from app.services.recognition import RecognitionService
+from conftest import FixtureEngine
+from PIL import Image
 
 
 def test_perspective_mapping_and_original_are_preserved(settings):
@@ -27,3 +28,36 @@ def test_perspective_mapping_and_original_are_preserved(settings):
     mapped = map_bbox_to_original([[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]], prepared)
     assert np.allclose(mapped, metadata["document_boundary_original"], atol=2)
     assert metadata["processed_dimensions"] == {"width": width, "height": height}
+
+
+def _two_separate_rectangles():
+    source = np.full((1100, 3300, 3), 45, dtype=np.uint8)
+    cv2.rectangle(source, (25, 50), (1625, 1050), (235, 235, 235), -1)
+    cv2.rectangle(source, (1675, 50), (3275, 1050), (235, 235, 235), -1)
+    buffer = io.BytesIO()
+    Image.fromarray(source).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def test_initial_crop_keeps_both_possible_cards_visible(settings):
+    prepared = prepare_image(_two_separate_rectangles(), "image/png", settings)
+    metadata = prepared.quality["preprocessing"]
+    assert metadata["initial_crop_deferred"] is True
+    assert len(metadata["candidate_card_regions_original"]) == 2
+    assert prepared.pixels.shape[:2] == (600, 1800)
+    assert prepared.quality["perspective_corrected"] is False
+    assert metadata["document_boundary_original"] is None
+    assert np.allclose(prepared.inverse_transform, np.diag([3300 / 1800] * 2 + [1]))
+    assert "MULTIPLE_DOCUMENT_REGIONS" not in {item["code"] for item in prepared.quality["warnings"]}
+
+
+def test_two_rectangles_alone_do_not_establish_two_identities(settings, synthetic_evidence):
+    # OCR establishes one credential in the left area; the other rectangle is
+    # just an object. Geometry may defer a crop but cannot invent another ID.
+    result = RecognitionService(settings, FixtureEngine(synthetic_evidence)).recognize(
+        _two_separate_rectangles(), "image/png", "card-next-to-blank-object"
+    )
+    assert result.quality["preprocessing"]["initial_crop_deferred"] is True
+    assert result.document_type == "US_DRIVER_LICENSE"
+    assert result.fields["license_number"].value == "00012345"
+    assert "MULTIPLE_DOCUMENT_REGIONS" not in {item.code for item in result.warnings}

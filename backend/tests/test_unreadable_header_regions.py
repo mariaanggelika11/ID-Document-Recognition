@@ -7,7 +7,6 @@ A visual proposal never establishes a license or authorizes field extraction.
 import cv2
 import numpy as np
 import pytest
-
 from app.preprocessing.regions import (
     find_document_regions,
     find_visual_document_regions,

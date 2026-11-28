@@ -1,0 +1,4801 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Sanitized source inventory only; no ground-truth values, source images or private image paths. Re-run from the private hash-bound ground-truth manifests.",
+  "source_sha256": "fc9d1a727797e2f61cda46b1c87da694a52f3da36d7b502db38e46b47074e407",
+  "counts": {
+    "image_count": 52,
+    "unique_image_hash_count": 52,
+    "unique_card_count": 32,
+    "real_unique_cards": 0,
+    "authorized_real_unique_cards": 0,
+    "authorized_real_images": 0,
+    "synthetic_images": 50,
+    "official_specimen_images": 2,
+    "synthetic_unique_cards": 31,
+    "official_specimen_unique_cards": 1,
+    "synthetic_layout_count": 15,
+    "authored_schematic_layout_count": 14,
+    "unreviewed_synthetic_layout_count": 1,
+    "by_source_kind": {
+      "camera_real": {
+        "images": 0,
+        "unique_cards": 0,
+        "benchmark_ready_images": 0
+      },
+      "scan_real": {
+        "images": 0,
+        "unique_cards": 0,
+        "benchmark_ready_images": 0
+      },
+      "official_specimen": {
+        "images": 2,
+        "unique_cards": 1,
+        "benchmark_ready_images": 0
+      },
+      "synthetic": {
+        "images": 50,
+        "unique_cards": 31,
+        "benchmark_ready_images": 48
+      }
+    },
+    "ground_truth_status_counts": {
+      "authored": 48,
+      "draft": 2,
+      "machine_transcribed": 2
+    },
+    "benchmark_ready_image_count": 48,
+    "ground_truth_not_ready_image_count": 4
+  },
+  "source_manifests": [
+    {
+      "dataset_id": "full-scope-authored-regression45-v2",
+      "sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "declared_sample_count": 45
+    },
+    {
+      "dataset_id": "legacy-md-smoke-unscored",
+      "sha256": "050ef07f22333efaffaa219a6446cbc9a6fb739a4141f50b7ec647848137c519",
+      "declared_sample_count": 2
+    },
+    {
+      "dataset_id": "official-ca-2025-exploratory",
+      "sha256": "d1d5b49fef5398bdada22126f4ec15061c523294839b3aa59c78317230c34a84",
+      "declared_sample_count": 2
+    },
+    {
+      "dataset_id": "supplemental-authored-attribute-development-v1",
+      "sha256": "e520331a621c70b283d8e7b22aa6835f827b15d871f61b2a8a5b0c69fbf4bc03",
+      "declared_sample_count": 3
+    },
+    {
+      "dataset_id": "authored-name-boundary-development-v1",
+      "sha256": "6bf7342644af34172e971382d2cbf21daabc9a74f13514d7d28e6dc303df98b0",
+      "declared_sample_count": 6
+    },
+    {
+      "dataset_id": "synthetic-transfer-known_layout_new_cards",
+      "sha256": "3045baa182cb2950116f92499b262289f1b4c399c2a708674246267d9ef398f4",
+      "declared_sample_count": 6
+    },
+    {
+      "dataset_id": "synthetic-transfer-unseen_layouts",
+      "sha256": "723bd4474f900b40b80b11b43c43c21d1f4aa09b7a0c49852ad4b91c71f7e15c",
+      "declared_sample_count": 3
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "apostrophe-boundary",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-stacked-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "a97330e5bc877bc63d16",
+      "image_sha256": "6e7ea1fb7b87c14cf6ed339e93905baabc00138a9e3689898fab90e2e2f44142",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "attribute-word-prefix",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-right-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "e95a3fbd9de573f6f3d4",
+      "image_sha256": "095396a3cc530fedc83f0db592ae1d70685cd2cfe2bf74efbfc0804acaca44a3",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "california-separated-name-labels-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "CA",
+      "design": "unknown",
+      "layout_id": "abbreviated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "4f4010e8774d7dd4177e",
+      "image_sha256": "2f5194385fe381b8e3b14bf43223846641281d255beac048db10971b16fdda20",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "california-separated-name-labels-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "CA",
+      "design": "unknown",
+      "layout_id": "abbreviated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "4f4010e8774d7dd4177e",
+      "image_sha256": "3e46740aee479c01b6d91ee364be2db5d506a9bd0668cd34d903e60746c490fc",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "california-separated-name-labels-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "CA",
+      "design": "unknown",
+      "layout_id": "abbreviated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "4f4010e8774d7dd4177e",
+      "image_sha256": "191c93dc858f8b004e06736cb73a510254188972bf29a1b5b1492ee130275051",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "california-separated-name-labels-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "CA",
+      "design": "unknown",
+      "layout_id": "abbreviated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 90
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "4f4010e8774d7dd4177e",
+      "image_sha256": "3add14ca1d04aa83dbd72d4ec3abe2d59beb4af26d7a5db2c84a4028473dd36b",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "compound-prefix",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-inline-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "84c227713384b837304b",
+      "image_sha256": "0b65e09a17233d9d024d2b25155f1334b22e379ba1d663baed25e4dd74f3cb12",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "compound-suffix",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-inline-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "e1c3e3c8191255b8b042",
+      "image_sha256": "92e70e5e1b1ef05fe4e575ad29d455ffa35c486917282a701afd4362cd73d9f1",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "florida-stacked-family-suffix-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "FL",
+      "design": "unknown",
+      "layout_id": "stacked_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "b8934396f379399384d5",
+      "image_sha256": "8ba11c7aba885f046f75b5ee423397dccae5eef55201ecb846267168bbec2eff",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "florida-stacked-family-suffix-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "FL",
+      "design": "unknown",
+      "layout_id": "stacked_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "b8934396f379399384d5",
+      "image_sha256": "ce014eb739a7d4c9b2693c5c20d52062cd0a02b74f11fc2aa2a3f14cbcb56736",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "florida-stacked-family-suffix-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "FL",
+      "design": "unknown",
+      "layout_id": "stacked_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "b8934396f379399384d5",
+      "image_sha256": "b6aae466f98d30ffea75c921aa14a168a2b54b8eca36c457c2c76d47b96be288",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "florida-stacked-family-suffix-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "FL",
+      "design": "unknown",
+      "layout_id": "stacked_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 270
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "b8934396f379399384d5",
+      "image_sha256": "210b64a2bdf0c3318a46270a4d2e1f87767625047461a102a0657c75e4e73e3a",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "fused-po-box",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "65b2331b16acb0cbb78d",
+      "image_sha256": "ffe30696a5bd3e215cc7270ae735a60cba0d017f6565bc0e4899676e249eb731",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "given-compound",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-inline-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "7d26e7e74c29095c416e",
+      "image_sha256": "5b2c089353a91be55b5ebe6023d96151ca8bfc5c7b347afad2dd40dc250d8596",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "inline-unit",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "8035231e1857570f5d10",
+      "image_sha256": "06b1338b7d0996e351e4dfe254c6b5ccd6e2c51ce9d8d02fed3e9c35b8d74454",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "address_line_2",
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "leading-zero-unit",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "09688a48f3430a4a3470",
+      "image_sha256": "402849e1f88c3d1972dc29acb3b063276d6224924268d3b5c760cef7e625e9b7",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "address_line_2",
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "legacy-md-address-smoke-clear",
+      "source_kind": "synthetic",
+      "issuing_state": "MD",
+      "design": "unknown",
+      "layout_id": "md-address-smoke-layout-unverified",
+      "card_orientation": "unknown",
+      "orientation_metadata": {
+        "derived_metadata": false,
+        "method": "unavailable_provenance"
+      },
+      "capture_transform": {
+        "kind": "unknown",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "legacy_smoke_probe",
+        "clear_locality_render"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "f3ef1e835d5633fc4580",
+      "image_sha256": "3087aa5b1e2af600fbdce1448c26bc2f7cacb06b63c359e3f476261ce9abbb94",
+      "annotation_status": "draft",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "pending",
+        "evaluation_permitted": false,
+        "training_permitted": false,
+        "redistribution_permitted": false
+      },
+      "readable_field_names": [],
+      "not_printed_field_names": [],
+      "out_of_scope_field_names": [],
+      "expected_manifest_sha256": "050ef07f22333efaffaa219a6446cbc9a6fb739a4141f50b7ec647848137c519",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": false,
+      "ineligible_reasons": [
+        "evaluation_permission_missing",
+        "ground_truth_not_ready",
+        "visibility_or_readability_not_ready"
+      ]
+    },
+    {
+      "sample_id": "legacy-md-address-smoke-fused",
+      "source_kind": "synthetic",
+      "issuing_state": "MD",
+      "design": "unknown",
+      "layout_id": "md-address-smoke-layout-unverified",
+      "card_orientation": "unknown",
+      "orientation_metadata": {
+        "derived_metadata": false,
+        "method": "unavailable_provenance"
+      },
+      "capture_transform": {
+        "kind": "unknown",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "legacy_smoke_probe",
+        "fused_locality_render"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "f3ef1e835d5633fc4580",
+      "image_sha256": "431f53ded127826fb706a0bd54196566ae2486df03e9d421df900b317c723f42",
+      "annotation_status": "draft",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "pending",
+        "evaluation_permitted": false,
+        "training_permitted": false,
+        "redistribution_permitted": false
+      },
+      "readable_field_names": [],
+      "not_printed_field_names": [],
+      "out_of_scope_field_names": [],
+      "expected_manifest_sha256": "050ef07f22333efaffaa219a6446cbc9a6fb739a4141f50b7ec647848137c519",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": false,
+      "ineligible_reasons": [
+        "evaluation_permission_missing",
+        "ground_truth_not_ready",
+        "visibility_or_readability_not_ready"
+      ]
+    },
+    {
+      "sample_id": "missing-state",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "87ebb3456bd2ca6cb32c",
+      "image_sha256": "b021f465ce28ee923ff1320b8b5c45c5b6560939df5aa97efcb42c3fadd1f039",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "address_line_2",
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "new-york-numbered-given-names-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "NY",
+      "design": "unknown",
+      "layout_id": "numbered_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "0240895d20e2df432270",
+      "image_sha256": "e8de63854b2e1e11438d531e5c3ce16a4251dc69d7c989f6c9c771f19b0a286b",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "new-york-numbered-given-names-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "NY",
+      "design": "unknown",
+      "layout_id": "numbered_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "0240895d20e2df432270",
+      "image_sha256": "cedf94786afa85c85f8c377ac58983588cabf195e8dd2c329e10a237822131dd",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "new-york-numbered-given-names-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "NY",
+      "design": "unknown",
+      "layout_id": "numbered_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "0240895d20e2df432270",
+      "image_sha256": "86c5be9ab1ded4c10c30ebff25bfd6621e7941c24f50e5e8f0f06096db1e6398",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "new-york-numbered-given-names-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "NY",
+      "design": "unknown",
+      "layout_id": "numbered_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 180
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "0240895d20e2df432270",
+      "image_sha256": "6f3fd4e698845ef5f97521adc3f2af6ce590f2c2a46a7c9e11d305b3018093c6",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "official-ca-2025-crop",
+      "source_kind": "official_specimen",
+      "issuing_state": "CA",
+      "design": "CA-new-design-announced-2025-10-01",
+      "layout_id": "ca-official-2025-press-release",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "ca-official-2025-press-release"
+        ],
+        "source_kind": "official_specimen",
+        "orientation": "horizontal",
+        "derived_metadata": true,
+        "method": "published_specimen_orientation_metadata",
+        "reference": "https://oag.ca.gov/system/files/media/dmv-press-release-dated-10012025.pdf",
+        "accessed_at": "2026-11-28",
+        "cached_crop_image_sha256": "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68",
+        "note": "Card orientation inspected on the published specimen crop, not inferred from the full-page PDF/raster aspect ratio. This is model-inspected metadata, not human-verified field ground truth.",
+        "source_image_sha256": [
+          "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+          "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68"
+        ]
+      },
+      "capture_transform": {
+        "kind": "published_page_or_specimen_crop",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "manual_crop_of_official_specimen"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "8fa58f8ac1a800939b02",
+      "image_sha256": "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68",
+      "annotation_status": "machine_transcribed",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": false
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issue_date",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_class",
+        "sex"
+      ],
+      "not_printed_field_names": [],
+      "out_of_scope_field_names": [],
+      "expected_manifest_sha256": "d1d5b49fef5398bdada22126f4ec15061c523294839b3aa59c78317230c34a84",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": false,
+      "ineligible_reasons": [
+        "ground_truth_not_ready",
+        "visibility_or_readability_not_ready"
+      ]
+    },
+    {
+      "sample_id": "official-ca-2025-page",
+      "source_kind": "official_specimen",
+      "issuing_state": "CA",
+      "design": "CA-new-design-announced-2025-10-01",
+      "layout_id": "ca-official-2025-press-release",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "ca-official-2025-press-release"
+        ],
+        "source_kind": "official_specimen",
+        "orientation": "horizontal",
+        "derived_metadata": true,
+        "method": "published_specimen_orientation_metadata",
+        "reference": "https://oag.ca.gov/system/files/media/dmv-press-release-dated-10012025.pdf",
+        "accessed_at": "2026-11-28",
+        "cached_crop_image_sha256": "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68",
+        "note": "Card orientation inspected on the published specimen crop, not inferred from the full-page PDF/raster aspect ratio. This is model-inspected metadata, not human-verified field ground truth.",
+        "source_image_sha256": [
+          "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+          "8ab4d8dc8dbe0031c192906d6596242f8ba7d9b3789fa7b8a4e5de9da7f73d68"
+        ]
+      },
+      "capture_transform": {
+        "kind": "published_page_or_specimen_crop",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "webpage_raster_in_official_pdf",
+        "small_embedded_specimen"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "8fa58f8ac1a800939b02",
+      "image_sha256": "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+      "annotation_status": "machine_transcribed",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": false
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issue_date",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_class",
+        "sex"
+      ],
+      "not_printed_field_names": [],
+      "out_of_scope_field_names": [],
+      "expected_manifest_sha256": "d1d5b49fef5398bdada22126f4ec15061c523294839b3aa59c78317230c34a84",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": false,
+      "ineligible_reasons": [
+        "ground_truth_not_ready",
+        "visibility_or_readability_not_ready"
+      ]
+    },
+    {
+      "sample_id": "po-box",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "2477309658da7dcf777a",
+      "image_sha256": "80b624c4e507deb3648e57e54ccde5a35636f3c831cbbbf1bc57cf5b581ad4e9",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "synthetic-attribute-development-1",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-generic-attributes-two-columns-v1",
+      "card_orientation": "unknown",
+      "orientation_metadata": {
+        "derived_metadata": false,
+        "method": "unavailable_provenance"
+      },
+      "capture_transform": {
+        "kind": "unknown",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "3bdb6bb3d890b779128e",
+      "image_sha256": "919b77fdf78a39847c83ff923909aea2bc48358c48f91aa6026ce975ccc898aa",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "document_discriminator",
+        "endorsements",
+        "expiration_date",
+        "eye_color",
+        "first_name",
+        "hair_color",
+        "height",
+        "issue_date",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_class",
+        "license_number",
+        "middle_name",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "weight",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "name_suffix"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names"
+      ],
+      "expected_manifest_sha256": "e520331a621c70b283d8e7b22aa6835f827b15d871f61b2a8a5b0c69fbf4bc03",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "synthetic-attribute-development-2",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-generic-attributes-two-columns-v1",
+      "card_orientation": "unknown",
+      "orientation_metadata": {
+        "derived_metadata": false,
+        "method": "unavailable_provenance"
+      },
+      "capture_transform": {
+        "kind": "unknown",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "8ecf53a42fb5f91ae5d3",
+      "image_sha256": "cb5e62643ca7d07d2aaf386221c47ff3f6222b0dbf7cd0a72a70286546205c3e",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "document_discriminator",
+        "endorsements",
+        "expiration_date",
+        "eye_color",
+        "first_name",
+        "hair_color",
+        "height",
+        "issue_date",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_class",
+        "license_number",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "weight",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "middle_name",
+        "name_suffix"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names"
+      ],
+      "expected_manifest_sha256": "e520331a621c70b283d8e7b22aa6835f827b15d871f61b2a8a5b0c69fbf4bc03",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "synthetic-attribute-development-3",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-generic-attributes-two-columns-v1",
+      "card_orientation": "unknown",
+      "orientation_metadata": {
+        "derived_metadata": false,
+        "method": "unavailable_provenance"
+      },
+      "capture_transform": {
+        "kind": "unknown",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "428de0b50ea9ea2302bc",
+      "image_sha256": "d60dee8bf2055e9ab32b441ceda652cacc1d74fb9b7e65d5af0f4ad188d2f93e",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "document_discriminator",
+        "endorsements",
+        "expiration_date",
+        "eye_color",
+        "first_name",
+        "hair_color",
+        "height",
+        "issue_date",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_class",
+        "license_number",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "weight",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "middle_name",
+        "name_suffix"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names"
+      ],
+      "expected_manifest_sha256": "e520331a621c70b283d8e7b22aa6835f827b15d871f61b2a8a5b0c69fbf4bc03",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "texas-inline-hyphenated-family-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "TX",
+      "design": "unknown",
+      "layout_id": "inline_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "68f3f05a9df4b9c33011",
+      "image_sha256": "b75098250127e06f997496576148a3cb5c1ad3dedf4e16124277a68ed949cde1",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "texas-inline-hyphenated-family-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "TX",
+      "design": "unknown",
+      "layout_id": "inline_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "68f3f05a9df4b9c33011",
+      "image_sha256": "b7d5d7d64e4bb30bd90771be00ec368e9986817d2304b253c4a20fcddd51b41f",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "texas-inline-hyphenated-family-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "TX",
+      "design": "unknown",
+      "layout_id": "inline_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "68f3f05a9df4b9c33011",
+      "image_sha256": "17a5b0dda1bab009ac83d9398d8978c74e75306301199c59ba0f05e78aac4e73",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "texas-inline-hyphenated-family-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "TX",
+      "design": "unknown",
+      "layout_id": "inline_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 90
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "68f3f05a9df4b9c33011",
+      "image_sha256": "846d49021ffa79ee9ce956b28f44a07b4089f9e07cc43991fb493ef8646fb0e3",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-1",
+      "source_kind": "synthetic",
+      "issuing_state": "CA",
+      "design": "unknown",
+      "layout_id": "abbreviated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "fc38081a5f5e58ef774c",
+      "image_sha256": "43f1d3a11445cb8d2db99f8f4fe6570eefe18435639e5bb059f6a09b0650200e",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-2",
+      "source_kind": "synthetic",
+      "issuing_state": "NY",
+      "design": "unknown",
+      "layout_id": "numbered_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "dd938f7372f299a471e5",
+      "image_sha256": "d04cc738fd8e8feffcbe18b3d5550df2a5d0dd354522a367161480c6fe99c949",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-3",
+      "source_kind": "synthetic",
+      "issuing_state": "FL",
+      "design": "unknown",
+      "layout_id": "stacked_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "199b81ff4bdaf68ec612",
+      "image_sha256": "0ed30b2b4028c765fe5213c6aff7373b26e10a5b79ff05552305d52a4a40da7f",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-4",
+      "source_kind": "synthetic",
+      "issuing_state": "TX",
+      "design": "unknown",
+      "layout_id": "inline_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "13a38f2b2efad818b4f3",
+      "image_sha256": "0652612eed8a707c9cf54cd72d3016b7c14cb5303ee43df6b26e7a691f94698e",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-5",
+      "source_kind": "synthetic",
+      "issuing_state": "WA",
+      "design": "unknown",
+      "layout_id": "separated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "532275b57a21ee5b260f",
+      "image_sha256": "b31694cfb90589df6959c1926f775fe8eff783b2d82927f1b651c49094ef3028",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-known-6",
+      "source_kind": "synthetic",
+      "issuing_state": "VA",
+      "design": "unknown",
+      "layout_id": "full_name_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "72ae2fbf1d996aaf0ee2",
+      "image_sha256": "dbfdf7ef2de8d49b263b2cf1cdc296ac179599960733e84f321d44954a08671f",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "full_name",
+        "issuing_jurisdiction",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "given_names",
+        "last_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-unseen-1",
+      "source_kind": "synthetic",
+      "issuing_state": "NV",
+      "design": "unknown",
+      "layout_id": "portrait_grid",
+      "card_orientation": "vertical",
+      "orientation_metadata": {
+        "layout_ids": [
+          "portrait_grid"
+        ],
+        "orientation": "vertical",
+        "canvas_dimensions": [
+          1100,
+          1550
+        ],
+        "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+        "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "352fd3e47b9b55a3f25a",
+      "image_sha256": "2d3a63c6b47d688aa3b7a5e12c5dbbbb29df475ce4f1bafa0bfe7d17b6c262c1",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-unseen-2",
+      "source_kind": "synthetic",
+      "issuing_state": "DC",
+      "design": "unknown",
+      "layout_id": "wide_label_value_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "wide_label_value_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1700,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+        "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+        "source_lines": [
+          56
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "e436bb96e895eead9e9d",
+      "image_sha256": "9a774a51bcc5f216b2dd5ff430879848ab64fc8017c9635c466d7f0b95fdf3ec",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "transfer-unseen-3",
+      "source_kind": "synthetic",
+      "issuing_state": "MI",
+      "design": "unknown",
+      "layout_id": "compact_dual_name_date_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "compact_dual_name_date_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1400,
+          900
+        ],
+        "renderer_reference": "backend/scripts/create_transfer_fixtures.py",
+        "renderer_sha256": "8f02c743d02eba432c659928c0b6a2537a5ac85ecc614d76de3ff0d54e2eff2e",
+        "source_lines": [
+          86
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "authored_clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "21f96cae54918156bce8",
+      "image_sha256": "30fc442eee8d877016ab5200d1d34cd86ffc325e686fb2234fd29e4b5234892f",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": false,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "first_name",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "name_suffix"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "full_name",
+        "given_names",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "unicode-boundary",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-name-boundary-stacked-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-name-boundary-inline-v1",
+          "authored-name-boundary-stacked-v1",
+          "authored-name-boundary-right-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_compound_name_fixtures.py",
+        "renderer_sha256": "bf6b8cc289090d25cb4211537e355a0bfbfae4fdfd2ea49fb1bc91e32c3ed8a6",
+        "source_lines": [
+          29
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_compound_name_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "09f8fdd75ec089e5e8b3",
+      "image_sha256": "ab23b3977a44f2577e877b180fb4cb2fe2c3b01a37f34ac45c0c90a0dac16e05",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "city",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "state",
+        "street_address",
+        "under_21_indicator",
+        "weight",
+        "zip_code"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "virginia-preserved-full-name-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "VA",
+      "design": "unknown",
+      "layout_id": "full_name_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "a8cd3f3b76f26fbb016f",
+      "image_sha256": "743c0464c9d796141c35d7aa468be44d5321bfc83b2e1ec38fa057b9b1cde92a",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "full_name",
+        "issuing_jurisdiction",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "given_names",
+        "last_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "virginia-preserved-full-name-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "VA",
+      "design": "unknown",
+      "layout_id": "full_name_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "a8cd3f3b76f26fbb016f",
+      "image_sha256": "9026e6bb2e5828ce50697a88d77c575e5c55a30846cf735acfd9e8f2c1e8606b",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "full_name",
+        "issuing_jurisdiction",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "given_names",
+        "last_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "virginia-preserved-full-name-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "VA",
+      "design": "unknown",
+      "layout_id": "full_name_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "a8cd3f3b76f26fbb016f",
+      "image_sha256": "0dde8cbfb9d509ab9c4b42a757aacec972cc76edfcc71306dcace67b963d5bbe",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "full_name",
+        "issuing_jurisdiction",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "given_names",
+        "last_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "virginia-preserved-full-name-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "VA",
+      "design": "unknown",
+      "layout_id": "full_name_rows",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 270
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "a8cd3f3b76f26fbb016f",
+      "image_sha256": "6b3029c5d53ad01d305194e7cc61773453692b8ff96331631611cf0ce053898c",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "full_name",
+        "issuing_jurisdiction",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "given_names",
+        "last_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "washington-two-columns-givens-camera_light",
+      "source_kind": "synthetic",
+      "issuing_state": "WA",
+      "design": "unknown",
+      "layout_id": "separated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_dimming_blur_small_rotation",
+        "rotation_degrees_ccw": 3.0
+      },
+      "conditions": [
+        "camera_light"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "9b09297d1a7f4a7c582c",
+      "image_sha256": "e575bea2f67e74e3f7d8acd45d366b2ae3f1687862c4e0df63451dd6cd0a0df2",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "washington-two-columns-givens-clean",
+      "source_kind": "synthetic",
+      "issuing_state": "WA",
+      "design": "unknown",
+      "layout_id": "separated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clean"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "9b09297d1a7f4a7c582c",
+      "image_sha256": "8100f65f0d0310f9d56e32fb6e84d4d4b41b159df13339cc6ef09c60c1593d17",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "washington-two-columns-givens-framed_perspective",
+      "source_kind": "synthetic",
+      "issuing_state": "WA",
+      "design": "unknown",
+      "layout_id": "separated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_perspective_warp",
+        "rotation_degrees_ccw": null
+      },
+      "conditions": [
+        "framed_perspective"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "9b09297d1a7f4a7c582c",
+      "image_sha256": "8dfb3674a1fb426e1fe6fa66dcae28d09cc5ac51504223808aeb787ff9e93ecb",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "washington-two-columns-givens-rotated",
+      "source_kind": "synthetic",
+      "issuing_state": "WA",
+      "design": "unknown",
+      "layout_id": "separated_columns",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "abbreviated_columns",
+          "numbered_rows",
+          "stacked_columns",
+          "inline_rows",
+          "separated_columns",
+          "full_name_rows"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1000
+        ],
+        "renderer_reference": "backend/scripts/create_robustness_fixtures.py",
+        "renderer_sha256": "dbfd865db448a90b43a9b87542d47866c294188b7765693f35884f04e149b8db",
+        "source_lines": [
+          96
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "quarter_turn_degrees_ccw_by_sample_prefix": {
+          "california-separated-name-labels-": 90,
+          "new-york-numbered-given-names-": 180,
+          "florida-stacked-family-suffix-": 270,
+          "texas-inline-hyphenated-family-": 90,
+          "washington-two-columns-givens-": 180,
+          "virginia-preserved-full-name-": 270
+        },
+        "permitted_author_sources": [
+          "backend/scripts/create_robustness_fixtures.py",
+          "backend/scripts/create_transfer_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "authored_quarter_turn",
+        "rotation_degrees_ccw": 180
+      },
+      "conditions": [
+        "rotated"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "9b09297d1a7f4a7c582c",
+      "image_sha256": "ac0d40dc097138b09d287c9fe9ce8081707854de30d1e12cec83cdceadaab88a",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": true,
+        "redistribution_permitted": true
+      },
+      "readable_field_names": [
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "address_line_2",
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    },
+    {
+      "sample_id": "wrapped-street-suite",
+      "source_kind": "synthetic",
+      "issuing_state": "CO",
+      "design": "unknown",
+      "layout_id": "authored-address-block-v1",
+      "card_orientation": "horizontal",
+      "orientation_metadata": {
+        "layout_ids": [
+          "authored-address-block-v1"
+        ],
+        "orientation": "horizontal",
+        "canvas_dimensions": [
+          1600,
+          1100
+        ],
+        "renderer_reference": "backend/scripts/create_multiline_address_fixtures.py",
+        "renderer_sha256": "ca1550b27f8b8447aecccffc7307852c742b40694445a07bb895ee277755acc9",
+        "source_lines": [
+          89
+        ],
+        "derived_metadata": true,
+        "method": "literal_renderer_canvas_source_inspection",
+        "reviewed_at": "2026-11-28",
+        "annotation_claim": "Derived layout metadata only; not human-verified identity ground truth or official state design.",
+        "permitted_author_sources": [
+          "backend/scripts/create_multiline_address_fixtures.py"
+        ]
+      },
+      "capture_transform": {
+        "kind": "unrotated_authored_render",
+        "rotation_degrees_ccw": 0
+      },
+      "conditions": [
+        "clear"
+      ],
+      "capture_mode": "digital_render",
+      "card_group_alias": "ae81f56d40117b4e2987",
+      "image_sha256": "17390657a58a043a3930694a6b721d0e9b3c477d6f5af41deb825075d742c919",
+      "annotation_status": "authored",
+      "human_review_recorded": false,
+      "authorization": {
+        "status": "approved",
+        "evaluation_permitted": true,
+        "training_permitted": null,
+        "redistribution_permitted": null
+      },
+      "readable_field_names": [
+        "address_line_2",
+        "city",
+        "date_of_birth",
+        "expiration_date",
+        "given_names",
+        "issuing_jurisdiction",
+        "last_name",
+        "license_number",
+        "state",
+        "street_address",
+        "zip_code"
+      ],
+      "not_printed_field_names": [
+        "document_discriminator",
+        "endorsements",
+        "eye_color",
+        "hair_color",
+        "height",
+        "issue_date",
+        "license_class",
+        "name_suffix",
+        "real_id_indicator",
+        "restrictions",
+        "sex",
+        "under_21_indicator",
+        "weight"
+      ],
+      "out_of_scope_field_names": [
+        "first_name",
+        "full_name",
+        "middle_name"
+      ],
+      "expected_manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "evaluation_mode": "FRONT_ONLY",
+      "split": "development",
+      "benchmark_ready": true,
+      "ineligible_reasons": []
+    }
+  ]
+}

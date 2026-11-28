@@ -110,6 +110,7 @@
           },
           "split": {
             "enum": [
+              "development",
               "train",
               "validation",
               "test"
@@ -203,9 +204,40 @@
               },
               "raw_text": {
                 "type": "string"
+              },
+              "given_name_field": {
+                "enum": [
+                  "first_name",
+                  "given_names"
+                ],
+                "description": "Select the semantic name slot from the printed document before inspecting predictions."
+              },
+              "field_visibility": {
+                "type": "object",
+                "additionalProperties": {
+                  "enum": [
+                    "readable",
+                    "unreadable",
+                    "not_printed"
+                  ]
+                },
+                "description": "Explicit per-field readability including issuing_jurisdiction; readable requires nonempty truth, other states require null."
               }
             },
             "additionalProperties": false
+          },
+          "readability": {
+            "enum": [
+              "readable",
+              "unreadable",
+              "negative"
+            ],
+            "description": "Human annotation established before inference. Missing means unannotated and cannot establish the 99% automation target."
+          },
+          "quality_group": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-annotated capture condition, e.g. sharp, blurry, glare, dark, skewed."
           }
         },
         "allOf": [
@@ -219,7 +251,9 @@
             },
             "then": {
               "required": [
-                "source_authorization"
+                "source_authorization",
+                "split",
+                "subject_group"
               ]
             }
           }

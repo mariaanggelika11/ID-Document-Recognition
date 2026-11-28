@@ -1,0 +1,621 @@
+{
+  "test_kind": "actual_local_ocr_development_probes",
+  "route_mocks": false,
+  "execution_boundary": "loopback_http_api",
+  "source_sha256": "f2755e54804726a86cdcfad6dafa98d569ff9b420e808e2cf6bc191f59bdd6dc",
+  "source_unchanged_during_run": true,
+  "notice": "2 authored synthetic development probes, one primary identity group. No authorized real photos or physical camera tested. Unreadable inputs test review behavior, not text accuracy. API timings include multipart HTTP; browser/camera timing is excluded.",
+  "passed": 2,
+  "total": 2,
+  "cases": [
+    {
+      "id": "bright_readable",
+      "readability": "readable",
+      "passed": true,
+      "elapsed_ms": 2248.58,
+      "field_matches": {
+        "license_number": true,
+        "first_name": true,
+        "last_name": true,
+        "date_of_birth": true,
+        "expiration_date": true,
+        "street_address": true,
+        "city": true,
+        "state": true,
+        "zip_code": true
+      },
+      "obscured_given_name_not_invented": null,
+      "status": "needs_review",
+      "requires_review": true,
+      "document_type": "US_DRIVER_LICENSE",
+      "issuing_jurisdiction": "CA",
+      "populated_fields": [
+        "license_number",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "expiration_date",
+        "street_address",
+        "city",
+        "state",
+        "zip_code"
+      ],
+      "warnings": [
+        "IMAGE_BRIGHT",
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "pipeline_revision": "2026-11-28-address-row-deadline-3",
+        "name_mapping": [],
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "budget_seconds": 10.0,
+        "deadline_exceeded": false,
+        "budget_exhausted": false,
+        "retry_stop_reason": null,
+        "execution_phase": "warm",
+        "model_load_ms": 0,
+        "inference_timings_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 2174.5
+          }
+        ],
+        "secondary_reading": {
+          "policy": "adaptive",
+          "needed": false
+        },
+        "scores_calibrated": false,
+        "ocr_line_count": 16,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 16,
+        "document_region_reread": {
+          "attempted": 0,
+          "selected": false,
+          "candidates": [],
+          "ambiguous": false
+        },
+        "visual_region_recovery": {
+          "attempted": 0,
+          "selected": false,
+          "ambiguous": false,
+          "candidates": []
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 1,
+        "ocr_inference_count": 1,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [],
+        "prior_reading_retention": [],
+        "attribute_retry_count": 0,
+        "missing_attribute_recovery": [],
+        "extraction_assessment": {
+          "scope": "machine_result_before_manual_review",
+          "text_regions": 16,
+          "date_like_text_regions": 2,
+          "missing_critical_fields": [],
+          "median_text_height_original_pixels": 38.05,
+          "recapture_recommended": false,
+          "crop_adjustment_recommended": false,
+          "not_read_does_not_mean_absent": true,
+          "fields": {
+            "license_number": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "first_name": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "given_names": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "middle_name": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "last_name": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "name_suffix": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "full_name": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "date_of_birth": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "issue_date": {
+              "state": "date_text_seen_without_field_association",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "expiration_date": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "street_address": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 3,
+              "valid_candidate_count": 1,
+              "rejection_reasons": [
+                "not_street_text"
+              ]
+            },
+            "address_line_2": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "city": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "state": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "zip_code": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "license_class": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "sex": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "height": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "weight": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "eye_color": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "hair_color": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "restrictions": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "endorsements": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "document_discriminator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "real_id_indicator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "under_21_indicator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            }
+          }
+        },
+        "extracted_field_count": 9,
+        "stage_timings_ms": {
+          "admission": 2.39,
+          "decode_preprocess": 11.61,
+          "primary_ocr": 2174.52,
+          "layout_extraction": 4.66,
+          "document_region": 3.62,
+          "robust_recovery": 0.01,
+          "attribute_recovery": 2.21,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.36,
+          "image_crops": 18.67,
+          "validation_assessment_and_diagnostics": 0.33
+        },
+        "duration_ms": 2218.38,
+        "worker_model_load_count": 1,
+        "execution_mode": "isolated_process",
+        "worker_generation": 2
+      },
+      "input_sha256": "af6574520506c56f3456a58376864d5a973bf37d00b0b5aa0a246555d9305353",
+      "input_bytes": 51569,
+      "http_status": 200
+    },
+    {
+      "id": "uneven_shadow_readable",
+      "readability": "readable",
+      "passed": true,
+      "elapsed_ms": 2240.24,
+      "field_matches": {
+        "license_number": true,
+        "first_name": true,
+        "last_name": true,
+        "date_of_birth": true,
+        "expiration_date": true,
+        "street_address": true,
+        "city": true,
+        "state": true,
+        "zip_code": true
+      },
+      "obscured_given_name_not_invented": null,
+      "status": "needs_review",
+      "requires_review": true,
+      "document_type": "US_DRIVER_LICENSE",
+      "issuing_jurisdiction": "CA",
+      "populated_fields": [
+        "license_number",
+        "first_name",
+        "last_name",
+        "date_of_birth",
+        "expiration_date",
+        "street_address",
+        "city",
+        "state",
+        "zip_code"
+      ],
+      "warnings": [
+        "UNVALIDATED_LAYOUT"
+      ],
+      "processing": {
+        "pipeline_revision": "2026-11-28-address-row-deadline-3",
+        "name_mapping": [],
+        "engine": "paddleocr",
+        "model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv4_mobile_rec",
+        "budget_seconds": 10.0,
+        "deadline_exceeded": false,
+        "budget_exhausted": false,
+        "retry_stop_reason": null,
+        "execution_phase": "warm",
+        "model_load_ms": 0,
+        "inference_timings_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 2160.39
+          }
+        ],
+        "secondary_reading": {
+          "policy": "adaptive",
+          "needed": false
+        },
+        "scores_calibrated": false,
+        "ocr_line_count": 16,
+        "original_ocr_line_count": 16,
+        "initial_ocr_line_count": 16,
+        "document_region_reread": {
+          "attempted": 0,
+          "selected": false,
+          "candidates": [],
+          "ambiguous": false
+        },
+        "visual_region_recovery": {
+          "attempted": 0,
+          "selected": false,
+          "ambiguous": false,
+          "candidates": []
+        },
+        "robust_reading": {
+          "attempted": 0,
+          "selected": false,
+          "attempts": [],
+          "failures": 0
+        },
+        "reading_inference_count": 1,
+        "ocr_inference_count": 1,
+        "alternative_model_version": "paddleocr-3.7.0:PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+        "model_consensus": [],
+        "prior_reading_retention": [],
+        "attribute_retry_count": 0,
+        "missing_attribute_recovery": [],
+        "extraction_assessment": {
+          "scope": "machine_result_before_manual_review",
+          "text_regions": 16,
+          "date_like_text_regions": 2,
+          "missing_critical_fields": [],
+          "median_text_height_original_pixels": 33.49,
+          "recapture_recommended": false,
+          "crop_adjustment_recommended": false,
+          "not_read_does_not_mean_absent": true,
+          "fields": {
+            "license_number": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "first_name": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "given_names": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "middle_name": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "last_name": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "name_suffix": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "full_name": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "date_of_birth": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "issue_date": {
+              "state": "date_text_seen_without_field_association",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "expiration_date": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "street_address": {
+              "state": "read",
+              "label_detected": true,
+              "candidate_count": 3,
+              "valid_candidate_count": 1,
+              "rejection_reasons": [
+                "not_street_text"
+              ]
+            },
+            "address_line_2": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "city": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "state": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "zip_code": {
+              "state": "read",
+              "label_detected": false,
+              "candidate_count": 1,
+              "valid_candidate_count": 1,
+              "rejection_reasons": []
+            },
+            "license_class": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "sex": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "height": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "weight": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "eye_color": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "hair_color": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "restrictions": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "endorsements": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "document_discriminator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "real_id_indicator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            },
+            "under_21_indicator": {
+              "state": "no_supported_field_evidence",
+              "label_detected": false,
+              "candidate_count": 0,
+              "valid_candidate_count": 0,
+              "rejection_reasons": []
+            }
+          }
+        },
+        "extracted_field_count": 9,
+        "stage_timings_ms": {
+          "admission": 0.55,
+          "decode_preprocess": 10.88,
+          "primary_ocr": 2160.41,
+          "layout_extraction": 4.78,
+          "document_region": 3.05,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 2.2,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.37,
+          "image_crops": 18.05,
+          "validation_assessment_and_diagnostics": 0.36
+        },
+        "duration_ms": 2200.69,
+        "worker_model_load_count": 1,
+        "execution_mode": "isolated_process",
+        "worker_generation": 2
+      },
+      "input_sha256": "6f0b4631140604c0689e76e372d5e04080a39f3cb81214a6f97dd2e7589b1987",
+      "input_bytes": 96935,
+      "http_status": 200
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "route_mocks": false,
+  "concurrent_requests": 2,
+  "configured_worker_capacity": 1,
+  "notice": "Actual loopback API, two authored identities; one concurrent admission and one explicit OCR_BUSY expected. Not a production load or scale claim.",
+  "cases": [
+    {
+      "id": "california-separated-name-labels-clean",
+      "phase": "concurrent",
+      "http_status": 429,
+      "elapsed_ms": 55.83,
+      "correct_identity": null,
+      "error_code": "OCR_BUSY"
+    },
+    {
+      "id": "texas-inline-hyphenated-family-clean",
+      "phase": "concurrent",
+      "http_status": 200,
+      "elapsed_ms": 2150.34,
+      "correct_identity": true,
+      "error_code": null
+    },
+    {
+      "id": "california-separated-name-labels-clean",
+      "phase": "recovery",
+      "http_status": 200,
+      "elapsed_ms": 2384.78,
+      "correct_identity": true
+    },
+    {
+      "id": "texas-inline-hyphenated-family-clean",
+      "phase": "recovery",
+      "http_status": 200,
+      "elapsed_ms": 2144.46,
+      "correct_identity": true
+    }
+  ]
+}

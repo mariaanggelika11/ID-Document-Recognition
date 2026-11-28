@@ -14,7 +14,10 @@ __pycache__/
 node_modules/
 .next/
 out/
-coverage/
+# Test output; docs/coverage contains versioned evaluation documentation.
+/coverage/
+/frontend/coverage/
+/backend/coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo

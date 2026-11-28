@@ -1,0 +1,21 @@
+{
+  "verification": "actual_local_ocr_cleanup_regression",
+  "baseline_source_sha256": "ff5077ae2f787fe16558c3a7d39561b8a9c7464fe6ee9af2d0d6657b4d81554a",
+  "current_source_sha256": "fc9d1a727797e2f61cda46b1c87da694a52f3da36d7b502db38e46b47074e407",
+  "cohorts": [
+    {
+      "cohort": "main45",
+      "actual_inputs": 45,
+      "changed_extracted_values_or_scope": 0
+    },
+    {
+      "cohort": "attributes3",
+      "actual_inputs": 3,
+      "changed_extracted_values_or_scope": 0
+    }
+  ],
+  "source_kind": "synthetic",
+  "actual_inputs": 48,
+  "human_verified_real_inputs": 0,
+  "scoring_or_model_changes": false
+}

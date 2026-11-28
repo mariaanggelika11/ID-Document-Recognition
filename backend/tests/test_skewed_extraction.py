@@ -5,11 +5,10 @@ from copy import deepcopy
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import Jurisdiction
+from conftest import line
 
 
 @pytest.mark.parametrize("angle", [-9, -5, 5, 9])
@@ -29,7 +28,7 @@ def test_skew_keeps_compound_family_name_and_adjacent_address_line(angle):
         token.bbox = cv2.transform(np.float32(token.bbox).reshape(1, 4, 2), transform)[0].tolist()
     original = deepcopy([token.bbox for token in evidence])
     trace = {}
-    profile = select_profile(Jurisdiction(), evidence, 1000, 600)
+    profile = select_profile(Jurisdiction(), evidence)
     fields = extract_fields(evidence, profile, trace=trace, image_size=(1000, 600))
     assert fields["last_name"].value == "VAN DER MEER"
     assert fields["given_names"].value == "ELENA ROSE"

@@ -13,7 +13,12 @@ export interface OcrField {
   normalization?: Record<string, unknown>;
   bounding_boxes?: number[][][];
 }
-export interface OcrEvidence { id: string; text: string; confidence: number | null; bbox: number[][] }
+export interface OcrEvidence {
+  id: string;
+  text: string;
+  confidence: number | null;
+  bbox: number[][];
+}
 export interface ExtractedImage {
   kind: "document" | "ghost_portrait" | "portrait" | "signature";
   label: string;
@@ -27,19 +32,46 @@ export interface ExtractedImage {
 }
 export interface OcrResult {
   request_id: string;
-  status: string;
-  document_type: string;
-  document_side: string;
-  issuing_jurisdiction: { code: string | null; name: string | null; confidence: number | null; alternatives?: unknown[]; source?: "ocr" | "user"; original_code?: string | null };
+  status: "completed" | "needs_review";
+  document_type: "US_DRIVER_LICENSE" | "UNKNOWN";
+  document_side: "FRONT";
+  issuing_jurisdiction: {
+    code: string | null;
+    name: string | null;
+    confidence: number | null;
+    alternatives?: unknown[];
+    source?: "ocr" | "user";
+    original_code?: string | null;
+  };
   fields: Record<string, OcrField>;
   evidence: OcrEvidence[];
   extracted_images?: ExtractedImage[];
-  image: { width: number; height: number; preview_data_url?: string | null; coordinate_space?: string };
+  image: {
+    width: number;
+    height: number;
+    preview_data_url?: string | null;
+    coordinate_space?: string;
+  };
   warnings: { code: string; message: string; field?: string | null }[];
-  processing: { engine: string; model_version: string | null; duration_ms: number | null; pipeline_revision?: string };
+  processing: {
+    engine: string;
+    model_version: string | null;
+    duration_ms: number | null;
+    pipeline_revision?: string;
+    document_scope?: {
+      recognized_kind: string;
+      supported: boolean;
+      reason: string;
+      message?: string;
+      title_evidence_ids?: string[];
+    };
+  };
   requires_review: boolean;
-  validation: { document_authenticity_verified: false; dmv_record_verified: false; [key: string]: unknown };
+  validation: {
+    document_authenticity_verified: false;
+    dmv_record_verified: false;
+    [key: string]: unknown;
+  };
   diagnostics?: Record<string, unknown> | null;
   [key: string]: unknown;
 }
-export interface ApiFailure { error?: { code?: string; message?: string }; detail?: string | { code?: string; message?: string }; message?: string }

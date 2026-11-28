@@ -1,0 +1,24 @@
+{
+  "route_mocks": false,
+  "sample_kind": "official_specimen_unverified_annotation",
+  "image_sha256": "0a3b0bdd3cf19908a89be7b43ea69b172d1c05858ee9d3b0bee0573880ea703c",
+  "accuracy_scored": false,
+  "pipeline_revision": "2026-11-28-address-block-deadline-2",
+  "execution_mode": "isolated_process",
+  "budget_seconds": 10.0,
+  "initial_ready_status": 200,
+  "http_status": 504,
+  "elapsed_ms": 9854.65,
+  "error_code": "OCR_TIMEOUT",
+  "processing": null,
+  "recovery_checks": [
+    {
+      "status": 200,
+      "elapsed_ms": 862.25,
+      "error_code": null,
+      "worker_generation": 2,
+      "terminated_timeouts": 1
+    }
+  ],
+  "post_timeout_busy_count": 0
+}

@@ -2,12 +2,16 @@
 
 import re
 
-from app.classification.jurisdictions import STATES
-from app.extraction.candidates import Candidate, choose_candidates, validate_candidate
-from app.extraction.labels import match_labels, numbered_labels
+from app.classification.jurisdictions import classify_jurisdiction
+from app.extraction.address_blocks import address_candidates
+from app.extraction.candidates import NAME_FIELDS, Candidate, choose_candidates, validate_candidate
+from app.extraction.labels import NUMBER_PREFIX, match_labels, numbered_attribute_labels, numbered_labels
 from app.extraction.name_blocks import is_combined_name, name_block_candidates
-from app.extraction.tokens import bounds, build_tokens, source_bbox, token_diagnostics
+from app.extraction.name_components import reconcile_name_components
+from app.extraction.row_association import wide_row_candidates
+from app.extraction.tokens import bounds, build_tokens, make_span, source_bbox, token_diagnostics
 from app.schemas.models import FIELD_NAMES, FieldResult
+from app.services.document_scope import describe_document_scope
 
 
 def _candidate(field, value, span, label, method, association):
@@ -40,8 +44,24 @@ def _blocked(anchor, value, labels, direction):
         if direction == "right":
             if min(ay2, vy2, oy2) > max(ay1, vy1, oy1) and ax2 <= ox1 and ox2 <= vx1:
                 return True
-        elif ay2 <= oy1 and oy2 <= vy1 and min(ax2, vx2, ox2) > max(ax1, vx1, ox1):
-            return True
+        elif ay2 <= oy1:
+            overlap = min(ax2, vx2, ox2) - max(ax1, vx1, ox1)
+            if oy2 <= vy1 and overlap > 0:
+                return True
+            # OCR boxes may overlap by a few pixels although the printed
+            # label precedes its own value. A strong intervening label remains
+            # a barrier by centers, so a nearby high-score NONE cannot replace
+            # the S above a Restrictions label in the same column.
+            min_width = min(ax2 - ax1, vx2 - vx1, ox2 - ox1)
+            center_gap = (vy1 + vy2 - oy1 - oy2) / 2
+            if (
+                not other.weak
+                and not other.fuzzy
+                and other.quality >= 0.9
+                and overlap > 0.2 * max(min_width, 1)
+                and center_gap >= 0.35 * min(vy2 - vy1, oy2 - oy1)
+            ):
+                return True
     return False
 
 
@@ -64,7 +84,7 @@ def _in_column(label, value, anchors):
     return left < center < right
 
 
-def _label_candidates(tokens, spans, labels):
+def _label_candidates(spans, labels):
     candidates = []
     label_keys = {token.key for label in labels for token in label.anchor.tokens}
     by_span = {}
@@ -98,7 +118,14 @@ def _label_candidates(tokens, spans, labels):
         )
         value = label.span.text[label.end : stop].strip()
         if value and not (label.ambiguous_box and len(label.span.tokens) > 1):
-            candidates.append(_candidate(label.field, value, label.span, label, "inline", 0.97))
+            value_span = make_span(
+                [
+                    token
+                    for token, (left, right) in zip(label.span.tokens, label.span.offsets)
+                    if right > label.end and left < stop
+                ]
+            )
+            candidates.append(_candidate(label.field, value, value_span, label, "inline", 0.97))
     anchors = list(anchors.values())
     for label in anchors:
         if label.ambiguous_box:
@@ -113,17 +140,25 @@ def _label_candidates(tokens, spans, labels):
             vx1, vy1, vx2, vy2 = bounds(span)
             value_height = max(vy2 - vy1, 1)
             overlap = min(ay2, vy2) - max(ay1, vy1)
-            right_gap = (vx1 - ax2) / height
-            below_gap = (vy1 - ay2) / height
+            # Small printed name labels can be much shorter than their value.
+            # Use bounded value typography for both gaps, keeping intervening
+            # label/column barriers and the stricter weak-label limits below.
+            gap_height = max(height, min(value_height, height * 2)) if label.field in NAME_FIELDS else height
+            right_gap = (vx1 - ax2) / gap_height
+            below_gap = (vy1 - ay2) / gap_height
             horizontal_overlap = min(ax2, vx2) - max(ax1, vx1)
             aligned = horizontal_overlap > min(ax2 - ax1, vx2 - vx1) * 0.2 or abs(vx1 - ax1) < height * 1.3
-            if overlap > min(height, value_height) * 0.3 and -0.25 <= right_gap < (1.8 if label.weak else 5):
+            right_limit = 1.8 if label.weak else 5
+            within_right_gap = -0.25 <= right_gap and (
+                right_gap <= right_limit if label.field in NAME_FIELDS else right_gap < right_limit
+            )
+            if overlap > min(height, value_height) * 0.3 and within_right_gap:
                 if not _blocked(label, span, anchors, "right"):
                     candidates.append(
                         _candidate(label.field, span.text, span, label, "label_right", 0.91 - max(0, right_gap) * 0.035)
                     )
             elif (
-                -(min(height, value_height) * 0.45) / height <= below_gap < (1.3 if label.weak else 2.6)
+                -(min(height, value_height) * 0.45) / gap_height <= below_gap < (1.3 if label.weak else 2.6)
                 and (vy1 + vy2) / 2 > (ay1 + ay2) / 2 + min(height, value_height) * 0.3
                 and aligned
                 and _in_column(label, span, anchors)
@@ -137,55 +172,25 @@ def _label_candidates(tokens, spans, labels):
     return candidates
 
 
-def _address_candidates(spans, candidates, labels):
-    # Fallback is anchored to a visible street, never used as issuing-state evidence.
-    street_pattern = r"(?:\d+[A-Z-]*\s+.{1,100}\b(?:ST(?:REET)?|AVE(?:NUE)?|RD|ROAD|DR(?:IVE)?|LN|LANE|BLVD|WAY|CT|COURT|PL|PLACE|HWY|HIGHWAY)\.?\s*(?:[A-Z0-9# -]{0,25})|P\.?\s*O\.?\s+BOX\s+\d+)"
-    label_keys = {token.key for label in labels for token in label.anchor.tokens}
-    for span in spans:
-        if any(token.key in label_keys or token.vertical for token in span.tokens):
-            continue
-        if re.fullmatch(street_pattern, span.text, re.I):
-            candidates.append(_candidate("street_address", span.text, span, None, "street_shape", 0.77))
-    streets = [candidate for candidate in candidates if candidate.field == "street_address" and candidate.valid]
-    if not streets:
-        return
-    street = max(streets, key=lambda candidate: (candidate.score, len(candidate.value)))
-    sx1, sy1 = street.bbox[0]
-    sx2, sy2 = street.bbox[2]
-    street_height = max(sy2 - sy1, 1)
-    for span in spans:
-        x1, y1, _, y2 = bounds(span)
-        if not -0.2 * street_height <= y1 - sy2 < street_height * 4.5 or abs(x1 - sx1) > street_height * 4:
-            continue
-        # The OCR may omit the whitespace between state and ZIP ("MD20650").
-        match = re.fullmatch(r"([A-Za-z .'-]+?)[,\s]+([A-Z]{2})\s*(\d{5}(?:-\d{4})?)", span.text.strip())
-        if not match or match[2] not in STATES:
-            continue
-        for key, value in zip(("city", "state", "zip_code"), match.groups()):
-            candidate = _candidate(key, value.strip(), span, None, "address_block", 0.89)
-            candidate.label = "Visible street and adjacent city/state/ZIP line"
-            candidate.label_ids = street.evidence_ids
-            candidates.append(candidate)
-
-
 def extract_fields(evidence, profile, *, trace=None, image_size=None, coverage=None):
     """Return evidence-grounded fields; sensitive trace stays in caller-owned memory."""
     fields = {key: FieldResult() for key in FIELD_NAMES}
     tokens, spans = build_tokens(evidence)
     labels = match_labels(spans, profile["labels"])
-    candidates = _label_candidates(tokens, spans, labels)
+    kind = document_kind(evidence)
+    candidates = _label_candidates(spans, labels)
     typed_context = False
     # Standard printed 1/2 name references are meaningful only on an established
     # license front with multiple visible references. This never assigns an
     # arbitrary unlabeled all-caps line to a person.
-    if document_kind(evidence) == "US_DRIVER_LICENSE":
+    if kind == "US_DRIVER_LICENSE":
         numbered = numbered_labels(spans, profile["labels"])
         supported = {
             label.alias
             for label in numbered
             if (value := label.span.text[label.end :].strip()) and validate_candidate(label.field, value)[0]
         }
-        typed_context = bool(supported & {"3", "4A", "4B", "4D"}) or any(
+        explicit_typed_context = any(
             candidate.valid
             and (
                 candidate.field in {"date_of_birth", "issue_date", "expiration_date"}
@@ -195,11 +200,31 @@ def extract_fields(evidence, profile, *, trace=None, image_size=None, coverage=N
             )
             for candidate in candidates
         )
+        typed_context = bool(supported & {"3", "4A", "4B", "4D"}) or explicit_typed_context
+        extra_labels = []
         if len(supported) >= 2 and typed_context:
-            labels += numbered
-            candidates = _label_candidates(tokens, spans, labels)
+            extra_labels.extend(numbered)
+        elif explicit_typed_context:
+            # The fused-reference exception has an exact matching date alias
+            # and valid inline calendar value. It does not relax the multiple
+            # visible-reference requirement for numbered name fields.
+            extra_labels.extend(
+                label
+                for label in numbered
+                if label.field in {"date_of_birth", "issue_date", "expiration_date"}
+                and NUMBER_PREFIX.match(label.span.text) is None
+            )
+        if explicit_typed_context:
+            extra_labels.extend(numbered_attribute_labels(spans, profile["labels"]))
+        if extra_labels:
+            labels += extra_labels
+            candidates = _label_candidates(spans, labels)
+    if kind == "US_DRIVER_LICENSE":
+        height = image_size[1] if image_size else max((bounds(token)[3] for token in tokens), default=1)
+        if classify_jurisdiction(evidence, height).code is not None:
+            wide_row_candidates(tokens, labels, candidates, _candidate)
     candidates += name_block_candidates(tokens, labels, typed_license_context=typed_context)
-    _address_candidates(spans, candidates, labels)
+    address_candidates(spans, candidates, labels, _candidate)
     # Identical candidates can arise from several overlapping grouped spans.
     unique = {}
     for candidate in candidates:
@@ -241,13 +266,24 @@ def extract_fields(evidence, profile, *, trace=None, image_size=None, coverage=N
                 "valid_candidate_count": sum(item.valid for item in options),
                 "rejection_reasons": sorted({item.reason for item in options if not item.valid}),
             }
+    reconcile_name_components(fields, evidence, document_type=kind, trace=trace, coverage=coverage)
     return fields
 
 
 def document_kind(evidence):
     text = " ".join(line.text.upper() for line in evidence)
-    if re.search(r"\b(?:IDENTIFICATION CARD|NON[- ]DRIVER|PASSPORT|LEARNER.?S? PERMIT)\b", text):
+    if unsupported_document_marker(evidence):
         return "UNKNOWN"
     if re.search(r"\b(?:DRIVER.?S?|COMMERCIAL DRIVER.?S?)\s*LICEN[CS]E\b|\bDRIVING\s*LICEN[CS]E\b", text):
         return "US_DRIVER_LICENSE"
     return "UNKNOWN"
+
+
+def unsupported_document_marker(evidence):
+    """Explicit excluded types, separate from an unreadable/missing license title."""
+    return describe_document_scope(evidence, "UNKNOWN")["recognized_kind"] != "UNKNOWN" or bool(
+        re.search(
+            r"\b(?:IDENTIFICATION CARD|NON[- ]DRIVER|PASSPORT|LEARNER.?S? PERMIT)\b",
+            " ".join(line.text.upper() for line in evidence),
+        )
+    )

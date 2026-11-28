@@ -4,8 +4,6 @@ import json
 
 import numpy as np
 import pytest
-from conftest import line
-
 from app.classification.jurisdictions import classify_jurisdiction
 from app.extraction.spatial import document_kind
 from app.schemas.models import OCRResult
@@ -13,6 +11,7 @@ from app.services.assessment import assess_extraction, flag_edge_values
 from app.services.document_reading import read_evidence
 from app.services.model_consensus import merge_model_readings
 from app.validation.rules import validate_result
+from conftest import line
 
 
 def test_assessment_reports_unmapped_date_and_unresolved_label_without_exposing_recognized_values():

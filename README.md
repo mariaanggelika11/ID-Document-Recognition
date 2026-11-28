@@ -4,15 +4,11 @@ Aplikasi independen untuk mengambil informasi lisensi mengemudi AS sisi depan da
 
 **Status:** fondasi development. Registry mencakup 50 negara bagian + D.C.; belum ada layout resmi yang tervalidasi dengan dataset berizin. Skor belum terkalibrasi. OCR bukan verifikasi identitas, keaslian dokumen atau status DMV. Hasil implementasi dan pengujian aktual: [laporan engineering](docs/ENGINEERING_REPORT.md) dan [hasil QA](docs/qa/TEST_RESULTS.md).
 
-Revisi ekstraksi Maryland sudah diuji pada file sumber yang sama: **5 → 14 field terisi**, tiga tanggal ISO dan alamat lengkap. Analisis kini dimulai setelah tombol Analyze document diklik. Bukti dan batas cakupan: [laporan revisi OCR](docs/ocr/OCR_REVISION_REPORT.md).
+Revisi terbaru: [analisis dan perbaikan dari contoh pengguna, 28 November 2026](docs/ocr/USER_EXAMPLE_ACCURACY_REVISION_2026_11_28.md). Alamat/tanggal terbit Maryland dan sex/height/DD Virginia dipulihkan; endorsement yang berasal dari baris tetangga diperbaiki. Pada 45 gambar sintetis yang sama, field benar naik **356/377 → 375/377 (99,47%)**, dokumen lengkap termasuk alamat **33/45 → 38/45 (84,44%)**. Angka field tersebut adalah hasil development sintetis; target 99% foto nyata/dokumen lengkap belum tervalidasi. Supplement tiga kartu tetap 58/58 field, terpisah dari cohort utama.
 
-Tampilan dan JSON unduhan hanya menyertakan informasi penting yang terbaca: nomor/kelas SIM, nama yang tercetak, tanggal lahir/terbit/berlaku, alamat dan penerbit. Field kosong, kelompok kosong dan atribut fisik disembunyikan. Raw OCR yang belum ternormalisasi tetap tersedia untuk review; source/provenance koreksi tetap dipertahankan.
+[Matriks 51 wilayah](docs/coverage/jurisdiction-matrix.md) membedakan registry, implementasi generik, pengujian dan validasi: **0 wilayah diuji dengan foto nyata berizin dan label manusia, 0 tervalidasi**. Contoh pengguna tanpa ground truth manusia dilaporkan terpisah. [Audit 51 yurisdiksi sebelumnya](docs/ocr/JURISDICTION_AUDIT_2026_11_28.md) menyimpan baseline dan riwayat sebelum revisi ini.
 
-Jalur OCR umum kini menangani nama majemuk, nama terpecah, variasi label/nomor field, serta foto terputar. Dua pembaca lokal mempertahankan bukti dan menandai perbedaan untuk review. Pada 24 gambar sintetis dari enam layout, nama sesuai persis naik **17/24 → 24/24**, dan field tercetak **87/120 → 120/120**. Ini belum membuktikan semua foto/desain asli terbaca akurat. Bukti dan batas pengujian: [robustness umum](docs/ocr/GENERAL_ROBUSTNESS_REPORT.md).
-
-Foto dengan kartu kecil di dalam layar/artikel memperoleh pembacaan ulang area kartu dari piksel asli. Capture kamera mengambil frame preview langsung, dengan orientasi dan ukuran yang sama seperti preview. Riwayat perbaikan dan pengujian: [revisi kamera](docs/ocr/CAMERA_CAPTURE_REVISION.md).
-
-Revisi kualitas berikutnya memperbaiki asosiasi nama/alamat pada foto miring, menambah fallback batas visual tanpa judul OCR, mempertahankan nilai yang terbaca antarpemindaian, serta menyediakan **Adjust crop** dan panduan kualitas lokal. Pada 18 kondisi baru, field tepat naik **126/159 → 156/159**; tiga nilai pada probe Maryland 500 piksel tetap belum terasosiasi dengan aman. Bukti lengkap, batas dan file yang diubah: [laporan kualitas terbaru](docs/ocr/URGENT_QUALITY_REPORT.md).
+[Cleanup source, 29 November 2026](docs/qa/CODE_CLEANUP_2026_11_29.md) menyeragamkan format dan menghapus kode yang tidak digunakan. Regresi aktual pada 48 gambar sintetis mempertahankan nilai ekstraksi sebelum cleanup.
 
 ## Jalankan lokal
 
@@ -33,9 +29,11 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.lock
 python3 scripts/configure_local.py
 npm --prefix frontend ci
+npm --prefix frontend run build
+npm start
 ```
 
-Terminal backend, dari root proyek:
+Untuk mengembangkan source dengan hot reload, gunakan dua terminal. Terminal backend dari root proyek:
 
 ```sh
 .venv/bin/python -m uvicorn app.main:app --app-dir backend --env-file backend/.env --host 127.0.0.1 --port 8000 --no-access-log
@@ -53,7 +51,7 @@ Buka http://127.0.0.1:3000. Service key di `backend/.env` dan `frontend/.env.loc
 
 ```sh
 .venv/bin/python -m pytest -c backend/pyproject.toml backend/tests -v
-.venv/bin/python -m ruff check backend/app backend/tests
+.venv/bin/python -m ruff check backend evaluation scripts
 python3 -m unittest discover -s evaluation/tests -v
 python3 -m evaluation.evaluate evaluation/fixtures/manifest.json --output /tmp/metric-selftest.json
 npm --prefix frontend run typecheck
@@ -63,6 +61,17 @@ npm --prefix frontend run test:e2e
 ```
 
 Playwright memerlukan browser terpasang; lihat [panduan lokal](docs/operations/LOCAL_SETUP.md). Fixture evaluator adalah prediksi buatan untuk memeriksa formula metrik, **bukan benchmark OCR**. Inferensi sintetis nyata dijalankan terpisah melalui `backend/scripts/smoke_ocr.py`.
+
+## Merapikan source
+
+Jalankan dari root proyek setelah dependensi terpasang:
+
+```sh
+npm run format
+npm run format:check
+```
+
+Ruff merapikan seluruh Python, sedangkan Prettier merapikan TypeScript, JavaScript, CSS dan konfigurasi frontend. CI memeriksa format dan lint; TypeScript juga menolak variabel serta parameter yang tidak dipakai.
 
 ## Docker
 
@@ -90,12 +99,15 @@ API: `GET /api/health`, `GET /api/ready`, `POST /api/v1/ocr/driver-license/front
 
 Tidak memakai SDK, model, aset atau API proprietary MiniAiLive; referensi tersebut hanya pembanding kebutuhan. Tidak ada dataset identitas asli disertakan. Lisensi komponen dan model harus ditinjau ulang sebelum distribusi komersial; lihat [keputusan AI](docs/ai/AI_MODEL_SELECTION.md).
 
-## UI sederhana dan analisis manual
+## Alur penggunaan
 
-Upload atau **Take a photo** menampilkan preview terlebih dahulu. Klik **Analyze document** untuk menjalankan OCR. Crop dan rotasi juga menunggu klik Analyze; tidak ada OCR otomatis setelah mengganti gambar. Panel kanan menyediakan Extracted text, Extracted image dan JSON. Edit details membuka koreksi, sedangkan Adjust crop mempertahankan piksel asli. Tampilan mengambil inspirasi pola input/output dari [demo MiniAiLive](https://demo.miniai.live/id-recognition); backend tetap milik Clearline.
+1. Upload gambar atau pilih **Take a photo**.
+2. Periksa preview; gunakan **Adjust crop** atau **Rotate** bila perlu.
+3. Klik **Analyze document** untuk memulai OCR.
+4. Periksa **Extracted text**, **Extracted image**, atau **JSON**; gunakan **Edit details** untuk koreksi.
 
-Tab **Extracted image** menampilkan Document, Ghost portrait, Portrait, dan Signature yang ditemukan, dengan unduhan JPEG per gambar. Proporsi potongan dipertahankan; bagian yang tidak terdeteksi tidak diberi placeholder. Text regions tersedia sebagai panel lipat di tab ini. Portrait/ghost dan tanda tangan merupakan kandidat deteksi lokal yang perlu diperiksa, bukan verifikasi identitas/tanda tangan. Tidak ada gambar yang disimpan server; penggantian foto menghapus hasil sebelumnya dari UI. Detail kontrak ada di [backend/CONTRACT.md](backend/CONTRACT.md).
+Hasil utama dan JSON hanya menampilkan informasi penting yang terbaca. Alamat menggabungkan jalan, kota, state dan ZIP jika tersedia; alamat yang belum lengkap ditandai untuk review. Given names dipertahankan sesuai tulisan pada kartu, tanpa menebak pemisahan first/middle name. Atribut tambahan dapat disertakan dalam JSON melalui pilihan pengguna.
 
-Hasil lama tidak berubah sendiri saat backend diperbarui. Saat kembali ke halaman, aplikasi membandingkan revisi pemrosesan dan menampilkan petunjuk **Analyze document** jika hasil berasal dari versi sebelumnya. Koreksi yang belum disimpan tetap dipertahankan. Peringatan **Review** berarti nilai perlu diperiksa; nilainya dapat sudah terisi dan berbeda dari kolom yang tidak terbaca.
+Tab gambar menampilkan kandidat Document, Ghost portrait, Portrait dan Signature yang terdeteksi beserta unduhannya. Hasil perlu diperiksa; deteksi gambar tidak memverifikasi identitas atau tanda tangan. Mengganti gambar menghapus hasil sebelumnya. Jika backend diperbarui, klik **Analyze document** lagi untuk memperbarui hasil.
 
-Kolom **Sex** yang terbaca ditampilkan langsung pada hasil utama dan JSON. Jika label kecilnya terlewat tetapi ada kandidat label yang terlihat, OCR mencoba membaca ulang area tersebut secara terbatas dari piksel asli. Nilai hanya diterima bersama label yang terbaca kembali dan asosiasi spasial yang valid.
+Lihat [indeks dokumentasi](docs/README.md) untuk laporan terbaru, evaluasi, pengoperasian dan riwayat revisi. Model OCR di `.cache/paddlex/`, interpreter `.runtime/`, environment `.venv/`, dependensi frontend dan build aktif diperlukan agar launcher lokal tetap siap. Data/bukti evaluasi privat berada di `artifacts/private/` dan diabaikan Git.

@@ -4,16 +4,15 @@ import json
 from pathlib import Path
 
 import pytest
-from conftest import line
-
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import Evidence, Jurisdiction, OCRResult
 from app.validation.rules import validate_result
+from conftest import line
 
 
 def extract(evidence, *, jurisdiction=None, trace=None, size=(1200, 700)):
-    profile = select_profile(Jurisdiction(code=jurisdiction), evidence, *size)
+    profile = select_profile(Jurisdiction(code=jurisdiction), evidence)
     return extract_fields(evidence, profile, trace=trace, image_size=size)
 
 

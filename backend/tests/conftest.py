@@ -2,12 +2,11 @@ import io
 from dataclasses import replace
 
 import pytest
-from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw
-
 from app.core.config import Settings
 from app.main import create_app
 from app.schemas.models import Evidence
+from fastapi.testclient import TestClient
+from PIL import Image, ImageDraw
 
 
 def line(text, x=20, y=20, width=250, confidence=0.98, id=None):

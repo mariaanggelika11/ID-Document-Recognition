@@ -17,18 +17,19 @@ import cv2
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from create_camera_regression import camera_scene
-from create_ocr_regression_fixtures import create
-
 from app.core.config import Settings
 from app.ocr.engine import PaddleEngine
 from app.services.recognition import RecognitionService
+from create_camera_regression import camera_scene
+from create_ocr_regression_fixtures import create
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--maryland-example", type=Path)
-    parser.add_argument("--camera-scenes", action="store_true", help="Also test simulated phone/news framing with real OCR")
+    parser.add_argument(
+        "--camera-scenes", action="store_true", help="Also test simulated phone/news framing with real OCR"
+    )
     parser.add_argument("--report", type=Path, default=Path("/private/tmp/clearline-ocr-regression-summary.json"))
     parser.add_argument(
         "--fixtures", type=Path, default=Path(__file__).resolve().parents[1] / "tests/fixtures/ocr-regression"
@@ -58,8 +59,7 @@ def main():
         )
     if args.camera_scenes:
         cases += [
-            (dict(sample, id=sample["id"] + "-camera-scene", camera_scene=True), path)
-            for sample, path in list(cases)
+            (dict(sample, id=sample["id"] + "-camera-scene", camera_scene=True), path) for sample, path in list(cases)
         ]
     engine = PaddleEngine(Settings())
     service = RecognitionService(Settings(), engine)

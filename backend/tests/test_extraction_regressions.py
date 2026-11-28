@@ -1,17 +1,17 @@
 """Negative fixtures preventing unsupported normalization and field association."""
 
 import pytest
-from conftest import line
-
 from app.classification.jurisdictions import classify_jurisdiction
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import FieldResult, Jurisdiction, OCRResult
-from app.validation.rules import apply_corrections, normalize_date, validate_result
+from app.validation.dates import normalize_date
+from app.validation.rules import apply_corrections, validate_result
+from conftest import line
 
 
 def extract(evidence):
-    return extract_fields(evidence, select_profile(Jurisdiction(), evidence, 900, 600))
+    return extract_fields(evidence, select_profile(Jurisdiction(), evidence))
 
 
 @pytest.mark.parametrize("raw", ["01/02/1995", "02.01.1995", "12-11-2000", "1/2/1995"])
@@ -72,15 +72,19 @@ def test_identifier_suffix_is_not_removed_as_assumed_field_number():
 
 
 def test_duplicate_conflicting_labels_are_not_silently_accepted():
-    fields = extract(
-        [
-            line("DL 00012345", y=100, id="first", confidence=0.99),
-            line("DL 00012346", y=150, id="second", confidence=0.98),
-            line("DL 00012345", y=200, id="third", confidence=1),
-        ]
-    )
+    evidence = [
+        line("DL 00012345", y=100, id="first", confidence=0.99),
+        line("DL 00012346", y=150, id="second", confidence=0.98),
+        line("DL 00012345", y=200, id="third", confidence=1),
+    ]
+    trace = {}
+    fields = extract_fields(evidence, select_profile(Jurisdiction(), evidence), trace=trace)
     assert fields["license_number"].status == "needs_review"
-    assert {"first", "second"}.issubset(fields["license_number"].evidence_ids)
+    assert set(fields["license_number"].evidence_ids) == {"first", "third"}
+    assert any(
+        item["raw_value"] == "00012346" and not item["selected"] and "second" in item["evidence_ids"]
+        for item in trace["candidates"]
+    )
 
 
 def test_duplicate_matching_labels_do_not_create_conflict():
@@ -148,20 +152,19 @@ def test_dc_and_west_virginia_headers_do_not_match_shorter_state_names():
 
 
 def test_faint_neighbor_label_is_not_inline_license_class():
-    from conftest import line
-
     from app.extraction.spatial import extract_fields
     from app.profiles.loader import select_profile
     from app.schemas.models import Jurisdiction
+    from conftest import line
 
     evidence = [
-        line('Classifications', x=470, y=577, width=100),
-        line('ndorsements', x=598, y=584, width=83),
-        line('Date of issue', x=690, y=578, width=91),
-        line('B', x=476, y=604, width=19),
-        line('10/01/2025', x=693, y=605, width=106),
+        line("Classifications", x=470, y=577, width=100),
+        line("ndorsements", x=598, y=584, width=83),
+        line("Date of issue", x=690, y=578, width=91),
+        line("B", x=476, y=604, width=19),
+        line("10/01/2025", x=693, y=605, width=106),
     ]
-    fields = extract_fields(evidence, select_profile(Jurisdiction(), evidence, 900, 650))
-    assert fields['license_class'].value == 'B'
-    assert fields['endorsements'].value is None
-    assert fields['issue_date'].value == '10/01/2025'
+    fields = extract_fields(evidence, select_profile(Jurisdiction(), evidence))
+    assert fields["license_class"].value == "B"
+    assert fields["endorsements"].value is None
+    assert fields["issue_date"].value == "10/01/2025"

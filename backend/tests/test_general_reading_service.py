@@ -7,14 +7,13 @@ from dataclasses import replace
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-from PIL import Image
-
 from app.core.errors import ServiceError
 from app.ocr.robustness import rotate_image
 from app.schemas.models import FieldResult, OCRResult
 from app.services.recognition import RecognitionService
 from app.validation.rules import apply_corrections, validate_result
+from conftest import line
+from PIL import Image
 
 
 def _canonical_evidence(*, full_name=False):
@@ -259,6 +258,7 @@ def test_two_model_service_retains_observed_word_breaks_and_date_provenance_thro
         attribute_retry_enabled=False,
         recognition_model="fixture-primary",
         alternative_recognition_model="fixture-secondary",
+        alternative_reading_policy="always",  # Exercise consensus even with an already complete primary reading.
     )
     result = RecognitionService(configured, engine).recognize(_payload(canonical), "image/png", "paired-photo", True)
     assert [method for method, _ in engine.calls] == ["primary", "alternate"]
@@ -315,6 +315,7 @@ def test_unavailable_second_model_returns_original_reading_with_review_warning(s
         attribute_retry_enabled=False,
         recognition_model="fixture-primary",
         alternative_recognition_model="fixture-secondary",
+        alternative_reading_policy="always",  # Explicit failure injection into the secondary path.
     )
     result = RecognitionService(configured, engine).recognize(
         _payload(_pixels(primary)), "image/png", "alternate-unavailable", True

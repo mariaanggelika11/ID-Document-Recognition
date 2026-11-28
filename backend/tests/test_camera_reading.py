@@ -6,12 +6,11 @@ from dataclasses import replace
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-
 from app.core.errors import ServiceError
 from app.preprocessing.images import PreparedImage
 from app.preprocessing.regions import DocumentRegion
 from app.services.recognition import RecognitionService
+from conftest import line
 
 
 def _rectangle(width, height):
@@ -196,6 +195,7 @@ def test_two_rereads_cannot_trade_away_critical_fields_for_more_optional_values(
     initial_inverse = prepared.inverse_transform.copy()
     critical_ids = {"state", "title", "dl", "fn", "ln", "dob", "exp"}
     initial = _in_region([item for item in synthetic_evidence if item.id in critical_ids], region)
+    next(item for item in initial if item.id == "fn").confidence = 0.7  # A weak name justifies rereading.
     lower_critical_a = [item for item in synthetic_evidence if item.id != "dob"]
     lower_critical_b = [item for item in synthetic_evidence if item.id != "ln"]
     engine = SequenceEngine(initial, _crop_read(lower_critical_a), _crop_read(lower_critical_b))
@@ -218,6 +218,7 @@ def test_crop_inference_failure_preserves_the_initial_reading(monkeypatch, setti
     prepared, region = _prepared(), _region()
     initial_inverse = prepared.inverse_transform.copy()
     initial = _in_region(synthetic_evidence, region)
+    next(item for item in initial if item.id == "fn").confidence = 0.7  # A weak name justifies rereading.
     engine = SequenceEngine(initial, ServiceError("OCR_INFERENCE_FAILED", "Injected crop failure"))
     result = _recognize(monkeypatch, settings, prepared, [region], engine)
 

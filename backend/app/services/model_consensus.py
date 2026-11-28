@@ -9,13 +9,13 @@ import re
 from copy import deepcopy
 
 import numpy as np
-
 from app.classification.jurisdictions import STATES
-from app.extraction.candidates import NAME_FIELDS, validate_candidate
+from app.extraction.address_blocks import UNIT
+from app.extraction.candidates import DATE_FIELDS, NAME_FIELDS, validate_candidate
 from app.services.document_reading import DocumentReading
 from app.validation.dates import normalize_date_details
+from app.validation.name_values import same_name_characters
 
-DATE_FIELDS = {"date_of_birth", "issue_date", "expiration_date"}
 SUPPORTED_FIELDS = (
     NAME_FIELDS
     | DATE_FIELDS
@@ -32,7 +32,15 @@ SUPPORTED_FIELDS = (
         "zip_code",
     }
 )
-LABEL_METHODS = {"inline", "label_below", "label_right", "numbered_name_block", "labeled_name_block"}
+LABEL_METHODS = {
+    "inline",
+    "label_below",
+    "label_right",
+    "numbered_name_block",
+    "labeled_name_block",
+    "full_name_family_boundary",
+    "address_street_continuation",
+}
 ADDRESS_COMPONENTS = {"city", "state", "zip_code"}
 
 
@@ -65,7 +73,13 @@ def _supported(key, field, reading, by_id):
     if not field.value or field.status == "invalid" or (field.association_confidence or 0) < 0.75:
         return False
     labeled = field.extraction_method in LABEL_METHODS
-    if key in ADDRESS_COMPONENTS and field.extraction_method == "address_block":
+    if (
+        key in ADDRESS_COMPONENTS
+        and field.extraction_method == "address_block"
+        or key == "address_line_2"
+        and field.extraction_method == "address_unit_line"
+        and UNIT.fullmatch(field.raw_value or "")
+    ):
         street = reading.fields.get("street_address")
         labeled = bool(street and street.value and validate_candidate("street_address", street.value)[0])
     if not labeled or not validate_candidate(key, field.value, method=field.extraction_method or "")[0]:
@@ -174,6 +188,19 @@ def merge_model_readings(
         if not _supported(key, secondary, alternate, alternate_by_id):
             events.append({"field": key, "accepted": False, "reason": "unsupported_alternate_field"})
             continue
+        if secondary.extraction_method == "full_name_family_boundary":
+            primary_full, alternate_full = primary.fields.get("full_name"), alternate.fields.get("full_name")
+            if (
+                primary_full
+                and primary_full.value
+                and alternate_full
+                and alternate_full.value
+                and not same_name_characters(primary_full.value, alternate_full.value)
+            ):
+                events.append(
+                    {"field": key, "accepted": False, "reason": "mapped_name_conflicts_with_primary_full_name"}
+                )
+                continue
         secondary_box = _bounds(secondary, alternate_by_id)
         if current.value and _overlap(_bounds(current, original_by_id), secondary_box) < 0.25:
             current.status = "needs_review"

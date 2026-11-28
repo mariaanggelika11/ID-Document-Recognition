@@ -10,7 +10,6 @@ from dataclasses import dataclass, field
 
 import cv2
 import numpy as np
-
 from app.validation.critical import critical_field_keys, critical_slot_count
 
 

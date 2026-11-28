@@ -1,0 +1,6 @@
+{
+  "baseline_source_sha256": "65b25dfa51bbae30b670159ea48a56dab4a11e4d04ed85f21cb90a1b59f2d0d1",
+  "frozen_candidate_source_sha256": "a35737dfcf899f16d3c3ce8b30aa3882bf490a4e6ccd5ae1b2d78fa9599db1c0",
+  "transfer_images_created_before_final_configuration": true,
+  "production_tuning_on_transfer_results_allowed": false
+}

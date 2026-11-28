@@ -1,0 +1,209 @@
+{
+  "source_sha256": "f2755e54804726a86cdcfad6dafa98d569ff9b420e808e2cf6bc191f59bdd6dc",
+  "cohort": "paired45",
+  "note": "Hypotheses from actual OCR and available authored reference paths; not independently annotated detector ground truth. No identity values or image copies.",
+  "cases": [
+    {
+      "id": "california-separated-name-labels-camera_light",
+      "errors": [
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "new-york-numbered-given-names-camera_light",
+      "errors": [
+        {
+          "field": "street_address",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "florida-stacked-family-suffix-camera_light",
+      "errors": [
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "texas-inline-hyphenated-family-camera_light",
+      "errors": [
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "washington-two-columns-givens-camera_light",
+      "errors": [
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "virginia-preserved-full-name-camera_light",
+      "errors": [
+        {
+          "field": "city",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "state",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "zip_code",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "field_mapping_or_candidate_selection",
+          "hypothesis_not_independent_detector_ground_truth": true
+        },
+        {
+          "field": "address_line_2",
+          "field_visibility": "not_printed",
+          "first_stage_hypothesis": "unsupported_value_on_unprinted_field",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "unicode-boundary",
+      "errors": [
+        {
+          "field": "given_names",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "text_recognition_or_segmentation",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    },
+    {
+      "id": "transfer-unseen-1",
+      "errors": [
+        {
+          "field": "given_names",
+          "field_visibility": "readable",
+          "first_stage_hypothesis": "undetermined_requires_reviewed_reference",
+          "hypothesis_not_independent_detector_ground_truth": true
+        }
+      ]
+    }
+  ]
+}

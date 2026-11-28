@@ -9,13 +9,21 @@ from copy import deepcopy
 
 import cv2
 import numpy as np
-
 from app.classification.jurisdictions import STATES
-from app.extraction.candidates import NAME_FIELDS, validate_candidate
+from app.extraction.address_blocks import UNIT
+from app.extraction.candidates import DATE_FIELDS, NAME_FIELDS, validate_candidate
 from app.services.document_reading import DocumentReading
+from app.validation.name_values import same_name_characters
 
-DATE_FIELDS = {"date_of_birth", "issue_date", "expiration_date"}
-LABEL_METHODS = {"inline", "label_below", "label_right", "numbered_name_block", "labeled_name_block"}
+LABEL_METHODS = {
+    "inline",
+    "label_below",
+    "label_right",
+    "numbered_name_block",
+    "labeled_name_block",
+    "full_name_family_boundary",
+    "address_street_continuation",
+}
 ADDRESS_COMPONENTS = {"city", "state", "zip_code"}
 RETAINABLE_FIELDS = (
     NAME_FIELDS
@@ -117,7 +125,13 @@ def _labeled_support(key, field, prior, by_id):
         return False
     if field.extraction_method in LABEL_METHODS:
         return True
-    if key in ADDRESS_COMPONENTS and field.extraction_method == "address_block":
+    if (
+        key in ADDRESS_COMPONENTS
+        and field.extraction_method == "address_block"
+        or key == "address_line_2"
+        and field.extraction_method == "address_unit_line"
+        and UNIT.fullmatch(field.raw_value)
+    ):
         street = prior.fields.get("street_address")
         return bool(
             street
@@ -188,6 +202,17 @@ def retain_prior_readings(
             ):
                 continue
             event = {"field": key, "history_index": index, "accepted": False}
+            if field.extraction_method == "full_name_family_boundary":
+                full, prior_full = current.fields.get("full_name"), prior.fields.get("full_name")
+                if (
+                    full
+                    and full.value
+                    and prior_full
+                    and prior_full.value
+                    and not same_name_characters(full.value, prior_full.value)
+                ):
+                    events.append(event | {"reason": "mapped_name_conflicts_with_current_full_name"})
+                    continue
             if not _labeled_support(key, field, prior, by_id):
                 if field.value:
                     events.append(event | {"reason": "unsupported_prior_field"})

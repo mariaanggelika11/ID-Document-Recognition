@@ -10,8 +10,6 @@ from dataclasses import replace
 import cv2
 import numpy as np
 import pytest
-from conftest import line
-
 from app.core.errors import ServiceError
 from app.preprocessing.images import PreparedImage
 from app.preprocessing.regions import DocumentRegion
@@ -19,6 +17,7 @@ from app.services.document_reading import read_evidence
 from app.services.recognition import RecognitionService
 from app.services.robust_recognition import ReadingBudget
 from app.services.visual_recovery import recover_visual_region
+from conftest import line
 
 
 def _rectangle(width, height):

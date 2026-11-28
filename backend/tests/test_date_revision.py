@@ -1,13 +1,12 @@
 """Calendar/context/provenance regressions for the extraction revision."""
 
 import pytest
-from conftest import line
-
 from app.extraction.spatial import extract_fields
 from app.profiles.loader import select_profile
 from app.schemas.models import FieldResult, Jurisdiction, OCRResult
 from app.validation.dates import normalize_date, normalize_date_details
 from app.validation.rules import apply_corrections, normalize_height, validate_result
+from conftest import line
 
 
 @pytest.mark.parametrize(
@@ -181,7 +180,7 @@ def test_spatial_candidates_keep_supported_ocr_date_separators_until_contextual_
         line("Height", x=20, y=180, width=100, id="height-label"),
         line("5'-10\"", x=20, y=210, width=120, id="height-value"),
     ]
-    profile = select_profile(Jurisdiction(code="MD"), evidence, 1000, 600)
+    profile = select_profile(Jurisdiction(code="MD"), evidence)
     fields = extract_fields(evidence, profile, image_size=(1000, 600))
     assert fields["date_of_birth"].raw_value == "05|25|1990"
     assert fields["issue_date"].raw_value == "10∕01∕2025"

@@ -5,7 +5,6 @@ from dataclasses import replace
 
 import cv2
 import numpy as np
-
 from app.core.errors import ServiceError
 from app.preprocessing.regions import find_visual_document_regions
 from app.schemas.models import FIELD_NAMES, FieldResult, Jurisdiction

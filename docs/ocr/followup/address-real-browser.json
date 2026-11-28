@@ -1,0 +1,18 @@
+{
+  "route_mocks": false,
+  "notice": "Two authored address probes; not the user screenshot or a real-photo benchmark",
+  "cases": [
+    {
+      "case": "clear",
+      "ocr_http": 200,
+      "address_display_verified": true,
+      "real_signed_correction_verified": false
+    },
+    {
+      "case": "fused",
+      "ocr_http": 200,
+      "address_display_verified": true,
+      "real_signed_correction_verified": true
+    }
+  ]
+}
