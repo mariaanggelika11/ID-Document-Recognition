@@ -1,0 +1,106 @@
+body {
+  min-width: 320px;
+  background: #fff;
+}
+#root {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.mobile-server-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #eff6ff;
+  color: #475569;
+  font-size: 12px;
+}
+.mobile-server-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mobile-server-bar button {
+  background: transparent;
+  border: 0;
+  color: #2563eb;
+  font-weight: 600;
+  min-height: 32px;
+  padding: 4px 8px;
+}
+.connection-dialog {
+  width: min(92vw, 480px);
+  border: 1px solid #dbeafe;
+  border-radius: 20px;
+  padding: 24px;
+  color: #17253e;
+}
+.connection-dialog::backdrop {
+  background: #0f172a80;
+}
+.connection-dialog h2 {
+  font-size: 22px;
+}
+.connection-dialog p {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.connection-dialog form {
+  margin-top: 24px;
+}
+.connection-dialog label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.connection-dialog input {
+  width: 100%;
+  padding: 12px;
+  min-height: 48px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+}
+.connection-dialog .dialog-actions {
+  margin-top: 24px;
+}
+.connection-dialog .connection-error {
+  color: #b91c1c;
+}
+.mobile-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbeb;
+  padding: 12px 16px;
+  color: #92400e;
+}
+.mobile-message button {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+}
+@media (max-width: 600px) {
+  .simple-shell {
+    padding-top: 0;
+  }
+  .simple-acquire,
+  .simple-results {
+    min-width: 0;
+  }
+  .simple-actions button,
+  .simple-analyze,
+  .simple-export button {
+    min-height: 48px;
+  }
+  .simple-tabs button {
+    min-height: 52px;
+  }
+  .camera-dialog,
+  .crop-dialog {
+    max-height: calc(
+      100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px
+    );
+  }
+}

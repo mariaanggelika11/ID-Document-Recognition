@@ -4,8 +4,9 @@ test("production hashed scripts remain secure and are reused on a normal reload"
   page,
   request,
 }) => {
+  // Navigation's load event includes the static scripts. Unrelated capabilities
+  // requests may remain pending when the backend is unavailable or unauthorized.
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
   const assetPath = await page.locator('script[src^="/_next/static/"]').first().getAttribute("src");
   expect(assetPath).toBeTruthy();
   const asset = await request.get(assetPath!);
@@ -19,7 +20,6 @@ test("production hashed scripts remain secure and are reused on a normal reload"
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
 
   await page.reload();
-  await page.waitForLoadState("networkidle");
   const resource = await page.evaluate((path) => {
     const url = new URL(path, location.origin).href;
     const entry = performance.getEntriesByName(url, "resource")[0] as

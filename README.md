@@ -22,6 +22,8 @@ Alternatif satu perintah dari folder proyek:
 npm start
 ```
 
+Untuk Android, gunakan `npm run android` atau buat APK pengujian dengan `npm run android:apk`. Lihat [panduan Android](docs/operations/ANDROID_APP.md) dan [README mobile](mobile/README.md).
+
 ### Setup pertama pada komputer baru
 
 Prasyarat: Python 3.11 dan Node 24; koneksi internet diperlukan saat memasang dependensi dan pertama mengunduh model. Gunakan data sintetis saat menyiapkan lingkungan.
@@ -89,6 +91,7 @@ Jika konfigurasi sudah dibuat, langsung jalankan Compose. Frontend hanya dipubli
 | Lokasi | Tanggung jawab |
 |---|---|
 | `frontend/` | Next.js, acquisition, review, proxy kredensial server |
+| `mobile/` | Android Capacitor, UI React bersama, kamera dan ekspor native |
 | `backend/` | FastAPI, CV, PaddleOCR adapter, ekstraksi, validasi, tests |
 | `evaluation/` | Manifest, inference runner lokal, metrik, coverage gap |
 | `docs/business/` | BRD/PRD/FSD/SRS, stories, aturan, roadmap dan risiko |

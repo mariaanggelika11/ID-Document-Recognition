@@ -1,4 +1,5 @@
 import type { OcrResult } from "@/types/ocr";
+import { apiFetch } from "./api-client";
 import { RECOGNITION_REQUEST_TIMEOUT_MS } from "./request-limits";
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -175,7 +176,7 @@ export async function requestRecognition(
   );
   try {
     return await Promise.race([
-      fetch(path, { ...init, signal: controller.signal }).then(readRecognitionResponse),
+      apiFetch(path, { ...init, signal: controller.signal }).then(readRecognitionResponse),
       cancelled,
     ]);
   } finally {

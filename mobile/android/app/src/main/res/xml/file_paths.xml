@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Native JSON sharing uses temporary app cache files. -->
+    <cache-path name="shared_cache" path="." />
+    <!-- Legacy camera intents can only receive this app's own capture directory. -->
+    <external-files-path name="camera_images" path="Pictures/" />
+</paths>

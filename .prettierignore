@@ -4,3 +4,6 @@
 **/playwright-report/**
 frontend/next-env.d.ts
 frontend/package-lock.json
+mobile/package-lock.json
+mobile/dist/**
+mobile/android/**

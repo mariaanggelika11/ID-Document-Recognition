@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Jakarta",
+  "capacitor_version": "8.6.3",
+  "application_id": "tech.bulmar.clearline",
+  "default_server": "https://scandriverlicense.bulmar.tech",
+  "artifact": {
+    "path": "artifacts/android/Clearline-debug.apk",
+    "type": "debug_testing_apk",
+    "bytes": 8307119,
+    "sha256": "e97c4a41f04554ea82c1966d435dee94fe9f965dcc3d846a0b8bc5db2bf1d236",
+    "web_assets_match_build": true
+  },
+  "checks": {
+    "native_camera_process_death_restoration": {
+      "native_camera": true,
+      "app_killed_while_camera_open": true,
+      "original_app_process_terminated": true,
+      "new_app_process_has_restored_preview": true,
+      "no_automatic_analysis": true,
+      "dimensions": {
+        "width": 1440,
+        "height": 1920
+      }
+    },
+    "native_picker_and_online_ocr": {
+      "android_native": true,
+      "native_photo_picker": true,
+      "manual_analyze_required": true,
+      "source_kind": "authored_synthetic",
+      "dimensions": {
+        "width": 1600,
+        "height": 1000
+      },
+      "button_to_result_ms": 4947,
+      "checks": {
+        "license_number": true,
+        "first_name": true,
+        "last_name": true,
+        "date_of_birth": true,
+        "expiration_date": true
+      },
+      "all_annotated_fields_match": true
+    },
+    "direct_ui_upload_and_online_ocr": {
+      "android_native": true,
+      "server": "https://scandriverlicense.bulmar.tech",
+      "source_kind": "authored_synthetic",
+      "sample_id": "california-separated-name-labels-clean",
+      "button_to_result_ms": 7162,
+      "manual_analyze_required": true,
+      "document_type": "US_DRIVER_LICENSE",
+      "checks": {
+        "license_number": true,
+        "first_name": true,
+        "last_name": true,
+        "date_of_birth": true,
+        "expiration_date": true
+      },
+      "all_annotated_fields_match": true,
+      "review_token_not_exported": true
+    },
+    "signed_review": {
+      "android_native": true,
+      "online_signed_review_accepted": true,
+      "token_not_in_export": true
+    },
+    "native_export": {
+      "android_native": true,
+      "system_share_sheet_opened": true,
+      "file_is_valid_json": true,
+      "review_token_not_exported": true,
+      "correction_present": true
+    },
+    "python_backend_unchanged": true,
+    "native_transport_tests_passed": 7,
+    "browser_tests_verified": 48,
+    "android_lint_build_success": true,
+    "native_apk_build_success": true,
+    "fresh_mobile_build_without_frontend_node_modules": true
+  },
+  "limits": [
+    "Tested on an Android 17 emulator, not a physical phone.",
+    "OCR checks use one authored synthetic card, not an all-state accuracy benchmark.",
+    "The APK uses a debug signing key; Play Store release signing is not configured.",
+    "Native cancellation ignores late results; per-request native termination is not available."
+  ]
+}

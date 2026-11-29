@@ -14,6 +14,7 @@ Untuk menjalankan aplikasi, mulai dari [README proyek](../README.md) atau [setup
 | Kontrak API, field dan review | [Backend contract](../backend/CONTRACT.md) |
 | Menjalankan benchmark | [Panduan evaluasi](../evaluation/README.md), [full-document contract](../evaluation/FULL_DOCUMENT_CONTRACT.md) |
 | Setup dan masalah lokal | [Setup](operations/LOCAL_SETUP.md), [troubleshooting](operations/TROUBLESHOOTING.md) |
+| Build APK dan menjalankan Android | [Panduan Android](operations/ANDROID_APP.md), [README mobile](../mobile/README.md) |
 | Deployment | [Deployment guide](operations/DEPLOYMENT_GUIDE.md), [release checklist](operations/RELEASE_CHECKLIST.md) |
 
 Angka pada laporan terbaru berasal dari regression sintetis dan diagnosis contoh pengguna. Foto kamera/scan nyata berizin dengan anotasi manusia belum tersedia; seluruh desain SIM AS belum tervalidasi. Laporan bertanggal menyimpan hasil pada revisi source masing-masing.

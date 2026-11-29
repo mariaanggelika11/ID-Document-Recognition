@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import NextImage from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { OcrResult } from "@/types/ocr";
 import { CameraCapture } from "./camera-capture";
@@ -24,6 +22,8 @@ import { inspectImagePreview, type ImagePreflight } from "@/lib/image-preflight"
 import { documentBoundary } from "@/lib/document-region";
 import { requestRecognition } from "@/lib/recognition-response";
 import { MAX_UPLOAD_BYTES, UPLOAD_MIME_TYPES } from "@/lib/request-limits";
+import { apiFetch } from "@/lib/api-client";
+import type { WorkspacePlatform } from "@/lib/workspace-platform";
 
 interface CropSession {
   source: File;
@@ -32,7 +32,7 @@ interface CropSession {
   initialRect?: CropRect;
 }
 
-export function OcrWorkspace() {
+export function OcrWorkspace({ platform }: { platform?: WorkspacePlatform } = {}) {
   const input = useRef<HTMLInputElement>(null);
   const pendingController = useRef<AbortController | null>(null);
   const currentFile = useRef<File | null>(null);
@@ -43,6 +43,10 @@ export function OcrWorkspace() {
   const capabilitiesRequest = useRef<AbortController | null>(null);
   const requestSequence = useRef(0);
   const capabilitiesSequence = useRef(0);
+  const mounted = useRef(true);
+  const photoAction = useRef(0);
+  const photoPending = useRef(false);
+  const [selectingPhoto, setSelectingPhoto] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [url, setUrl] = useState("");
   const [readyFile, setReadyFile] = useState<File | null>(null);
@@ -78,6 +82,13 @@ export function OcrWorkspace() {
   );
   useEffect(() => () => pendingController.current?.abort(), []);
   useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      photoAction.current += 1;
+    };
+  }, []);
+  useEffect(() => {
     if (busy !== "scan") return;
     const timer = setInterval(
       () => setScanElapsed(Math.floor((Date.now() - scanStartedAt.current) / 1000)),
@@ -92,7 +103,7 @@ export function OcrWorkspace() {
       const controller = new AbortController();
       const sequence = ++requestSequence.current;
       capabilitiesRequest.current = controller;
-      fetch("/api/capabilities", { cache: "no-store", signal: controller.signal })
+      apiFetch("/api/capabilities", { cache: "no-store", signal: controller.signal })
         .then(async (response) => {
           if (!response.ok) return;
           const capabilities = await response.json();
@@ -114,6 +125,48 @@ export function OcrWorkspace() {
       document.removeEventListener("visibilitychange", refreshCapabilities);
     };
   }, []);
+
+  async function chooseNativePhoto(operation: () => Promise<File | null>) {
+    if (photoPending.current) return;
+    photoPending.current = true;
+    const sequence = ++photoAction.current;
+    const selectedGeneration = generation.current;
+    setSelectingPhoto(true);
+    setError("");
+    try {
+      const selected = await operation();
+      if (
+        !mounted.current ||
+        sequence !== photoAction.current ||
+        selectedGeneration !== generation.current ||
+        !selected
+      )
+        return;
+      selectFile(selected);
+      if (generation.current !== selectedGeneration)
+        setNotice("Photo selected. Click Analyze document when ready.");
+    } catch (reason) {
+      if (mounted.current && sequence === photoAction.current)
+        setError(
+          reason instanceof Error ? reason.message : "The photo could not be opened. Try again.",
+        );
+    } finally {
+      if (sequence === photoAction.current) {
+        photoPending.current = false;
+        if (mounted.current) setSelectingPhoto(false);
+      }
+    }
+  }
+
+  function uploadPhoto() {
+    if (platform?.pickPhoto) void chooseNativePhoto(platform.pickPhoto);
+    else input.current?.click();
+  }
+
+  function takePhoto() {
+    if (platform?.takePhoto) void chooseNativePhoto(platform.takePhoto);
+    else setCamera(true);
+  }
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(""), 6000);
@@ -158,6 +211,18 @@ export function OcrWorkspace() {
     setTab("fields");
     setActiveField(null);
   }, []);
+
+  useEffect(() => {
+    if (!platform?.subscribeRestoredPhoto) return;
+    return platform.subscribeRestoredPhoto((restored) => {
+      // A delayed restored result must not replace a newer deliberate selection.
+      if (!mounted.current || currentFile.current || photoPending.current) return;
+      const previousGeneration = generation.current;
+      selectFile(restored);
+      if (generation.current !== previousGeneration)
+        setNotice("Photo restored. Click Analyze document when ready.");
+    });
+  }, [platform, selectFile]);
 
   const setRecognition = useCallback((recognized: OcrResult) => {
     setResult(recognized);
@@ -414,24 +479,43 @@ export function OcrWorkspace() {
   async function copyJson() {
     if (!result || dirty) return;
     try {
-      await navigator.clipboard.writeText(JSON.stringify(exportedResult, null, 2));
+      const text = JSON.stringify(exportedResult, null, 2);
+      if (platform?.copyText) await platform.copyText(text);
+      else await navigator.clipboard.writeText(text);
+      if (!mounted.current) return;
       setNotice(
         "JSON copied to clipboard. It contains personal information; share it only where authorized.",
       );
     } catch {
-      setError(
-        "Clipboard access is unavailable. Use Download JSON or select the text in the JSON tab.",
-      );
+      if (mounted.current)
+        setError(
+          "Clipboard access is unavailable. Use Download JSON or select the text in the JSON tab.",
+        );
     }
   }
-  function downloadJson() {
+  async function downloadJson() {
     if (!result || dirty) return;
-    const downloadUrl = URL.createObjectURL(
-      new Blob([JSON.stringify(exportedResult, null, 2)], { type: "application/json" }),
-    );
+    const filename = `driver-license-${result.request_id}.json`;
+    const blob = new Blob([JSON.stringify(exportedResult, null, 2)], { type: "application/json" });
+    if (platform?.saveFile) {
+      try {
+        await platform.saveFile(filename, blob);
+        if (mounted.current)
+          setNotice("JSON export ready. The file contains personal information.");
+      } catch (reason) {
+        if (mounted.current)
+          setError(
+            reason instanceof Error
+              ? reason.message
+              : "The JSON file could not be exported. Try again.",
+          );
+      }
+      return;
+    }
+    const downloadUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = downloadUrl;
-    link.download = `driver-license-${result.request_id}.json`;
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     setNotice("JSON download started. The downloaded file contains personal information.");
@@ -454,13 +538,17 @@ export function OcrWorkspace() {
       state: "address state",
       zip_code: "ZIP code",
     })[key] || fieldLabel(key);
-  const inputLocked = busy === "review" || busy === "rotate";
+  const inputLocked = busy === "review" || busy === "rotate" || selectingPhoto;
   return (
     <div className="simple-workspace">
       <header className="simple-header">
-        <Link href="/" className="simple-brand">
-          <NextImage src="/clearline-logo.svg" alt="Clearline" width={173} height={40} priority />
-        </Link>
+        {/* This entry is also used without the Next.js runtime in the native bundle. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="simple-brand">
+          {/* Shared by the web and native bundle; this local SVG needs no image server. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/clearline-logo.svg" alt="Clearline" width={173} height={40} />
+        </a>
         <span>US driver license · Front side</span>
       </header>
       <main id="workspace" className="simple-main">
@@ -520,7 +608,7 @@ export function OcrWorkspace() {
             ) : (
               <button
                 className={`simple-dropzone ${dragging ? "dragging" : ""}`}
-                onClick={() => input.current?.click()}
+                onClick={uploadPhoto}
                 disabled={inputLocked}
               >
                 <Icon name="upload" size={54} />
@@ -529,17 +617,13 @@ export function OcrWorkspace() {
               </button>
             )}
             <div className="simple-input-actions">
-              <button
-                className="button secondary"
-                disabled={inputLocked}
-                onClick={() => input.current?.click()}
-              >
+              <button className="button secondary" disabled={inputLocked} onClick={uploadPhoto}>
                 <Icon name="upload" /> Upload a photo
               </button>
               <button
                 className="button secondary"
-                disabled={!!busy}
-                onClick={() => setCamera(true)}
+                disabled={!!busy || selectingPhoto}
+                onClick={takePhoto}
               >
                 <Icon name="camera" /> Take a photo
               </button>
@@ -591,7 +675,7 @@ export function OcrWorkspace() {
                 <button
                   className="button primary"
                   onClick={scan}
-                  disabled={!file || !readyFile || !!busy}
+                  disabled={!file || !readyFile || !!busy || selectingPhoto}
                 >
                   Analyze document <Icon name="arrow" size={18} />
                 </button>
@@ -766,7 +850,10 @@ export function OcrWorkspace() {
                 )}
                 {tab === "image" && (
                   <>
-                    <ExtractedImages images={result.extracted_images} />
+                    <ExtractedImages
+                      images={result.extracted_images}
+                      saveFile={platform?.saveFile}
+                    />
                     {url && (
                       <details className="extracted-text-regions">
                         <summary>Text regions</summary>

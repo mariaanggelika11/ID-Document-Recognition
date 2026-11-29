@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Clearline</string>
+    <string name="title_activity_main">Clearline</string>
+    <string name="package_name">tech.bulmar.clearline</string>
+    <string name="custom_url_scheme">tech.bulmar.clearline</string>
+</resources>
