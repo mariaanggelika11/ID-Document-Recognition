@@ -1,0 +1,48 @@
+{
+  "verification": "actual_local_maryland_rows_example",
+  "source_kind": "user_supplied_unverified",
+  "accuracy_scored": false,
+  "baseline_source_sha256": "fc9d1a727797e2f61cda46b1c87da694a52f3da36d7b502db38e46b47074e407",
+  "current_source_sha256": "f44677afeb252f0f43062a043b20957f194667b9406e9cd141d8f5d126fcf5ee",
+  "warm_repetitions": 3,
+  "baseline": {
+    "populated_field_count": 9,
+    "ocr_calls": [
+      5,
+      5,
+      5
+    ],
+    "duration_ms": [
+      8598.86,
+      8454.27,
+      8482.35
+    ],
+    "median_ms": 8482.35
+  },
+  "current": {
+    "populated_field_count": 14,
+    "ocr_calls": [
+      2,
+      2,
+      2
+    ],
+    "duration_ms": [
+      3860.7,
+      3829.54,
+      3806.13
+    ],
+    "median_ms": 3829.54
+  },
+  "recovered_field_names": [
+    "date_of_birth",
+    "expiration_date",
+    "given_names",
+    "last_name",
+    "sex"
+  ],
+  "previous_values_preserved": true,
+  "median_duration_reduction_percent": 54.85,
+  "execution_boundary": "direct_service_in_process",
+  "route_mocks": false,
+  "note": "Three warm repeats of one provided example; not a population accuracy score or production latency guarantee. No image, identity values or original file path included."
+}

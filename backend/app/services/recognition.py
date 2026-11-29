@@ -8,6 +8,7 @@ from app.extraction.spatial import extract_fields
 from app.ocr.address_recovery import recover_address_locality
 from app.ocr.attribute_recovery import recover_missing_attributes
 from app.ocr.labeled_recovery import recover_missing_labeled_dates
+from app.ocr.maryland_recovery import recover_maryland_rows
 from app.ocr.refinement import refine_short_attributes
 from app.ocr.robustness import needs_robust_reading
 from app.preprocessing.images import map_bbox_to_original, prepare_image
@@ -68,6 +69,19 @@ class RecognitionService:
         mark("document_region")
         if region_reread["selected"]:
             prior_readings.append((deepcopy(reading), prepared.inverse_transform.copy()))
+        maryland_rows = {"attempted": 0, "selected": False, "recovered_fields": []}
+        if (
+            self.settings.robust_retry_enabled
+            and not region_reread["ambiguous"]
+            and not reading.unsupported
+            and reader.remaining > 0
+        ):
+            reading, maryland_rows = recover_maryland_rows(
+                reader, prepared, reading, include_diagnostics=include_diagnostics
+            )
+            if maryland_rows["selected"] or maryland_rows["conflicting_fields"]:
+                prior_readings.append((deepcopy(reading), prepared.inverse_transform.copy()))
+        mark("maryland_row_recovery")
         visual_recovery = {"attempted": 0, "selected": False, "ambiguous": False, "candidates": []}
         robustness = {"attempted": 0, "selected": False, "attempts": []}
         if (
@@ -297,6 +311,7 @@ class RecognitionService:
                 "original_ocr_line_count": original_line_count,
                 "initial_ocr_line_count": initial_line_count,
                 "document_region_reread": region_reread,
+                "maryland_row_recovery": maryland_rows,
                 "visual_region_recovery": visual_recovery,
                 "robust_reading": robustness,
                 "reading_inference_count": reader.calls,

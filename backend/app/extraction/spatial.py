@@ -6,6 +6,7 @@ from app.classification.jurisdictions import classify_jurisdiction
 from app.extraction.address_blocks import address_candidates
 from app.extraction.candidates import NAME_FIELDS, Candidate, choose_candidates, validate_candidate
 from app.extraction.labels import NUMBER_PREFIX, match_labels, numbered_attribute_labels, numbered_labels
+from app.extraction.maryland_rows import maryland_row_candidates
 from app.extraction.name_blocks import is_combined_name, name_block_candidates
 from app.extraction.name_components import reconcile_name_components
 from app.extraction.row_association import wide_row_candidates
@@ -219,12 +220,17 @@ def extract_fields(evidence, profile, *, trace=None, image_size=None, coverage=N
         if extra_labels:
             labels += extra_labels
             candidates = _label_candidates(spans, labels)
+    jurisdiction_code = None
     if kind == "US_DRIVER_LICENSE":
         height = image_size[1] if image_size else max((bounds(token)[3] for token in tokens), default=1)
-        if classify_jurisdiction(evidence, height).code is not None:
+        jurisdiction_code = classify_jurisdiction(evidence, height).code
+        if jurisdiction_code is not None:
             wide_row_candidates(tokens, labels, candidates, _candidate)
     candidates += name_block_candidates(tokens, labels, typed_license_context=typed_context)
     address_candidates(spans, candidates, labels, _candidate)
+    candidates += maryland_row_candidates(
+        tokens, labels, candidates, _candidate, jurisdiction_code=jurisdiction_code, document_type=kind
+    )
     # Identical candidates can arise from several overlapping grouped spans.
     unique = {}
     for candidate in candidates:
@@ -255,7 +261,14 @@ def extract_fields(evidence, profile, *, trace=None, image_size=None, coverage=N
             }
             for label in labels
         ]
-    choose_candidates(list(unique.values()), fields, trace)
+    selected = choose_candidates(list(unique.values()), fields, trace)
+    for key, candidate in selected.items():
+        if candidate.method == "maryland_row_fallback":
+            fields[key].status = "needs_review"
+            fields[key].normalization["maryland_row_fallback"] = {
+                "method": "observed_labeled_row",
+                "characters_inferred": False,
+            }
     if coverage is not None:
         coverage.clear()
         for key in fields:

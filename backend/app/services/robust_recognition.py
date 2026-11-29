@@ -15,6 +15,7 @@ from app.ocr.robustness import (
     orientation_attempts,
 )
 from app.services.document_reading import _rank, focus_document, read_evidence
+from app.services.maryland_context import supported_upright_maryland
 from app.validation.critical import critical_slot_count, supported
 
 
@@ -160,7 +161,15 @@ def recover_reading(budget, prepared, initial, *, include_diagnostics=False, res
         horizontal += extent[0] > extent[1] * 1.5
         vertical += extent[1] > extent[0] * 1.5
     sideways_text = vertical >= 2 and vertical > horizontal
-    if initial.kind != "US_DRIVER_LICENSE" or critical_slot_count(initial.fields) < 2 or sideways_text:
+    upright_maryland = supported_upright_maryland(initial)
+    if upright_maryland and critical_slot_count(initial.fields) < 2:
+        details["orientation_skip_reason"] = "supported_upright_maryland_header_and_labeled_values"
+    if (
+        initial.kind != "US_DRIVER_LICENSE"
+        or sideways_text
+        or critical_slot_count(initial.fields) < 2
+        and not upright_maryland
+    ):
         for attempt in orientation_attempts(source.pixels, initial.evidence):
             try_attempt(attempt)
             if (

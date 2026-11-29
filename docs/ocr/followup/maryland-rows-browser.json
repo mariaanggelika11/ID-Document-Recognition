@@ -1,0 +1,445 @@
+{
+  "generated_at": "2026-11-29T02:42:49.994Z",
+  "route_mocks": false,
+  "measurement": "Actual Analyze click event to result/error DOM at next render frame",
+  "percentile_method": "linear interpolation at (n-1)*q",
+  "source_images_copied": false,
+  "identity_values_recorded_for": [],
+  "physical_camera_tested": false,
+  "cold_start_confirmed_by_operator": false,
+  "samples": [
+    {
+      "input_id": "operator-input-1",
+      "image_sha256": "6176999f94d93139a5f4064966094800783a64d19a01a6a96bb7e37d9ece5a6c",
+      "condition": "operator_supplied",
+      "phase": "first_observed",
+      "run": 1,
+      "button_to_visible_ms": 4014,
+      "outcome": "result_visible",
+      "visible_rows": 11,
+      "api_status": 200,
+      "api_duration_ms": 3958.8,
+      "pipeline_revision": "2026-11-29-maryland-row-fallback-1",
+      "stage_timings_ms": {
+        "admission": 7.88,
+        "decode_preprocess": 5.97,
+        "primary_ocr": 1773.81,
+        "layout_extraction": 19.98,
+        "document_region": 3.65,
+        "maryland_row_recovery": 2080.96,
+        "robust_recovery": 0.03,
+        "attribute_recovery": 0.02,
+        "labeled_date_recovery": 0.03,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 0.85,
+        "targeted_address_recovery": 0.02,
+        "image_crops": 64.69,
+        "validation_assessment_and_diagnostics": 0.89
+      },
+      "inference_count": 2,
+      "execution_mode": "isolated_process",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "model_load_ms": 0,
+      "requires_review": true,
+      "error_code": null,
+      "verification": {
+        "matches": {},
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "propagation_checks": {
+          "license_number": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "first_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "middle_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "name_suffix": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "full_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "issue_date": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "street_address": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "address_line_2": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "city": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "state": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "zip_code": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "sex": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "weight": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "eye_color": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "restrictions": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "endorsements": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "document_discriminator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "real_id_indicator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "under_21_indicator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "annotation_scored": false,
+        "all_annotations_match": null,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 540,
+            "height": 352,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          },
+          {
+            "kind": "portrait",
+            "width": 135,
+            "height": 159,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          },
+          {
+            "kind": "signature",
+            "width": 92,
+            "height": 36,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        }
+      }
+    },
+    {
+      "input_id": "operator-input-1",
+      "image_sha256": "6176999f94d93139a5f4064966094800783a64d19a01a6a96bb7e37d9ece5a6c",
+      "condition": "operator_supplied",
+      "phase": "warm",
+      "run": 1,
+      "button_to_visible_ms": 3900,
+      "outcome": "result_visible",
+      "visible_rows": 11,
+      "api_status": 200,
+      "api_duration_ms": 3848.49,
+      "pipeline_revision": "2026-11-29-maryland-row-fallback-1",
+      "stage_timings_ms": {
+        "admission": 0.91,
+        "decode_preprocess": 4.49,
+        "primary_ocr": 1730.98,
+        "layout_extraction": 7.67,
+        "document_region": 3.16,
+        "maryland_row_recovery": 2078.94,
+        "robust_recovery": 0.03,
+        "attribute_recovery": 0.02,
+        "labeled_date_recovery": 0.04,
+        "secondary_ocr_and_consensus": 0.01,
+        "prior_and_name_reconciliation": 1.16,
+        "targeted_address_recovery": 0.03,
+        "image_crops": 20.3,
+        "validation_assessment_and_diagnostics": 0.76
+      },
+      "inference_count": 2,
+      "execution_mode": "isolated_process",
+      "model_phase": "warm",
+      "worker_generation": 1,
+      "model_load_ms": 0,
+      "requires_review": true,
+      "error_code": null,
+      "verification": {
+        "matches": {},
+        "issuer_checks": {
+          "api_matches_annotation": true,
+          "json_matches_api": true,
+          "heading_matches_api": true
+        },
+        "document_type_matches": true,
+        "all_response_values_match": true,
+        "propagation_checks": {
+          "license_number": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "first_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "given_names": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "middle_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "last_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "name_suffix": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "full_name": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "date_of_birth": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "issue_date": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "expiration_date": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "street_address": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "address_line_2": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "city": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "state": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "zip_code": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "license_class": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "sex": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "height": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "weight": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "eye_color": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "hair_color": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "restrictions": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "endorsements": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "document_discriminator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "real_id_indicator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          },
+          "under_21_indicator": {
+            "ui_matches_api": true,
+            "json_matches_api": true
+          }
+        },
+        "annotation_scored": false,
+        "all_annotations_match": null,
+        "crops": [
+          {
+            "kind": "document",
+            "width": 540,
+            "height": 352,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          },
+          {
+            "kind": "portrait",
+            "width": 135,
+            "height": 159,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          },
+          {
+            "kind": "signature",
+            "width": 92,
+            "height": 36,
+            "pixel_dimensions_match": true,
+            "original_coordinates": true,
+            "requires_review": true
+          }
+        ],
+        "correction": {
+          "exercised": true,
+          "field": "given_names",
+          "accepted_by_real_backend": true,
+          "source_user": true,
+          "original_value_preserved": true,
+          "raw_value_preserved": true,
+          "evidence_preserved": true,
+          "new_review_token_present": true,
+          "compact_json_verified": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "completed_results": 2,
+    "failed_or_timed_out": 0,
+    "annotation_scored_results": 0,
+    "annotation_unscored_results": 2,
+    "verification_failures": 0,
+    "response_propagation_failures": 0,
+    "completed_over10s": 0,
+    "p50_ms": 3957,
+    "p95_ms": 4008,
+    "p99_ms": 4013,
+    "max_ms": 4014
+  },
+  "by_phase_condition": {
+    "first_observed/operator_supplied": {
+      "total": 1,
+      "completed_results": 1,
+      "failed_or_timed_out": 0,
+      "annotation_scored_results": 0,
+      "annotation_unscored_results": 1,
+      "verification_failures": 0,
+      "response_propagation_failures": 0,
+      "completed_over10s": 0,
+      "p50_ms": 4014,
+      "p95_ms": 4014,
+      "p99_ms": 4014,
+      "max_ms": 4014
+    },
+    "warm/operator_supplied": {
+      "total": 1,
+      "completed_results": 1,
+      "failed_or_timed_out": 0,
+      "annotation_scored_results": 0,
+      "annotation_unscored_results": 1,
+      "verification_failures": 0,
+      "response_propagation_failures": 0,
+      "completed_over10s": 0,
+      "p50_ms": 3900,
+      "p95_ms": 3900,
+      "p99_ms": 3900,
+      "max_ms": 3900
+    }
+  },
+  "browser_errors": 0,
+  "limitations": [
+    "Only supplied inputs; authored layouts do not establish real-state or population accuracy",
+    "Initial sample is cold only when operator confirms fresh unloaded service",
+    "Completed latency statistics exclude failures, counted separately",
+    "Review/crop verification occurs after the timed recognition result"
+  ]
+}

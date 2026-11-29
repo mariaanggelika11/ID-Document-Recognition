@@ -79,6 +79,12 @@ export function presentFieldReview(result: OcrResult, key: string) {
     };
   const normalization = field.normalization || {};
   const consensus = record(normalization.model_consensus) ? normalization.model_consensus : null;
+  if (normalization.maryland_row_conflict === true || record(normalization.maryland_row_conflict))
+    return {
+      label: "Review · readings differ",
+      reason:
+        "A closer reading disagrees with this value. The original reading was kept; compare it with the card.",
+    };
   if (consensus?.status === "models_disagree")
     return {
       label: "Review · readings differ",
@@ -96,6 +102,7 @@ export function presentFieldReview(result: OcrResult, key: string) {
     };
   if (
     record(normalization.prior_image_reading) ||
+    record(normalization.maryland_row_recovery) ||
     record(normalization.labeled_date_recovery) ||
     record(normalization.address_region_recovery) ||
     consensus?.status === "recovered_missing_labeled_field"

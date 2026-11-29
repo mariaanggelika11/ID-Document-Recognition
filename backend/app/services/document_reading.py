@@ -133,6 +133,7 @@ def excluded_supported_fields(reading, region, candidate):
                 "numbered_name_block",
                 "labeled_name_block",
                 "full_name_family_boundary",
+                "maryland_row_fallback",
             }
             or replacement
             and replacement.value == value.value

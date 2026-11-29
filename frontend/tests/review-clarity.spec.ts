@@ -173,3 +173,68 @@ test("partial address identifies unresolved parts without supplying the issuer s
   expect(exported.fields.state).toBeUndefined();
   expect(exported.issuing_jurisdiction.code).toBe("MD");
 });
+
+for (const scenario of [
+  {
+    name: "recovered Maryland text",
+    normalization: {
+      maryland_row_recovery: {
+        method: "native_pixel_labeled_data_region",
+        characters_inferred: false,
+      },
+    },
+    label: "Review · recovered text",
+    reason: "This value was recovered in another reading of the image. Compare it with the card.",
+  },
+  {
+    name: "a conflicting Maryland reread",
+    normalization: {
+      maryland_row_recovery: {
+        method: "native_pixel_labeled_data_region",
+        characters_inferred: false,
+      },
+      maryland_row_conflict: { primary_value_preserved: true, alternate_evidence_ids: ["reread"] },
+    },
+    label: "Review · readings differ",
+    reason:
+      "A closer reading disagrees with this value. The original reading was kept; compare it with the card.",
+  },
+]) {
+  test(`${scenario.name} explains review and preserves the value in JSON without rescanning`, async ({
+    page,
+  }) => {
+    const result = fixture();
+    result.fields.given_names = {
+      ...result.fields.given_names,
+      status: "needs_review",
+      normalization: scenario.normalization,
+    };
+    let ocrRequests = 0;
+    page.on("request", (request) => {
+      if (request.url().endsWith("/api/ocr")) ocrRequests += 1;
+    });
+    await analyze(page, result);
+    const name = page
+      .locator(".simple-data>div")
+      .filter({ has: page.getByText("Given names (as printed)", { exact: true }) });
+    await expect(name).toContainText("AUTHORED SAMPLE");
+    await expect(name.locator("small")).toHaveText(scenario.label);
+    await expect(name.locator("small")).toHaveAttribute("title", scenario.reason);
+    expect(ocrRequests).toBe(1);
+
+    await page.getByRole("tab", { name: "JSON", exact: true }).click();
+    const exported = JSON.parse(
+      (await page.getByLabel("Structured recognition result").textContent())!,
+    );
+    expect(exported.fields.given_names).toMatchObject({
+      value: "AUTHORED SAMPLE",
+      status: "needs_review",
+      source: "ocr",
+    });
+    expect(exported.requires_review).toBe(true);
+    expect(exported.fields.given_names.normalization).toBeUndefined();
+    await page.getByRole("tab", { name: "Extracted text", exact: true }).click();
+    await expect(name).toContainText("AUTHORED SAMPLE");
+    expect(ocrRequests).toBe(1);
+  });
+}
