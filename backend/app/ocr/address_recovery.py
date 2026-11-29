@@ -7,6 +7,7 @@ used. Existing unrelated fields stay authoritative and every recovery needs revi
 """
 
 import re
+from copy import deepcopy
 
 import cv2
 import numpy as np
@@ -28,6 +29,23 @@ def _characters(text):
     return re.sub(r"[\s,]", "", text).casefold()
 
 
+def _possible_joined_city_state(reading, row):
+    """Recognize an ambiguous row for rereading, without assigning a state."""
+    city, state, postal = (reading.fields[key] for key in ("city", "state", "zip_code"))
+    if state.value or not all(
+        field.value and field.source == "ocr" and field.extraction_method == "address_block" for field in (city, postal)
+    ):
+        return False
+    match = re.fullmatch(r"(.+?)([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)", row.text.strip())
+    return bool(
+        match
+        and match[2].upper() in STATES
+        and match[3] == postal.value
+        and set(row.evidence_ids) <= set(city.evidence_ids) & set(postal.evidence_ids)
+        and _characters(city.value + postal.value) == _characters(row.text)
+    )
+
+
 def _proposal(prepared, reading):
     street = reading.fields.get("street_address")
     if (
@@ -37,7 +55,8 @@ def _proposal(prepared, reading):
         or not validate_candidate("street_address", street.value)[0]
     ):
         return None
-    if sum(not reading.fields[key].value for key in LOCALITY_FIELDS) < 2:
+    missing = sum(not reading.fields[key].value for key in LOCALITY_FIELDS)
+    if not missing:
         return None
     tokens, spans = build_tokens(reading.evidence)
     labels = match_labels(spans, reading.profile["labels"])
@@ -68,6 +87,7 @@ def _proposal(prepared, reading):
         if (
             postal
             and postal[1].upper() in STATES
+            and (missing >= 2 or _possible_joined_city_state(reading, span))
             and not any(token.key in foreign or token.vertical for token in span.tokens)
             and y1 >= bottom - 0.25 * height
             and y1 <= bottom + 4 * height
@@ -174,24 +194,43 @@ def recover_address_locality(budget, prepared, reading, *, include_diagnostics=F
     if candidate_characters != _characters(original_row.text):
         event["reason"] = "locality_characters_disagree"
         return reading, [event]
+    joined_city = _possible_joined_city_state(reading, original_row)
+    resegmented_city = bool(
+        joined_city
+        and _characters(reading.fields["city"].value) == _characters(selected["city"].value + selected["state"].value)
+        and reading.fields["zip_code"].value == selected["zip_code"].value
+    )
     for key, current in reading.fields.items():
         if key not in LOCALITY_FIELDS | {"street_address"}:
             alternative.fields[key] = FieldResult()
-        elif key in LOCALITY_FIELDS and current.value and current.value != alternative.fields[key].value:
+        elif (
+            key in LOCALITY_FIELDS
+            and current.value
+            and current.value != alternative.fields[key].value
+            and not (key == "city" and resegmented_city)
+        ):
             event["reason"] = "existing_locality_value_conflict"
             return reading, [event]
     settings = getattr(getattr(budget, "engine", None), "settings", None)
     primary_model = getattr(settings, "recognition_model", "primary_recognizer")
     alternate_model = getattr(settings, "alternative_recognition_model", "alternate_recognizer")
+    primary = reading
+    if resegmented_city:
+        # Only the same observed postal row may be resegmented. The second
+        # recognizer must actually read the word breaks and conserve all row
+        # characters; an independently sourced city remains authoritative.
+        primary = deepcopy(reading)
+        primary.fields["city"] = FieldResult()
     result, consensus = merge_model_readings(
-        reading, alternative, primary_model=primary_model, alternate_model=alternate_model
+        primary, alternative, primary_model=primary_model, alternate_model=alternate_model
     )
     event["recognition_model"] = alternate_model
     recovered = [key for key in LOCALITY_FIELDS if not reading.fields[key].value and result.fields[key].value]
     if not all(result.fields[key].value for key in LOCALITY_FIELDS) or not recovered:
         event["reason"] = "reread_not_selected"
         return reading, [event]
-    for key in recovered:
+    corrected = ["city"] if resegmented_city else []
+    for key in recovered + corrected:
         field = result.fields[key]
         field.status = "needs_review"
         field.normalization["address_region_recovery"] = {
@@ -202,6 +241,8 @@ def recover_address_locality(budget, prepared, reading, *, include_diagnostics=F
             "characters_unchanged": True,
             "recognition_model": alternate_model,
         }
+        if key in corrected:
+            field.normalization["address_region_recovery"]["original_city_value"] = reading.fields["city"].value
         result.coverage[key] = {
             **result.coverage.get(key, {}),
             "label_detected": True,
@@ -221,6 +262,7 @@ def recover_address_locality(budget, prepared, reading, *, include_diagnostics=F
         accepted=True,
         reason="same_characters_with_observed_word_breaks",
         recovered_fields=sorted(recovered),
+        resegmented_fields=corrected,
         consensus=consensus,
     )
     if result.trace is not None:

@@ -22,9 +22,11 @@ class Settings:
     device: str = os.getenv("OCR_DEVICE", "cpu")
     detection_model: str = os.getenv("OCR_DETECTION_MODEL", "PP-OCRv5_mobile_det")
     recognition_model: str = os.getenv("OCR_RECOGNITION_MODEL", "en_PP-OCRv4_mobile_rec")
+    recognition_batch_size: int = int(os.getenv("OCR_RECOGNITION_BATCH_SIZE", "1"))
     detection_model_dir: str = os.getenv("OCR_DETECTION_MODEL_DIR", "")
     recognition_model_dir: str = os.getenv("OCR_RECOGNITION_MODEL_DIR", "")
     alternative_recognition_model: str = os.getenv("OCR_ALTERNATIVE_RECOGNITION_MODEL", "en_PP-OCRv5_mobile_rec")
+    alternative_recognition_batch_size: int = int(os.getenv("OCR_ALTERNATIVE_RECOGNITION_BATCH_SIZE", "6"))
     alternative_reading_policy: str = os.getenv("OCR_ALTERNATIVE_READING_POLICY", "adaptive")
     robust_retry_enabled: bool = os.getenv("OCR_ROBUST_RETRY_ENABLED", "true").lower() == "true"
     max_reading_attempts: int = int(os.getenv("OCR_MAX_READING_ATTEMPTS", "7"))
@@ -52,5 +54,9 @@ class Settings:
             raise RuntimeError("Invalid input limits")
         if not 1 <= self.max_reading_attempts <= 10:
             raise RuntimeError("OCR_MAX_READING_ATTEMPTS must be between 1 and 10")
+        if not 1 <= self.recognition_batch_size <= 32:
+            raise RuntimeError("OCR_RECOGNITION_BATCH_SIZE must be between 1 and 32")
+        if not 1 <= self.alternative_recognition_batch_size <= 32:
+            raise RuntimeError("OCR_ALTERNATIVE_RECOGNITION_BATCH_SIZE must be between 1 and 32")
         if self.alternative_reading_policy not in {"adaptive", "always"}:
             raise RuntimeError("OCR_ALTERNATIVE_READING_POLICY must be adaptive or always")

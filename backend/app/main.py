@@ -148,6 +148,8 @@ def create_app(settings=None, engine=None):
             "max_upload_bytes": settings.max_upload_bytes,
             "fields": list(FIELD_NAMES),
             "engine": engine.name,
+            "recognition_batch_size": settings.recognition_batch_size,
+            "alternative_recognition_batch_size": settings.alternative_recognition_batch_size,
             "scores_calibrated": False,
             "validated_jurisdictions": [],
             "registry_count": 51,

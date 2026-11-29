@@ -583,6 +583,12 @@ def run_worker(
             "processing_budget_seconds",
         )
     }
+    # Legacy pipelines used six; snapshots with only one batch setting shared
+    # it between both recognizers. Keep each historical configuration truthful.
+    configuration["recognition_batch_size"] = getattr(settings, "recognition_batch_size", 6)
+    configuration["alternative_recognition_batch_size"] = getattr(
+        settings, "alternative_recognition_batch_size", configuration["recognition_batch_size"]
+    )
     report = {
         **aggregate(records, samples, score_annotations=not exploratory),
         "exploratory_unscored": exploratory,

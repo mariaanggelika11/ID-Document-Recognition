@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "purpose": "Sanitized source inventory only; no ground-truth values, source images or private image paths. Re-run from the private hash-bound ground-truth manifests.",
-  "source_sha256": "f44677afeb252f0f43062a043b20957f194667b9406e9cd141d8f5d126fcf5ee",
+  "source_sha256": "062536ca0932649b92dfc834f1b72c68f2f5fa49d42bb7972a3529ea11920236",
   "counts": {
     "image_count": 52,
     "unique_image_hash_count": 52,

@@ -1,0 +1,552 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-29",
+  "timezone": "Asia/Jakarta",
+  "measurement": "actual_local_native_ocr_and_loopback_http_browser",
+  "baseline_source_sha256": "f44677afeb252f0f43062a043b20957f194667b9406e9cd141d8f5d126fcf5ee",
+  "current_source_sha256": "062536ca0932649b92dfc834f1b72c68f2f5fa49d42bb7972a3529ea11920236",
+  "current_configuration": {
+    "device": "cpu",
+    "detection_model": "PP-OCRv5_mobile_det",
+    "recognition_model": "en_PP-OCRv4_mobile_rec",
+    "alternative_recognition_model": "en_PP-OCRv5_mobile_rec",
+    "alternative_reading_policy": "adaptive",
+    "max_reading_attempts": 7,
+    "processing_budget_seconds": 10.0,
+    "recognition_batch_size": 1,
+    "alternative_recognition_batch_size": 6
+  },
+  "baseline_effective_batch_sizes": {
+    "primary": 6,
+    "alternative": 6,
+    "provenance": "native pipeline configuration and frozen legacy engine constructor default"
+  },
+  "same_model_and_processing_budget": true,
+  "same_batch_configuration": false,
+  "native_profile": {
+    "baseline_source_sha256": "f44677afeb252f0f43062a043b20957f194667b9406e9cd141d8f5d126fcf5ee",
+    "runs": [
+      {
+        "backend_ms": 3878.56,
+        "ocr_calls": 2,
+        "stage_sums_ms": {
+          "detector_inference": 362.19,
+          "detector_total": 369.9,
+          "recognizer_inference": 3381.83,
+          "recognizer_total": 3387.69
+        }
+      },
+      {
+        "backend_ms": 3788.57,
+        "ocr_calls": 2,
+        "stage_sums_ms": {
+          "detector_inference": 350.31,
+          "detector_total": 355.61,
+          "recognizer_inference": 3364.74,
+          "recognizer_total": 3370.25
+        }
+      }
+    ]
+  },
+  "http_example": {
+    "annotation_scored": false,
+    "upload_pixels_unchanged": true,
+    "before": [
+      {
+        "route": "backend",
+        "run": 0,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 155911,
+        "response_json_bytes": 155911,
+        "response_encoding": "identity",
+        "time_to_headers_ms": 3933.88,
+        "transfer_after_headers_ms": 0.17,
+        "total_ms": 3934.05,
+        "json_parse_ms": 0.5,
+        "backend_ms": 3879.47,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1729.48
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 2031.75
+          }
+        ],
+        "stages": {
+          "admission": 5.01,
+          "decode_preprocess": 5.68,
+          "primary_ocr": 1729.49,
+          "layout_extraction": 18.74,
+          "document_region": 3.35,
+          "maryland_row_recovery": 2050.25,
+          "robust_recovery": 0.03,
+          "attribute_recovery": 0.02,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.84,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 65.12,
+          "validation_assessment_and_diagnostics": 0.88
+        }
+      },
+      {
+        "route": "backend",
+        "run": 1,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 155909,
+        "response_json_bytes": 155909,
+        "response_encoding": "identity",
+        "time_to_headers_ms": 3879.18,
+        "transfer_after_headers_ms": 0.16,
+        "total_ms": 3879.34,
+        "json_parse_ms": 0.46,
+        "backend_ms": 3841.26,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1730.05
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 2054.04
+          }
+        ],
+        "stages": {
+          "admission": 0.75,
+          "decode_preprocess": 3.27,
+          "primary_ocr": 1730.06,
+          "layout_extraction": 8.25,
+          "document_region": 2.94,
+          "maryland_row_recovery": 2072.96,
+          "robust_recovery": 0.03,
+          "attribute_recovery": 0.01,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.87,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 21.26,
+          "validation_assessment_and_diagnostics": 0.8
+        }
+      },
+      {
+        "route": "proxy",
+        "run": 0,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 84820,
+        "response_json_bytes": 155910,
+        "response_encoding": "gzip",
+        "time_to_headers_ms": 3825.01,
+        "transfer_after_headers_ms": 2.08,
+        "total_ms": 3827.08,
+        "json_parse_ms": 0.38,
+        "backend_ms": 3814.28,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1722.05
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 2035.95
+          }
+        ],
+        "stages": {
+          "admission": 0.71,
+          "decode_preprocess": 3.56,
+          "primary_ocr": 1722.07,
+          "layout_extraction": 7.58,
+          "document_region": 2.77,
+          "maryland_row_recovery": 2054.91,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 0.02,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.86,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 20.98,
+          "validation_assessment_and_diagnostics": 0.74
+        }
+      },
+      {
+        "route": "proxy",
+        "run": 1,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 84812,
+        "response_json_bytes": 155908,
+        "response_encoding": "gzip",
+        "time_to_headers_ms": 3832.59,
+        "transfer_after_headers_ms": 1.71,
+        "total_ms": 3834.3,
+        "json_parse_ms": 0.34,
+        "backend_ms": 3813.72,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1717.26
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 2042.51
+          }
+        ],
+        "stages": {
+          "admission": 0.66,
+          "decode_preprocess": 3.13,
+          "primary_ocr": 1717.27,
+          "layout_extraction": 7.91,
+          "document_region": 2.72,
+          "maryland_row_recovery": 2060.32,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 0.01,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.8,
+          "targeted_address_recovery": 0.01,
+          "image_crops": 20.1,
+          "validation_assessment_and_diagnostics": 0.72
+        }
+      }
+    ],
+    "after": [
+      {
+        "route": "backend",
+        "run": 0,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 155977,
+        "response_json_bytes": 155977,
+        "response_encoding": "identity",
+        "time_to_headers_ms": 3328.19,
+        "transfer_after_headers_ms": 0.19,
+        "total_ms": 3328.38,
+        "json_parse_ms": 0.41,
+        "backend_ms": 3284.04,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1439.35
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 1721.07
+          }
+        ],
+        "stages": {
+          "admission": 7.57,
+          "decode_preprocess": 6.14,
+          "primary_ocr": 1439.37,
+          "layout_extraction": 19.78,
+          "document_region": 3.29,
+          "maryland_row_recovery": 1739.78,
+          "robust_recovery": 0.03,
+          "attribute_recovery": 0.02,
+          "labeled_date_recovery": 0.04,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.82,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 66.29,
+          "validation_assessment_and_diagnostics": 0.9
+        },
+        "field_values_raw_and_status_match_baseline": true
+      },
+      {
+        "route": "backend",
+        "run": 1,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 155975,
+        "response_json_bytes": 155975,
+        "response_encoding": "identity",
+        "time_to_headers_ms": 3203.89,
+        "transfer_after_headers_ms": 0.15,
+        "total_ms": 3204.04,
+        "json_parse_ms": 0.68,
+        "backend_ms": 3196.28,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1416.2
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 1725.55
+          }
+        ],
+        "stages": {
+          "admission": 0.73,
+          "decode_preprocess": 3.09,
+          "primary_ocr": 1416.22,
+          "layout_extraction": 7.71,
+          "document_region": 2.67,
+          "maryland_row_recovery": 1743.34,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 0.01,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.83,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 20.9,
+          "validation_assessment_and_diagnostics": 0.72
+        },
+        "field_values_raw_and_status_match_baseline": true
+      },
+      {
+        "route": "proxy",
+        "run": 0,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 84826,
+        "response_json_bytes": 155977,
+        "response_encoding": "gzip",
+        "time_to_headers_ms": 3218.47,
+        "transfer_after_headers_ms": 2.58,
+        "total_ms": 3221.06,
+        "json_parse_ms": 0.39,
+        "backend_ms": 3205.02,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1426.06
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 1724.23
+          }
+        ],
+        "stages": {
+          "admission": 0.69,
+          "decode_preprocess": 2.71,
+          "primary_ocr": 1426.07,
+          "layout_extraction": 8.04,
+          "document_region": 2.63,
+          "maryland_row_recovery": 1742.09,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 0.01,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.86,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 21.08,
+          "validation_assessment_and_diagnostics": 0.76
+        },
+        "field_values_raw_and_status_match_baseline": true
+      },
+      {
+        "route": "proxy",
+        "run": 1,
+        "upload_bytes": 123436,
+        "response_wire_bytes": 84831,
+        "response_json_bytes": 155977,
+        "response_encoding": "gzip",
+        "time_to_headers_ms": 3216.57,
+        "transfer_after_headers_ms": 1.85,
+        "total_ms": 3218.42,
+        "json_parse_ms": 0.4,
+        "backend_ms": 3184.49,
+        "ocr_calls": 2,
+        "inference_ms": [
+          {
+            "method": "recognize",
+            "duration_ms": 1412.23
+          },
+          {
+            "method": "recognize_attribute",
+            "duration_ms": 1718.26
+          }
+        ],
+        "stages": {
+          "admission": 0.65,
+          "decode_preprocess": 2.85,
+          "primary_ocr": 1412.24,
+          "layout_extraction": 7.78,
+          "document_region": 2.63,
+          "maryland_row_recovery": 1736.11,
+          "robust_recovery": 0.02,
+          "attribute_recovery": 0.01,
+          "labeled_date_recovery": 0.03,
+          "secondary_ocr_and_consensus": 0.01,
+          "prior_and_name_reconciliation": 0.84,
+          "targeted_address_recovery": 0.02,
+          "image_crops": 20.59,
+          "validation_assessment_and_diagnostics": 0.72
+        },
+        "field_values_raw_and_status_match_baseline": true
+      }
+    ],
+    "proxy_median_total_ms": {
+      "before": 3830.69,
+      "after": 3219.74
+    },
+    "all_current_field_values_raw_and_status_match_baseline": true
+  },
+  "browser_example": {
+    "route_mocks": false,
+    "annotation_scored": false,
+    "summary": {
+      "total": 2,
+      "completed_results": 2,
+      "failed_or_timed_out": 0,
+      "annotation_scored_results": 0,
+      "annotation_unscored_results": 2,
+      "verification_failures": 0,
+      "response_propagation_failures": 0,
+      "completed_over10s": 0,
+      "p50_ms": 3265,
+      "p95_ms": 3280,
+      "p99_ms": 3282,
+      "max_ms": 3282
+    },
+    "browser_errors": 0,
+    "source_images_copied": false,
+    "identity_values_recorded_for": [],
+    "checks": [
+      {
+        "phase": "first_observed",
+        "button_to_visible_ms": 3248,
+        "api_duration_ms": 3180.41,
+        "all_response_values_match": true,
+        "signed_review_accepted": true,
+        "all_crop_dimensions_match": true
+      },
+      {
+        "phase": "warm",
+        "button_to_visible_ms": 3282,
+        "api_duration_ms": 3237.67,
+        "all_response_values_match": true,
+        "signed_review_accepted": true,
+        "all_crop_dimensions_match": true
+      }
+    ]
+  },
+  "synthetic_regression_cohorts": {
+    "main45": {
+      "source_kind": "synthetic",
+      "manifest_sha256": "bcff4598ccbb1184826601ffc2e958cbf3d0aafe541b230986836ab5a238212d",
+      "same_input_image_hashes": true,
+      "all_predicted_field_values_identical": true,
+      "baseline_records_sha256": "1da8ed343d3f534ba335043216bfd739bb10f1e5e61600469f7dcdce091ade59",
+      "current_records_sha256": "ce5935d42a2a790b9b56282159b1cd74d7a2a0953476d55f9693fb158d577e7e",
+      "before": {
+        "printed_fields": {
+          "numerator": 375,
+          "denominator": 377,
+          "value": 0.9946949602122016
+        },
+        "complete_documents": {
+          "numerator": 38,
+          "denominator": 45,
+          "value": 0.8444444444444444
+        },
+        "latency_ms": {
+          "sample_count": 45,
+          "p50": 2447.12,
+          "p95": 5941.929999999995,
+          "p99": 8412.220800000003,
+          "max": 8957.35
+        }
+      },
+      "after": {
+        "printed_fields": {
+          "numerator": 375,
+          "denominator": 377,
+          "value": 0.9946949602122016
+        },
+        "complete_documents": {
+          "numerator": 38,
+          "denominator": 45,
+          "value": 0.8444444444444444
+        },
+        "latency_ms": {
+          "sample_count": 45,
+          "p50": 1666.27,
+          "p95": 4245.497999999996,
+          "p99": 5966.282800000004,
+          "max": 6752.07
+        }
+      },
+      "paired_document_outcomes": {
+        "count": 45,
+        "source_card_group_count": 27,
+        "improved": 0,
+        "regressed": 0,
+        "unchanged_correct": 38,
+        "unchanged_not_proven_correct": 7
+      }
+    },
+    "attributes3": {
+      "source_kind": "synthetic",
+      "manifest_sha256": "e520331a621c70b283d8e7b22aa6835f827b15d871f61b2a8a5b0c69fbf4bc03",
+      "same_input_image_hashes": true,
+      "all_predicted_field_values_identical": true,
+      "baseline_records_sha256": "1400764e7e8a84d7b26e267ff5052d2ff9857263517c7896a68c5da6c1e462de",
+      "current_records_sha256": "e969d980221be822afde3af09e45cd3ac7951344e437307ac86eb5c14dc18f75",
+      "before": {
+        "printed_fields": {
+          "numerator": 58,
+          "denominator": 58,
+          "value": 1.0
+        },
+        "complete_documents": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "latency_ms": {
+          "sample_count": 3,
+          "p50": 2972.39,
+          "p95": 4027.586,
+          "p99": 4121.3812,
+          "max": 4144.83
+        }
+      },
+      "after": {
+        "printed_fields": {
+          "numerator": 58,
+          "denominator": 58,
+          "value": 1.0
+        },
+        "complete_documents": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "latency_ms": {
+          "sample_count": 3,
+          "p50": 2332.48,
+          "p95": 3186.1839999999997,
+          "p99": 3262.0688,
+          "max": 3281.04
+        }
+      },
+      "paired_document_outcomes": {
+        "count": 3,
+        "source_card_group_count": 3,
+        "improved": 0,
+        "regressed": 0,
+        "unchanged_correct": 3,
+        "unchanged_not_proven_correct": 0
+      }
+    }
+  },
+  "verification": {
+    "python_tests_passed": 928,
+    "python_subtests_passed": 25,
+    "production_browser_tests_passed": 40,
+    "additional_live_browser_ocr_results": 2,
+    "rejected_coverage_records": 0
+  },
+  "limitations": [
+    "Local machine timings; no Internet bandwidth or remote deployment was measured.",
+    "Small reused synthetic development cohort, not an independent accuracy holdout.",
+    "User-supplied example is unscored without human-reviewed truth.",
+    "No authorized real-photo benchmark; no validated state designs.",
+    "Warmup shifts model loading into startup rather than eliminating it.",
+    "Existing JSON gzip is not attributed to this revision."
+  ]
+}

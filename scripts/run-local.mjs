@@ -51,8 +51,73 @@ async function healthy() {
   }
 }
 
+async function warmModels() {
+  if (stopping) return false;
+  console.log("Menyiapkan model OCR sebelum analisis pertama…");
+  // Match Uvicorn's environment precedence without exposing the service key in
+  // argv or logs. Readiness loads models only; it never receives a photograph.
+  const code = `
+import json
+import os
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from dotenv import load_dotenv
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, new_url):
+        return None
+
+load_dotenv("backend/.env")
+key = os.environ.get("OCR_API_KEY", "")
+if not key:
+    raise SystemExit(1)
+request = Request("http://127.0.0.1:8000/api/ready", headers={"X-API-Key": key})
+with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=12) as response:
+    ready = response.status == 200 and json.load(response).get("ready") is True
+raise SystemExit(0 if ready else 1)
+`;
+  return new Promise((resolve) => {
+    const child = spawn(python, ["-c", code], {
+      cwd: root,
+      stdio: "ignore",
+      detached: process.platform !== "win32",
+      env: process.env,
+    });
+    children.push(child);
+    let settled = false;
+    const finish = (ready) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(ready);
+    };
+    const timer = setTimeout(() => {
+      signalGroup(child, "SIGKILL");
+      finish(false);
+    }, 13000);
+    child.once("error", () => finish(false));
+    child.once("close", (code) => {
+      const index = children.indexOf(child);
+      if (index !== -1) children.splice(index, 1);
+      finish(code === 0);
+    });
+  });
+}
+
+async function prepareBrowser(existing = false) {
+  const ready = await warmModels();
+  if (stopping) return;
+  if (!ready) console.log("Model OCR belum siap. Analisis pertama akan mencoba memuatnya kembali.");
+  const status = ready ? "Clearline siap" : "Clearline berjalan";
+  console.log(
+    existing
+      ? `${status}: ${url}`
+      : `\n${status}: ${url}\nBiarkan terminal ini terbuka. Tekan Ctrl+C untuk berhenti.\n`,
+  );
+  openBrowser();
+}
+
 function signalGroup(child, signal) {
-  if (!child.pid) return;
+  if (!child.pid || child.exitCode !== null || child.signalCode !== null) return;
   try {
     process.kill(process.platform === "win32" ? child.pid : -child.pid, signal);
   } catch (error) {
@@ -119,7 +184,7 @@ try {
   if (ports.some((available) => !available)) {
     if (await healthy()) {
       console.log(`Clearline sudah berjalan: ${url}`);
-      openBrowser();
+      await prepareBrowser(true);
       process.exit(0);
     }
     throw new Error(
@@ -148,17 +213,16 @@ try {
   );
   launch("Frontend", process.execPath, ["scripts/start.mjs"], join(root, "frontend"));
   const deadline = Date.now() + 60000;
+  let applicationReady = false;
   while (!stopping && Date.now() < deadline) {
     if (await healthy()) {
-      console.log(
-        `\nClearline siap: ${url}\nBiarkan terminal ini terbuka. Tekan Ctrl+C untuk berhenti.\n`,
-      );
-      openBrowser();
+      applicationReady = true;
+      await prepareBrowser();
       break;
     }
     await delay(400, undefined, { signal: cancellation.signal });
   }
-  if (!stopping && Date.now() >= deadline)
+  if (!stopping && !applicationReady)
     throw new Error("Aplikasi belum siap setelah 60 detik. Periksa pesan error di terminal ini.");
 } catch (error) {
   if (!stopping) {

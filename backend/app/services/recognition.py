@@ -297,6 +297,8 @@ class RecognitionService:
                 "document_scope": describe_document_scope(evidence, reading.kind),
                 "name_mapping": name_mapping,
                 "engine": self.engine.name,
+                "recognition_batch_size": self.settings.recognition_batch_size,
+                "alternative_recognition_batch_size": self.settings.alternative_recognition_batch_size,
                 "model_version": self.engine.model_version,
                 "budget_seconds": self.settings.processing_budget_seconds,
                 "deadline_exceeded": reader.deadline_exceeded,

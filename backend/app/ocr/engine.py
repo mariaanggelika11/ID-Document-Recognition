@@ -42,6 +42,7 @@ class PaddleEngine:
                 device=self.settings.device,
                 text_detection_model_name=self.settings.detection_model,
                 text_recognition_model_name=self.settings.recognition_model,
+                text_recognition_batch_size=self.settings.recognition_batch_size,
                 use_doc_orientation_classify=False,
                 use_doc_unwarping=False,
                 use_textline_orientation=False,
@@ -68,7 +69,13 @@ class PaddleEngine:
     def ready(self):
         with self._lock:
             self._load()
-            return {"ready": True, "engine": self.name, "model_version": self.model_version}
+            return {
+                "ready": True,
+                "engine": self.name,
+                "model_version": self.model_version,
+                "recognition_batch_size": self.settings.recognition_batch_size,
+                "alternative_recognition_batch_size": self.settings.alternative_recognition_batch_size,
+            }
 
     def recognize(self, image):
         return self._recognize(image)
@@ -94,6 +101,7 @@ class PaddleEngine:
                     replace(
                         self.settings,
                         recognition_model=model,
+                        recognition_batch_size=self.settings.alternative_recognition_batch_size,
                         recognition_model_dir="",
                         alternative_recognition_model="",
                     )

@@ -7,7 +7,8 @@ Untuk menjalankan aplikasi, mulai dari [README proyek](../README.md) atau [setup
 | Kebutuhan | Dokumen |
 | --- | --- |
 | Cleanup source dan pemeriksaan regresi | [Cleanup, 29 November 2026](qa/CODE_CLEANUP_2026_11_29.md) |
-| Perbaikan OCR terbaru dan keterbatasannya | [Fallback Maryland per baris, 29 November 2026](ocr/MARYLAND_ROW_FALLBACK_2026_11_29.md) |
+| Kecepatan OCR, bandwidth dan regresi terbaru | [Audit latensi, 29 November 2026](ocr/LATENCY_AUDIT_2026_11_29.md) |
+| Fallback OCR Maryland per baris | [Fallback Maryland, 29 November 2026](ocr/MARYLAND_ROW_FALLBACK_2026_11_29.md) |
 | Cakupan 50 state dan D.C. | [Matriks yurisdiksi](coverage/jurisdiction-matrix.md) |
 | Kesiapan data dan anotasi | [Dataset readiness](data/DATASET_READINESS.md), [training readiness](ai/TRAINING_READINESS.md) |
 | Kontrak API, field dan review | [Backend contract](../backend/CONTRACT.md) |

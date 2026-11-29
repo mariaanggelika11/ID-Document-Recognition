@@ -6,7 +6,7 @@ Run from the repository root after the app source and result files have been fro
 
 ```sh
 .venv/bin/python -m evaluation.coverage_matrix \
-  --evidence artifacts/private/maryland-row-fallback/coverage-evidence-final.json \
+  --evidence artifacts/private/latency-audit/coverage-evidence-final.json \
   --output-dir docs/coverage \
   --public-manifest docs/data/jurisdiction-dataset-manifest.json
 ```
