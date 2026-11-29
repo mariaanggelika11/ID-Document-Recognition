@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import NextImage from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { OcrResult } from "@/types/ocr";
 import { CameraCapture } from "./camera-capture";
@@ -458,7 +459,7 @@ export function OcrWorkspace() {
     <div className="simple-workspace">
       <header className="simple-header">
         <Link href="/" className="simple-brand">
-          clearline<span>.</span>
+          <NextImage src="/clearline-logo.svg" alt="Clearline" width={173} height={40} priority />
         </Link>
         <span>US driver license · Front side</span>
       </header>

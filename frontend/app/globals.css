@@ -1238,13 +1238,25 @@ dialog > p {
 }
 
 .simple-brand {
-  font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -1px;
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
-.simple-brand span {
-  color: var(--accent);
+.simple-brand img {
+  display: block;
+  width: 173px;
+  height: 40px;
+}
+
+@media (max-width: 480px) {
+  .simple-brand img {
+    width: 138px;
+    height: auto;
+  }
+  .simple-header > span {
+    max-width: 120px;
+    text-align: right;
+  }
 }
 
 .simple-header > span {

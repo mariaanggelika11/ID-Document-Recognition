@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="48" viewBox="0 0 208 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Clearline</title>
+  <rect width="48" height="48" rx="14" fill="#2563EB"/>
+  <path d="M17 12h-3a2 2 0 0 0-2 2v3m19-5h3a2 2 0 0 1 2 2v3M12 31v3a2 2 0 0 0 2 2h3m19-5v3a2 2 0 0 1-2 2h-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M19 20h10M19 25h10M19 30h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M8 25h5m22 0h5" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="60" y="34" fill="#17253E" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" letter-spacing="-1.4">clearline<tspan fill="#2563EB">.</tspan></text>
+</svg>
